@@ -364,6 +364,7 @@ document.querySelectorAll('#nav button').forEach(btn=>{
     document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('view-'+btn.dataset.view).classList.add('active');
+    if(btn.dataset.view==='components') resizeViewer();
     if(btn.dataset.view==='graph') setTimeout(renderGraph, 30);
   });
 });
@@ -464,7 +465,6 @@ function selectComponent(id){
   const pairs = [
     ['Holes', det.detected_holes_topological, gt.num_holes],
     ['Cylindrical', det.detected_cylindrical_faces, gt.num_cylindrical],
-    ['Fillets', det.detected_fillet_like_patches, gt.num_fillets],
     ['Planar', det.detected_planar_faces, gt.num_planar],
   ];
   document.getElementById('d-features').innerHTML =
@@ -478,7 +478,7 @@ function selectComponent(id){
   renderViewer(c);
 }
 
-/* ---------------- 3D SCHEMATIC VIEWER (real proportions from measured bbox) ---------------- */
+/* ---------------- 3D VIEWER (actual STL mesh) ---------------- */
 let renderer, scene, camera, viewerGroup, animId;
 function initViewer(){
   const canvas = document.getElementById('viewer');
@@ -494,84 +494,33 @@ function initViewer(){
 function resizeViewer(){
   const canvas = document.getElementById('viewer');
   const w = canvas.clientWidth, h = 280;
+  if(!renderer || !w) return;   // hidden tab: size again once visible
   renderer.setSize(w,h,false);
   camera.aspect = w/h; camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resizeViewer);
 
-function schematicMesh(c){
+function partMesh(c){
   const group = new THREE.Group();
-  const {length:L, width:W, height:H} = c.bbox;
-  const mat = new THREE.MeshStandardMaterial({color:0x2f6fa8, metalness:0.35, roughness:0.45, transparent:true, opacity:0.92});
-  const wire = new THREE.LineBasicMaterial({color:0x4fb0ff});
-  const holeMat = new THREE.MeshStandardMaterial({color:0x0e1116, metalness:0.1, roughness:0.9});
-
-  function addBox(sx,sy,sz,x=0,y=0,z=0){
-    const geo = new THREE.BoxGeometry(sx,sy,sz);
-    const m = new THREE.Mesh(geo, mat); m.position.set(x,y,z); group.add(m);
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), wire); edges.position.set(x,y,z); group.add(edges);
-  }
-  function addCyl(r,h,x=0,y=0,z=0,rotX=0){
-    const geo = new THREE.CylinderGeometry(r,r,h,28);
-    const m = new THREE.Mesh(geo, mat); m.position.set(x,y,z); m.rotation.x = rotX; group.add(m);
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), wire); edges.position.copy(m.position); edges.rotation.copy(m.rotation); group.add(edges);
-  }
-  function addHoles(n, baseR, sx, sy, sz){
-    for(let i=0;i<n;i++){
-      const ang = (i/n)*Math.PI*2;
-      const rr = Math.min(sx,sy)*0.3;
-      const hx = Math.cos(ang)*rr, hy = Math.sin(ang)*rr;
-      const geo = new THREE.CylinderGeometry(baseR, baseR, sz*1.4, 16);
-      const m = new THREE.Mesh(geo, holeMat); m.position.set(hx,hy,0); m.rotation.x = Math.PI/2; group.add(m);
-    }
-  }
-
-  const nHoles = (c.detected.detected_holes_topological||0);
-  switch(c.type){
-    case 'Bracket':
-      addBox(L,W,H); addBox(H*2,W,H+L*0.3, -L/2+H, 0, (H+L*0.3)/2);
-      addHoles(Math.min(nHoles,6), Math.max(1,W*0.05), L,W,H);
-      break;
-    case 'Panel': case 'Cover':
-      addBox(L,W,H);
-      addHoles(Math.min(nHoles,10), Math.max(1,H*1.6), L,W,H);
-      break;
-    case 'Housing':
-      addBox(L,W,H);
-      addHoles(Math.min(nHoles,5), Math.max(1,H*0.08), L,W,H);
-      break;
-    case 'Gear':
-      addCyl(L/2, H, 0,0,0, Math.PI/2);
-      addHoles(1, L*0.15, L,L,H);
-      break;
-    case 'Shaft':
-      addCyl(W/3, L, 0,0,0, Math.PI/2);
-      break;
-    case 'Connector':
-      addCyl(W/2.2, H, 0,0,0, Math.PI/2);
-      addCyl(W/1.4, H*0.15, 0,0,0, Math.PI/2);
-      break;
-    case 'Fastener':
-      addCyl(W/2, H*0.2, 0,0,L*0.4);
-      addCyl(W/4.5, L*0.8, 0,0,0, Math.PI/2);
-      break;
-    case 'Support':
-      addBox(L,W,H*0.15,0,0,-H*0.4);
-      addCyl(Math.min(L,W)*0.25, H, 0,0,H*0.05, Math.PI/2);
-      break;
-    default:
-      addBox(L,W,H);
-  }
+  const geo = new THREE.BufferGeometry();
+  const pos = [];
+  c.mesh.f.forEach(face=>face.forEach(i=>pos.push(...c.mesh.v[i])));
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.computeVertexNormals();
+  group.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:0x3f86c4, metalness:0.2, roughness:0.55, side:THREE.DoubleSide})));
+  group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({color:0xbfe3ff})));
   return group;
 }
 
 function renderViewer(c){
   if(!renderer) initViewer();
   if(viewerGroup) scene.remove(viewerGroup);
-  viewerGroup = schematicMesh(c);
+  viewerGroup = partMesh(c);
   scene.add(viewerGroup);
   const maxDim = Math.max(c.bbox.length, c.bbox.width, c.bbox.height, 10);
-  camera.position.set(maxDim*1.1, maxDim*0.9, maxDim*1.4);
+  camera.up.set(0,0,1);
+  camera.position.set(maxDim*0.9, -maxDim*1.1, maxDim*0.9);
+  resizeViewer();
   camera.lookAt(0,0,0);
   viewerGroup.userData.rotSpeed = 0.006;
 }

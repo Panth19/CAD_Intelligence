@@ -2,6 +2,8 @@ import json
 import os
 import sqlite3
 
+import trimesh
+
 BASE = os.path.join(os.path.dirname(__file__), "..")
 PROCESSED = os.path.join(BASE, "data", "processed")
 
@@ -20,12 +22,19 @@ predictions = {r["component_id"]: {"prediction": r["ai_prediction"], "confidence
                for r in conn.execute("SELECT component_id, ai_prediction, ai_confidence FROM components")}
 conn.close()
 
+def load_mesh(filename):
+    """Vertices and faces of the actual STL, for the dashboard's 3D viewer."""
+    mesh = trimesh.load(os.path.join(PROCESSED, "..", "cad_models", filename))
+    return {"v": mesh.vertices.round(2).tolist(), "f": mesh.faces.tolist()}
+
+
 dashboard_components = []
 for c in components:
     gf = c["geometry_features"]
     det = c["detected_features"]
     pred = predictions.get(c["component_id"], {})
     dashboard_components.append({
+        "mesh": load_mesh(c["file"]),
         "id": c["component_id"], "type": c["type"], "assembly": c["assembly"], "file": c["file"],
         "volume": gf["volume_mm3"], "area": gf["surface_area_mm2"],
         "bbox": gf["bbox_mm"], "faces": gf["num_faces"], "edges": gf["num_edges"],
