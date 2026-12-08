@@ -1,0 +1,17 @@
+trimesh>=5.0
+fast-simplification>=0.2
+numpy>=2.0
+pandas>=2.0
+scikit-learn>=1.5
+networkx>=3.4
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+httpx2>=2.0          # required by fastapi/starlette TestClient (src/test_api.py)
+joblib>=1.4
+scipy>=1.14
+manifold3d>=3.0
+
+# Optional: enables real STEP/IGES ingestion via OpenCASCADE.
+# Not installable via pip on most systems - use conda:
+#   conda install -c conda-forge pythonocc-core

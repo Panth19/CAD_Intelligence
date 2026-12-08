@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run full pipeline (generate -> process -> train -> graph -> DB -> dashboard)
+        run: python src/run_all.py
+
+      - name: Run API test suite
+        run: python src/test_api.py
+
+      - name: Upload pipeline outputs
+        uses: actions/upload-artifact@v7
+        with:
+          name: pipeline-outputs
+          path: |
+            outputs/ml_evaluation_report.json
+            outputs/dashboard_data.json
+            outputs/cad-intelligence-dashboard.html
+            data/processed/knowledge_graph.json
+            data/processed/knowledge_graph.graphml
+          retention-days: 14

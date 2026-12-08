@@ -1,0 +1,2634 @@
+[
+  {
+    "component_id": "COMP_001",
+    "type": "Bracket",
+    "assembly": "Dashboard",
+    "file": "COMP_001_Bracket.stl",
+    "raw_faces": 332,
+    "geometry_features": {
+      "volume_mm3": 16170.09,
+      "surface_area_mm2": 8519.9,
+      "bbox_mm": {
+        "length": 91.97,
+        "width": 30.63,
+        "height": 28.29
+      },
+      "center_of_mass": [
+        -14.889,
+        0.125,
+        -7.23
+      ],
+      "aspect_ratio": 3.251,
+      "num_faces": 332,
+      "num_edges": 498,
+      "num_vertices": 162,
+      "is_watertight": true,
+      "euler_number": -4,
+      "topological_genus": 3,
+      "curvature": {
+        "mean": -1.04558152423568,
+        "std": 0.8642595792734555,
+        "max": 1.5707963267951204,
+        "min": -2.487093043717924
+      }
+    },
+    "simplification": {
+      "original_faces": 332,
+      "simplified_faces": 200,
+      "reduction_pct": 39.8,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 3,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 3,
+      "detected_fillet_like_patches": 3,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 12,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 3,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_002",
+    "type": "Bracket",
+    "assembly": "Dashboard",
+    "file": "COMP_002_Bracket.stl",
+    "raw_faces": 624,
+    "geometry_features": {
+      "volume_mm3": 24124.19,
+      "surface_area_mm2": 13931.18,
+      "bbox_mm": {
+        "length": 89.46,
+        "width": 50.24,
+        "height": 39.14
+      },
+      "center_of_mass": [
+        -18.873,
+        -0.045,
+        -9.171
+      ],
+      "aspect_ratio": 2.286,
+      "num_faces": 624,
+      "num_edges": 936,
+      "num_vertices": 302,
+      "is_watertight": true,
+      "euler_number": -10,
+      "topological_genus": 6,
+      "curvature": {
+        "mean": -1.289925460414346,
+        "std": 0.574126878276177,
+        "max": 1.5707963267950982,
+        "min": -1.83259892760245
+      }
+    },
+    "simplification": {
+      "original_faces": 624,
+      "simplified_faces": 312,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 6,
+      "detected_planar_faces": 8,
+      "detected_cylindrical_faces": 6,
+      "detected_fillet_like_patches": 6,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 14,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 6,
+      "num_fillets": 0,
+      "num_cylindrical": 6,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_003",
+    "type": "Panel",
+    "assembly": "Dashboard",
+    "file": "COMP_003_Panel.stl",
+    "raw_faces": 812,
+    "geometry_features": {
+      "volume_mm3": 74410.0,
+      "surface_area_mm2": 47545.75,
+      "bbox_mm": {
+        "length": 146.7,
+        "width": 154.93,
+        "height": 3.3
+      },
+      "center_of_mass": [
+        0.151,
+        0.013,
+        -0.0
+      ],
+      "aspect_ratio": 47.005,
+      "num_faces": 812,
+      "num_edges": 1218,
+      "num_vertices": 392,
+      "is_watertight": true,
+      "euler_number": -14,
+      "topological_genus": 8,
+      "curvature": {
+        "mean": -2.7248507709706336,
+        "std": 0.7843616217713144,
+        "max": 1.570796326796188,
+        "min": -3.926996407090379
+      }
+    },
+    "simplification": {
+      "original_faces": 812,
+      "simplified_faces": 406,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 8,
+      "detected_planar_faces": 6,
+      "detected_cylindrical_faces": 8,
+      "detected_fillet_like_patches": 8,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 14,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 8,
+      "num_fillets": 0,
+      "num_cylindrical": 8,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_004",
+    "type": "Panel",
+    "assembly": "Dashboard",
+    "file": "COMP_004_Panel.stl",
+    "raw_faces": 712,
+    "geometry_features": {
+      "volume_mm3": 83164.89,
+      "surface_area_mm2": 50211.29,
+      "bbox_mm": {
+        "length": 194.5,
+        "width": 123.12,
+        "height": 3.49
+      },
+      "center_of_mass": [
+        -0.101,
+        0.184,
+        -0.0
+      ],
+      "aspect_ratio": 55.666,
+      "num_faces": 712,
+      "num_edges": 1068,
+      "num_vertices": 344,
+      "is_watertight": true,
+      "euler_number": -12,
+      "topological_genus": 7,
+      "curvature": {
+        "mean": -5.150750746001979,
+        "std": 2.030026872448016,
+        "max": 3.1415926535906333,
+        "min": -8.639388926821645
+      }
+    },
+    "simplification": {
+      "original_faces": 712,
+      "simplified_faces": 356,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 7,
+      "detected_planar_faces": 6,
+      "detected_cylindrical_faces": 7,
+      "detected_fillet_like_patches": 7,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 13,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 7,
+      "num_fillets": 0,
+      "num_cylindrical": 7,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_005",
+    "type": "Cover",
+    "assembly": "Dashboard",
+    "file": "COMP_005_Cover.stl",
+    "raw_faces": 712,
+    "geometry_features": {
+      "volume_mm3": 32082.0,
+      "surface_area_mm2": 20859.52,
+      "bbox_mm": {
+        "length": 98.68,
+        "width": 98.46,
+        "height": 3.33
+      },
+      "center_of_mass": [
+        0.024,
+        -0.067,
+        0.0
+      ],
+      "aspect_ratio": 29.592,
+      "num_faces": 712,
+      "num_edges": 1068,
+      "num_vertices": 344,
+      "is_watertight": true,
+      "euler_number": -12,
+      "topological_genus": 7,
+      "curvature": {
+        "mean": -1.8995676510077808,
+        "std": 0.5842920620034299,
+        "max": 1.5707963267959277,
+        "min": -2.356202258556733
+      }
+    },
+    "simplification": {
+      "original_faces": 712,
+      "simplified_faces": 356,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 7,
+      "detected_planar_faces": 6,
+      "detected_cylindrical_faces": 7,
+      "detected_fillet_like_patches": 7,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 13,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 7,
+      "num_fillets": 0,
+      "num_cylindrical": 7,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_006",
+    "type": "Cover",
+    "assembly": "Dashboard",
+    "file": "COMP_006_Cover.stl",
+    "raw_faces": 512,
+    "geometry_features": {
+      "volume_mm3": 59788.54,
+      "surface_area_mm2": 34319.64,
+      "bbox_mm": {
+        "length": 148.97,
+        "width": 108.41,
+        "height": 3.72
+      },
+      "center_of_mass": [
+        0.083,
+        -0.005,
+        0.0
+      ],
+      "aspect_ratio": 40.064,
+      "num_faces": 512,
+      "num_edges": 768,
+      "num_vertices": 248,
+      "is_watertight": true,
+      "euler_number": -8,
+      "topological_genus": 5,
+      "curvature": {
+        "mean": -3.040250955087075,
+        "std": 0.878862959533903,
+        "max": 1.570796326798484,
+        "min": -3.4033996662055435
+      }
+    },
+    "simplification": {
+      "original_faces": 512,
+      "simplified_faces": 256,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 5,
+      "detected_planar_faces": 6,
+      "detected_cylindrical_faces": 5,
+      "detected_fillet_like_patches": 5,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 11,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 5,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_007",
+    "type": "Connector",
+    "assembly": "Dashboard",
+    "file": "COMP_007_Connector.stl",
+    "raw_faces": 356,
+    "geometry_features": {
+      "volume_mm3": 15436.5,
+      "surface_area_mm2": 5977.13,
+      "bbox_mm": {
+        "length": 44.29,
+        "width": 44.29,
+        "height": 24.02
+      },
+      "center_of_mass": [
+        0.0,
+        -0.0,
+        -2.223
+      ],
+      "aspect_ratio": 1.843,
+      "num_faces": 356,
+      "num_edges": 534,
+      "num_vertices": 178,
+      "is_watertight": true,
+      "euler_number": 0,
+      "topological_genus": 1,
+      "curvature": {
+        "mean": -1.4969299208429077e-17,
+        "std": 0.21495583991538905,
+        "max": 0.19634987697163808,
+        "min": -0.2617995740204222
+      }
+    },
+    "simplification": {
+      "original_faces": 356,
+      "simplified_faces": 200,
+      "reduction_pct": 43.8,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 1,
+      "detected_planar_faces": 3,
+      "detected_cylindrical_faces": 3,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 6,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 2,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_008",
+    "type": "Connector",
+    "assembly": "Dashboard",
+    "file": "COMP_008_Connector.stl",
+    "raw_faces": 352,
+    "geometry_features": {
+      "volume_mm3": 15407.12,
+      "surface_area_mm2": 5999.66,
+      "bbox_mm": {
+        "length": 44.75,
+        "width": 44.75,
+        "height": 23.48
+      },
+      "center_of_mass": [
+        -0.0,
+        -0.0,
+        -2.173
+      ],
+      "aspect_ratio": 1.906,
+      "num_faces": 352,
+      "num_edges": 528,
+      "num_vertices": 176,
+      "is_watertight": true,
+      "euler_number": 0,
+      "topological_genus": 1,
+      "curvature": {
+        "mean": 3.532527805625498e-17,
+        "std": 0.21617372977441301,
+        "max": 0.19634981332182555,
+        "min": -0.2617994858078072
+      }
+    },
+    "simplification": {
+      "original_faces": 352,
+      "simplified_faces": 200,
+      "reduction_pct": 43.2,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 1,
+      "detected_planar_faces": 3,
+      "detected_cylindrical_faces": 3,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 6,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 2,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_009",
+    "type": "Housing",
+    "assembly": "Center Console",
+    "file": "COMP_009_Housing.stl",
+    "raw_faces": 428,
+    "geometry_features": {
+      "volume_mm3": 125593.14,
+      "surface_area_mm2": 64923.04,
+      "bbox_mm": {
+        "length": 128.83,
+        "width": 101.63,
+        "height": 45.37
+      },
+      "center_of_mass": [
+        0.007,
+        -0.048,
+        -7.387
+      ],
+      "aspect_ratio": 2.84,
+      "num_faces": 428,
+      "num_edges": 642,
+      "num_vertices": 208,
+      "is_watertight": true,
+      "euler_number": -6,
+      "topological_genus": 4,
+      "curvature": {
+        "mean": -1.7520420568097006,
+        "std": 0.9235170348507361,
+        "max": 1.570796326795108,
+        "min": -2.356198661678442
+      }
+    },
+    "simplification": {
+      "original_faces": 428,
+      "simplified_faces": 214,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 4,
+      "detected_planar_faces": 11,
+      "detected_cylindrical_faces": 4,
+      "detected_fillet_like_patches": 4,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 15,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 4,
+      "num_fillets": 0,
+      "num_cylindrical": 4,
+      "num_planar": 10,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_010",
+    "type": "Housing",
+    "assembly": "Center Console",
+    "file": "COMP_010_Housing.stl",
+    "raw_faces": 228,
+    "geometry_features": {
+      "volume_mm3": 83663.64,
+      "surface_area_mm2": 43389.49,
+      "bbox_mm": {
+        "length": 98.16,
+        "width": 82.02,
+        "height": 41.45
+      },
+      "center_of_mass": [
+        -0.029,
+        0.022,
+        -5.945
+      ],
+      "aspect_ratio": 2.368,
+      "num_faces": 228,
+      "num_edges": 342,
+      "num_vertices": 112,
+      "is_watertight": true,
+      "euler_number": -2,
+      "topological_genus": 2,
+      "curvature": {
+        "mean": -1.458596589166626,
+        "std": 1.0505315219103226,
+        "max": 1.5707963267951373,
+        "min": -1.8326001007410229
+      }
+    },
+    "simplification": {
+      "original_faces": 228,
+      "simplified_faces": 200,
+      "reduction_pct": 12.3,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 2,
+      "detected_planar_faces": 11,
+      "detected_cylindrical_faces": 2,
+      "detected_fillet_like_patches": 2,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 13,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 10,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_011",
+    "type": "Support",
+    "assembly": "Center Console",
+    "file": "COMP_011_Support.stl",
+    "raw_faces": 110,
+    "geometry_features": {
+      "volume_mm3": 19482.17,
+      "surface_area_mm2": 6634.51,
+      "bbox_mm": {
+        "length": 74.32,
+        "width": 17.28,
+        "height": 80.56
+      },
+      "center_of_mass": [
+        -0.0,
+        -0.0,
+        -26.035
+      ],
+      "aspect_ratio": 4.663,
+      "num_faces": 110,
+      "num_edges": 165,
+      "num_vertices": 57,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.22046264235717922,
+        "std": 0.9039640453858101,
+        "max": 1.5707963267948966,
+        "min": -0.7853982816891971
+      }
+    },
+    "simplification": {
+      "original_faces": 110,
+      "simplified_faces": 110,
+      "reduction_pct": 0.0,
+      "method": "skipped (already below target)"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 7,
+      "detected_cylindrical_faces": 1,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 8,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 3,
+      "num_fillets": 0,
+      "num_cylindrical": 4,
+      "num_planar": 3,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_012",
+    "type": "Support",
+    "assembly": "Center Console",
+    "file": "COMP_012_Support.stl",
+    "raw_faces": 162,
+    "geometry_features": {
+      "volume_mm3": 17636.95,
+      "surface_area_mm2": 6060.47,
+      "bbox_mm": {
+        "length": 54.87,
+        "width": 23.83,
+        "height": 61.44
+      },
+      "center_of_mass": [
+        -0.04,
+        -0.029,
+        -16.336
+      ],
+      "aspect_ratio": 2.579,
+      "num_faces": 162,
+      "num_edges": 243,
+      "num_vertices": 83,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.18925257613469335,
+        "std": 0.6804032650449038,
+        "max": 1.5707963267948966,
+        "min": -0.7853981881697933
+      }
+    },
+    "simplification": {
+      "original_faces": 162,
+      "simplified_faces": 162,
+      "reduction_pct": 0.0,
+      "method": "skipped (already below target)"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 2,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 11,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 4,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 3,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_013",
+    "type": "Connector",
+    "assembly": "Center Console",
+    "file": "COMP_013_Connector.stl",
+    "raw_faces": 356,
+    "geometry_features": {
+      "volume_mm3": 18838.6,
+      "surface_area_mm2": 6568.93,
+      "bbox_mm": {
+        "length": 41.6,
+        "width": 41.6,
+        "height": 33.22
+      },
+      "center_of_mass": [
+        0.0,
+        0.0,
+        -3.074
+      ],
+      "aspect_ratio": 1.252,
+      "num_faces": 356,
+      "num_edges": 534,
+      "num_vertices": 178,
+      "is_watertight": true,
+      "euler_number": 0,
+      "topological_genus": 1,
+      "curvature": {
+        "mean": -4.989766402809692e-18,
+        "std": 0.21495583991545922,
+        "max": 0.1963498662225014,
+        "min": -0.26179965211655176
+      }
+    },
+    "simplification": {
+      "original_faces": 356,
+      "simplified_faces": 200,
+      "reduction_pct": 43.8,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 1,
+      "detected_planar_faces": 3,
+      "detected_cylindrical_faces": 3,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 6,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 2,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_014",
+    "type": "Connector",
+    "assembly": "Center Console",
+    "file": "COMP_014_Connector.stl",
+    "raw_faces": 352,
+    "geometry_features": {
+      "volume_mm3": 8199.18,
+      "surface_area_mm2": 3750.5,
+      "bbox_mm": {
+        "length": 29.26,
+        "width": 29.26,
+        "height": 29.22
+      },
+      "center_of_mass": [
+        0.0,
+        0.0,
+        -2.704
+      ],
+      "aspect_ratio": 1.001,
+      "num_faces": 352,
+      "num_edges": 528,
+      "num_vertices": 176,
+      "is_watertight": true,
+      "euler_number": 0,
+      "topological_genus": 1,
+      "curvature": {
+        "mean": -4.0371746350005693e-17,
+        "std": 0.2161737297745929,
+        "max": 0.1963501006471171,
+        "min": -0.26179960636738286
+      }
+    },
+    "simplification": {
+      "original_faces": 352,
+      "simplified_faces": 200,
+      "reduction_pct": 43.2,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 1,
+      "detected_planar_faces": 3,
+      "detected_cylindrical_faces": 3,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 6,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 2,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_015",
+    "type": "Bracket",
+    "assembly": "Center Console",
+    "file": "COMP_015_Bracket.stl",
+    "raw_faces": 324,
+    "geometry_features": {
+      "volume_mm3": 36738.21,
+      "surface_area_mm2": 14048.58,
+      "bbox_mm": {
+        "length": 88.05,
+        "width": 49.19,
+        "height": 38.36
+      },
+      "center_of_mass": [
+        -17.048,
+        0.014,
+        -8.379
+      ],
+      "aspect_ratio": 2.295,
+      "num_faces": 324,
+      "num_edges": 486,
+      "num_vertices": 158,
+      "is_watertight": true,
+      "euler_number": -4,
+      "topological_genus": 3,
+      "curvature": {
+        "mean": -1.2725438596819487,
+        "std": 0.7933490708505804,
+        "max": 1.5707963267950111,
+        "min": -1.8325975455913825
+      }
+    },
+    "simplification": {
+      "original_faces": 324,
+      "simplified_faces": 200,
+      "reduction_pct": 38.3,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 3,
+      "detected_planar_faces": 8,
+      "detected_cylindrical_faces": 3,
+      "detected_fillet_like_patches": 3,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 11,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 3,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_016",
+    "type": "Bracket",
+    "assembly": "Center Console",
+    "file": "COMP_016_Bracket.stl",
+    "raw_faces": 324,
+    "geometry_features": {
+      "volume_mm3": 20203.84,
+      "surface_area_mm2": 10682.12,
+      "bbox_mm": {
+        "length": 67.16,
+        "width": 46.43,
+        "height": 38.03
+      },
+      "center_of_mass": [
+        -15.609,
+        0.022,
+        -7.645
+      ],
+      "aspect_ratio": 1.766,
+      "num_faces": 324,
+      "num_edges": 486,
+      "num_vertices": 158,
+      "is_watertight": true,
+      "euler_number": -4,
+      "topological_genus": 3,
+      "curvature": {
+        "mean": -0.954407894761468,
+        "std": 0.7106322430910058,
+        "max": 1.5707963267951932,
+        "min": -1.5707963267949872
+      }
+    },
+    "simplification": {
+      "original_faces": 324,
+      "simplified_faces": 200,
+      "reduction_pct": 38.3,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 3,
+      "detected_planar_faces": 8,
+      "detected_cylindrical_faces": 3,
+      "detected_fillet_like_patches": 3,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 11,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 3,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_017",
+    "type": "Gear",
+    "assembly": "Center Console",
+    "file": "COMP_017_Gear.stl",
+    "raw_faces": 808,
+    "geometry_features": {
+      "volume_mm3": 52366.97,
+      "surface_area_mm2": 16431.3,
+      "bbox_mm": {
+        "length": 84.37,
+        "width": 84.37,
+        "height": 10.94
+      },
+      "center_of_mass": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "aspect_ratio": 7.711,
+      "num_faces": 808,
+      "num_edges": 1212,
+      "num_vertices": 412,
+      "is_watertight": true,
+      "euler_number": 8,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": -0.5375783183039721,
+        "std": 2.0669641405254278,
+        "max": 1.5707963267949019,
+        "min": -4.5814894304198965
+      }
+    },
+    "simplification": {
+      "original_faces": 808,
+      "simplified_faces": 404,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 122,
+      "detected_cylindrical_faces": 5,
+      "detected_fillet_like_patches": 5,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 127,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 1,
+      "num_fillets": 0,
+      "num_cylindrical": 26,
+      "num_planar": 2,
+      "num_chamfers": 0,
+      "num_teeth": 24
+    }
+  },
+  {
+    "component_id": "COMP_018",
+    "type": "Gear",
+    "assembly": "Center Console",
+    "file": "COMP_018_Gear.stl",
+    "raw_faces": 772,
+    "geometry_features": {
+      "volume_mm3": 34759.0,
+      "surface_area_mm2": 12430.7,
+      "bbox_mm": {
+        "length": 74.99,
+        "width": 74.27,
+        "height": 9.39
+      },
+      "center_of_mass": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "aspect_ratio": 7.985,
+      "num_faces": 772,
+      "num_edges": 1158,
+      "num_vertices": 390,
+      "is_watertight": true,
+      "euler_number": 4,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": -0.4326402684738354,
+        "std": 2.0059939235150135,
+        "max": 1.7016959130688392,
+        "min": -4.712388214756766
+      }
+    },
+    "simplification": {
+      "original_faces": 772,
+      "simplified_faces": 386,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 100,
+      "detected_cylindrical_faces": 15,
+      "detected_fillet_like_patches": 15,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 115,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 1,
+      "num_fillets": 0,
+      "num_cylindrical": 24,
+      "num_planar": 2,
+      "num_chamfers": 0,
+      "num_teeth": 22
+    }
+  },
+  {
+    "component_id": "COMP_019",
+    "type": "Bracket",
+    "assembly": "Seat Assembly",
+    "file": "COMP_019_Bracket.stl",
+    "raw_faces": 524,
+    "geometry_features": {
+      "volume_mm3": 21797.13,
+      "surface_area_mm2": 11210.82,
+      "bbox_mm": {
+        "length": 90.35,
+        "width": 40.35,
+        "height": 33.89
+      },
+      "center_of_mass": [
+        -16.84,
+        0.059,
+        -8.202
+      ],
+      "aspect_ratio": 2.666,
+      "num_faces": 524,
+      "num_edges": 786,
+      "num_vertices": 254,
+      "is_watertight": true,
+      "euler_number": -8,
+      "topological_genus": 5,
+      "curvature": {
+        "mean": -1.1873736013567742,
+        "std": 0.5707395683480935,
+        "max": 1.5707963267951293,
+        "min": -1.5707963267950404
+      }
+    },
+    "simplification": {
+      "original_faces": 524,
+      "simplified_faces": 262,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 5,
+      "detected_planar_faces": 8,
+      "detected_cylindrical_faces": 5,
+      "detected_fillet_like_patches": 5,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 13,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 5,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_020",
+    "type": "Bracket",
+    "assembly": "Seat Assembly",
+    "file": "COMP_020_Bracket.stl",
+    "raw_faces": 332,
+    "geometry_features": {
+      "volume_mm3": 24864.38,
+      "surface_area_mm2": 9803.7,
+      "bbox_mm": {
+        "length": 100.31,
+        "width": 31.8,
+        "height": 26.43
+      },
+      "center_of_mass": [
+        -13.149,
+        0.011,
+        -6.493
+      ],
+      "aspect_ratio": 3.795,
+      "num_faces": 332,
+      "num_edges": 498,
+      "num_vertices": 162,
+      "is_watertight": true,
+      "euler_number": -4,
+      "topological_genus": 3,
+      "curvature": {
+        "mean": -1.2184983983214632,
+        "std": 0.8742732458839432,
+        "max": 1.5707963267953495,
+        "min": -2.225297895002993
+      }
+    },
+    "simplification": {
+      "original_faces": 332,
+      "simplified_faces": 200,
+      "reduction_pct": 39.8,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 3,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 3,
+      "detected_fillet_like_patches": 3,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 12,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 3,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_021",
+    "type": "Shaft",
+    "assembly": "Seat Assembly",
+    "file": "COMP_021_Shaft.stl",
+    "raw_faces": 412,
+    "geometry_features": {
+      "volume_mm3": 23223.65,
+      "surface_area_mm2": 7378.58,
+      "bbox_mm": {
+        "length": 15.33,
+        "width": 15.33,
+        "height": 162.75
+      },
+      "center_of_mass": [
+        -0.025,
+        0.0,
+        -4.789
+      ],
+      "aspect_ratio": 10.62,
+      "num_faces": 412,
+      "num_edges": 618,
+      "num_vertices": 208,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.2359970316600363,
+        "std": 0.6072566933045276,
+        "max": 0.9817481059749067,
+        "min": -3.1415929850388142
+      }
+    },
+    "simplification": {
+      "original_faces": 412,
+      "simplified_faces": 388,
+      "reduction_pct": 5.8,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 3,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 12,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 0,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_022",
+    "type": "Shaft",
+    "assembly": "Seat Assembly",
+    "file": "COMP_022_Shaft.stl",
+    "raw_faces": 412,
+    "geometry_features": {
+      "volume_mm3": 21930.82,
+      "surface_area_mm2": 6802.55,
+      "bbox_mm": {
+        "length": 15.27,
+        "width": 15.27,
+        "height": 142.88
+      },
+      "center_of_mass": [
+        -0.022,
+        0.0,
+        0.546
+      ],
+      "aspect_ratio": 9.357,
+      "num_faces": 412,
+      "num_edges": 618,
+      "num_vertices": 208,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.03775953797823655,
+        "std": 0.5231023449445413,
+        "max": 1.1780974737010537,
+        "min": -2.1598449103158224
+      }
+    },
+    "simplification": {
+      "original_faces": 412,
+      "simplified_faces": 388,
+      "reduction_pct": 5.8,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 3,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 12,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 0,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_023",
+    "type": "Support",
+    "assembly": "Seat Assembly",
+    "file": "COMP_023_Support.stl",
+    "raw_faces": 166,
+    "geometry_features": {
+      "volume_mm3": 17060.42,
+      "surface_area_mm2": 5738.17,
+      "bbox_mm": {
+        "length": 43.82,
+        "width": 24.5,
+        "height": 66.53
+      },
+      "center_of_mass": [
+        0.06,
+        -0.042,
+        -15.828
+      ],
+      "aspect_ratio": 2.716,
+      "num_faces": 166,
+      "num_edges": 249,
+      "num_vertices": 85,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.19711953952615818,
+        "std": 0.7137613236671164,
+        "max": 1.5707963267949037,
+        "min": -0.7853981026010981
+      }
+    },
+    "simplification": {
+      "original_faces": 166,
+      "simplified_faces": 166,
+      "reduction_pct": 0.0,
+      "method": "skipped (already below target)"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 2,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 11,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 3,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_024",
+    "type": "Support",
+    "assembly": "Seat Assembly",
+    "file": "COMP_024_Support.stl",
+    "raw_faces": 210,
+    "geometry_features": {
+      "volume_mm3": 12172.24,
+      "surface_area_mm2": 5142.47,
+      "bbox_mm": {
+        "length": 47.32,
+        "width": 17.96,
+        "height": 70.12
+      },
+      "center_of_mass": [
+        -0.102,
+        -0.032,
+        -20.273
+      ],
+      "aspect_ratio": 3.904,
+      "num_faces": 210,
+      "num_edges": 315,
+      "num_vertices": 107,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.13701648666140465,
+        "std": 1.3379617315925083,
+        "max": 1.5707963267948983,
+        "min": -4.71238927854505
+      }
+    },
+    "simplification": {
+      "original_faces": 210,
+      "simplified_faces": 200,
+      "reduction_pct": 4.8,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 2,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 11,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 4,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 3,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_025",
+    "type": "Fastener",
+    "assembly": "Seat Assembly",
+    "file": "COMP_025_Fastener.stl",
+    "raw_faces": 120,
+    "geometry_features": {
+      "volume_mm3": 486.61,
+      "surface_area_mm2": 477.53,
+      "bbox_mm": {
+        "length": 8.23,
+        "width": 7.12,
+        "height": 25.23
+      },
+      "center_of_mass": [
+        0.0,
+        0.0,
+        1.952
+      ],
+      "aspect_ratio": 3.542,
+      "num_faces": 120,
+      "num_edges": 180,
+      "num_vertices": 62,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.2026833970057931,
+        "std": 0.47353076652326315,
+        "max": 1.047197568296098,
+        "min": -0.2617996960074169
+      }
+    },
+    "simplification": {
+      "original_faces": 120,
+      "simplified_faces": 120,
+      "reduction_pct": 0.0,
+      "method": "skipped (already below target)"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 1,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 10,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 6,
+      "num_chamfers": 0,
+      "num_teeth": 13
+    }
+  },
+  {
+    "component_id": "COMP_026",
+    "type": "Fastener",
+    "assembly": "Seat Assembly",
+    "file": "COMP_026_Fastener.stl",
+    "raw_faces": 120,
+    "geometry_features": {
+      "volume_mm3": 1667.57,
+      "surface_area_mm2": 1065.55,
+      "bbox_mm": {
+        "length": 13.19,
+        "width": 11.42,
+        "height": 34.16
+      },
+      "center_of_mass": [
+        -0.0,
+        -0.0,
+        2.484
+      ],
+      "aspect_ratio": 2.991,
+      "num_faces": 120,
+      "num_edges": 180,
+      "num_vertices": 62,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.20268339700579316,
+        "std": 0.47353076652321885,
+        "max": 1.0471975777189684,
+        "min": -0.26179961392232
+      }
+    },
+    "simplification": {
+      "original_faces": 120,
+      "simplified_faces": 120,
+      "reduction_pct": 0.0,
+      "method": "skipped (already below target)"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 1,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 10,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 6,
+      "num_chamfers": 0,
+      "num_teeth": 12
+    }
+  },
+  {
+    "component_id": "COMP_027",
+    "type": "Gear",
+    "assembly": "Seat Assembly",
+    "file": "COMP_027_Gear.stl",
+    "raw_faces": 808,
+    "geometry_features": {
+      "volume_mm3": 29110.87,
+      "surface_area_mm2": 10635.41,
+      "bbox_mm": {
+        "length": 62.02,
+        "width": 62.02,
+        "height": 11.91
+      },
+      "center_of_mass": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "aspect_ratio": 5.207,
+      "num_faces": 808,
+      "num_edges": 1212,
+      "num_vertices": 412,
+      "is_watertight": true,
+      "euler_number": 8,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": -0.4765765114326704,
+        "std": 2.0703369839576315,
+        "max": 1.5707963267949019,
+        "min": -4.581489686892661
+      }
+    },
+    "simplification": {
+      "original_faces": 808,
+      "simplified_faces": 404,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 122,
+      "detected_cylindrical_faces": 5,
+      "detected_fillet_like_patches": 4,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 127,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 1,
+      "num_fillets": 0,
+      "num_cylindrical": 26,
+      "num_planar": 2,
+      "num_chamfers": 0,
+      "num_teeth": 24
+    }
+  },
+  {
+    "component_id": "COMP_028",
+    "type": "Gear",
+    "assembly": "Seat Assembly",
+    "file": "COMP_028_Gear.stl",
+    "raw_faces": 754,
+    "geometry_features": {
+      "volume_mm3": 13413.65,
+      "surface_area_mm2": 6408.48,
+      "bbox_mm": {
+        "length": 46.39,
+        "width": 46.51,
+        "height": 11.21
+      },
+      "center_of_mass": [
+        -0.123,
+        0.0,
+        0.0
+      ],
+      "aspect_ratio": 4.148,
+      "num_faces": 754,
+      "num_edges": 1131,
+      "num_vertices": 379,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": -0.43656253852182,
+        "std": 2.0126210080886766,
+        "max": 1.7016976428200445,
+        "min": -4.712389531742938
+      }
+    },
+    "simplification": {
+      "original_faces": 754,
+      "simplified_faces": 376,
+      "reduction_pct": 50.1,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 89,
+      "detected_cylindrical_faces": 20,
+      "detected_fillet_like_patches": 18,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 109,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 1,
+      "num_fillets": 0,
+      "num_cylindrical": 23,
+      "num_planar": 2,
+      "num_chamfers": 0,
+      "num_teeth": 21
+    }
+  },
+  {
+    "component_id": "COMP_029",
+    "type": "Panel",
+    "assembly": "Door Module",
+    "file": "COMP_029_Panel.stl",
+    "raw_faces": 412,
+    "geometry_features": {
+      "volume_mm3": 41191.0,
+      "surface_area_mm2": 37165.03,
+      "bbox_mm": {
+        "length": 152.15,
+        "width": 118.05,
+        "height": 2.3
+      },
+      "center_of_mass": [
+        0.027,
+        -0.062,
+        -0.0
+      ],
+      "aspect_ratio": 66.104,
+      "num_faces": 412,
+      "num_edges": 618,
+      "num_vertices": 200,
+      "is_watertight": true,
+      "euler_number": -6,
+      "topological_genus": 4,
+      "curvature": {
+        "mean": -5.026548245743796,
+        "std": 2.4199101797393894,
+        "max": 3.141592653590255,
+        "min": -8.377591581782347
+      }
+    },
+    "simplification": {
+      "original_faces": 412,
+      "simplified_faces": 206,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 4,
+      "detected_planar_faces": 6,
+      "detected_cylindrical_faces": 4,
+      "detected_fillet_like_patches": 4,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 10,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 4,
+      "num_fillets": 0,
+      "num_cylindrical": 4,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_030",
+    "type": "Panel",
+    "assembly": "Door Module",
+    "file": "COMP_030_Panel.stl",
+    "raw_faces": 912,
+    "geometry_features": {
+      "volume_mm3": 82867.18,
+      "surface_area_mm2": 49459.4,
+      "bbox_mm": {
+        "length": 211.79,
+        "width": 110.99,
+        "height": 3.55
+      },
+      "center_of_mass": [
+        -0.267,
+        -0.006,
+        -0.0
+      ],
+      "aspect_ratio": 59.678,
+      "num_faces": 912,
+      "num_edges": 1368,
+      "num_vertices": 440,
+      "is_watertight": true,
+      "euler_number": -16,
+      "topological_genus": 9,
+      "curvature": {
+        "mean": -6.711584305396505,
+        "std": 2.0434161532805493,
+        "max": 3.1415926535924825,
+        "min": -9.686589441649868
+      }
+    },
+    "simplification": {
+      "original_faces": 912,
+      "simplified_faces": 456,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 9,
+      "detected_planar_faces": 6,
+      "detected_cylindrical_faces": 9,
+      "detected_fillet_like_patches": 9,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 15,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 9,
+      "num_fillets": 0,
+      "num_cylindrical": 9,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_031",
+    "type": "Bracket",
+    "assembly": "Door Module",
+    "file": "COMP_031_Bracket.stl",
+    "raw_faces": 524,
+    "geometry_features": {
+      "volume_mm3": 31646.81,
+      "surface_area_mm2": 12695.93,
+      "bbox_mm": {
+        "length": 94.27,
+        "width": 43.16,
+        "height": 33.41
+      },
+      "center_of_mass": [
+        -15.987,
+        0.019,
+        -7.829
+      ],
+      "aspect_ratio": 2.822,
+      "num_faces": 524,
+      "num_edges": 786,
+      "num_vertices": 254,
+      "is_watertight": true,
+      "euler_number": -8,
+      "topological_genus": 5,
+      "curvature": {
+        "mean": -1.3852692015828443,
+        "std": 0.6620697297653799,
+        "max": 1.5707963267949143,
+        "min": -1.8325996959447757
+      }
+    },
+    "simplification": {
+      "original_faces": 524,
+      "simplified_faces": 262,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 5,
+      "detected_planar_faces": 8,
+      "detected_cylindrical_faces": 5,
+      "detected_fillet_like_patches": 5,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 13,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 5,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_032",
+    "type": "Bracket",
+    "assembly": "Door Module",
+    "file": "COMP_032_Bracket.stl",
+    "raw_faces": 524,
+    "geometry_features": {
+      "volume_mm3": 35448.1,
+      "surface_area_mm2": 13907.51,
+      "bbox_mm": {
+        "length": 91.24,
+        "width": 52.57,
+        "height": 26.04
+      },
+      "center_of_mass": [
+        -13.024,
+        -0.024,
+        -6.275
+      ],
+      "aspect_ratio": 3.504,
+      "num_faces": 524,
+      "num_edges": 786,
+      "num_vertices": 254,
+      "is_watertight": true,
+      "euler_number": -8,
+      "topological_genus": 5,
+      "curvature": {
+        "mean": -1.1873736013567804,
+        "std": 0.5707395683486882,
+        "max": 1.5707963267951959,
+        "min": -1.5707963267948468
+      }
+    },
+    "simplification": {
+      "original_faces": 524,
+      "simplified_faces": 262,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 5,
+      "detected_planar_faces": 8,
+      "detected_cylindrical_faces": 5,
+      "detected_fillet_like_patches": 5,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 13,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 5,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_033",
+    "type": "Fastener",
+    "assembly": "Door Module",
+    "file": "COMP_033_Fastener.stl",
+    "raw_faces": 120,
+    "geometry_features": {
+      "volume_mm3": 2027.07,
+      "surface_area_mm2": 1234.29,
+      "bbox_mm": {
+        "length": 13.8,
+        "width": 11.95,
+        "height": 38.76
+      },
+      "center_of_mass": [
+        0.0,
+        0.0,
+        2.541
+      ],
+      "aspect_ratio": 3.243,
+      "num_faces": 120,
+      "num_edges": 180,
+      "num_vertices": 62,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.20268339700579321,
+        "std": 0.4735307665231955,
+        "max": 1.0471976002667702,
+        "min": -0.26179956738080357
+      }
+    },
+    "simplification": {
+      "original_faces": 120,
+      "simplified_faces": 120,
+      "reduction_pct": 0.0,
+      "method": "skipped (already below target)"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 1,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 10,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 6,
+      "num_chamfers": 0,
+      "num_teeth": 9
+    }
+  },
+  {
+    "component_id": "COMP_034",
+    "type": "Fastener",
+    "assembly": "Door Module",
+    "file": "COMP_034_Fastener.stl",
+    "raw_faces": 120,
+    "geometry_features": {
+      "volume_mm3": 1405.43,
+      "surface_area_mm2": 946.21,
+      "bbox_mm": {
+        "length": 13.24,
+        "width": 11.46,
+        "height": 29.59
+      },
+      "center_of_mass": [
+        0.0,
+        -0.0,
+        1.801
+      ],
+      "aspect_ratio": 2.581,
+      "num_faces": 120,
+      "num_edges": 180,
+      "num_vertices": 62,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.2026833970057931,
+        "std": 0.4735307665231895,
+        "max": 1.0471975707382812,
+        "min": -0.26179952690076114
+      }
+    },
+    "simplification": {
+      "original_faces": 120,
+      "simplified_faces": 120,
+      "reduction_pct": 0.0,
+      "method": "skipped (already below target)"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 1,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 10,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 6,
+      "num_chamfers": 0,
+      "num_teeth": 10
+    }
+  },
+  {
+    "component_id": "COMP_035",
+    "type": "Connector",
+    "assembly": "Door Module",
+    "file": "COMP_035_Connector.stl",
+    "raw_faces": 356,
+    "geometry_features": {
+      "volume_mm3": 11442.26,
+      "surface_area_mm2": 4880.54,
+      "bbox_mm": {
+        "length": 39.8,
+        "width": 39.8,
+        "height": 22.05
+      },
+      "center_of_mass": [
+        0.0,
+        0.0,
+        -2.04
+      ],
+      "aspect_ratio": 1.805,
+      "num_faces": 356,
+      "num_edges": 534,
+      "num_vertices": 178,
+      "is_watertight": true,
+      "euler_number": 0,
+      "topological_genus": 1,
+      "curvature": {
+        "mean": -4.989766402809692e-17,
+        "std": 0.2149558399155932,
+        "max": 0.1963500892807657,
+        "min": -0.26179970426295274
+      }
+    },
+    "simplification": {
+      "original_faces": 356,
+      "simplified_faces": 200,
+      "reduction_pct": 43.8,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 1,
+      "detected_planar_faces": 3,
+      "detected_cylindrical_faces": 3,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 6,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 2,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_036",
+    "type": "Connector",
+    "assembly": "Door Module",
+    "file": "COMP_036_Connector.stl",
+    "raw_faces": 352,
+    "geometry_features": {
+      "volume_mm3": 7510.62,
+      "surface_area_mm2": 3543.13,
+      "bbox_mm": {
+        "length": 27.26,
+        "width": 27.26,
+        "height": 30.84
+      },
+      "center_of_mass": [
+        0.0,
+        -0.0,
+        -2.854
+      ],
+      "aspect_ratio": 1.131,
+      "num_faces": 352,
+      "num_edges": 528,
+      "num_vertices": 176,
+      "is_watertight": true,
+      "euler_number": 0,
+      "topological_genus": 1,
+      "curvature": {
+        "mean": 2.0185873175002847e-17,
+        "std": 0.2161737297747387,
+        "max": 0.19635043963276555,
+        "min": -0.26179968402060627
+      }
+    },
+    "simplification": {
+      "original_faces": 352,
+      "simplified_faces": 200,
+      "reduction_pct": 43.2,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 1,
+      "detected_planar_faces": 3,
+      "detected_cylindrical_faces": 3,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 6,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 2,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_037",
+    "type": "Housing",
+    "assembly": "Trunk Module",
+    "file": "COMP_037_Housing.stl",
+    "raw_faces": 428,
+    "geometry_features": {
+      "volume_mm3": 102294.39,
+      "surface_area_mm2": 52928.08,
+      "bbox_mm": {
+        "length": 112.85,
+        "width": 77.32,
+        "height": 50.48
+      },
+      "center_of_mass": [
+        0.001,
+        -0.0,
+        -6.526
+      ],
+      "aspect_ratio": 2.235,
+      "num_faces": 428,
+      "num_edges": 642,
+      "num_vertices": 208,
+      "is_watertight": true,
+      "euler_number": -6,
+      "topological_genus": 4,
+      "curvature": {
+        "mean": -1.7520420568096733,
+        "std": 0.9235170348501769,
+        "max": 1.5707963267950333,
+        "min": -2.3561987693433366
+      }
+    },
+    "simplification": {
+      "original_faces": 428,
+      "simplified_faces": 214,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 4,
+      "detected_planar_faces": 11,
+      "detected_cylindrical_faces": 4,
+      "detected_fillet_like_patches": 4,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 15,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 4,
+      "num_fillets": 0,
+      "num_cylindrical": 4,
+      "num_planar": 10,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_038",
+    "type": "Housing",
+    "assembly": "Trunk Module",
+    "file": "COMP_038_Housing.stl",
+    "raw_faces": 528,
+    "geometry_features": {
+      "volume_mm3": 69223.33,
+      "surface_area_mm2": 36192.12,
+      "bbox_mm": {
+        "length": 83.97,
+        "width": 65.01,
+        "height": 46.56
+      },
+      "center_of_mass": [
+        -0.072,
+        -0.004,
+        -5.137
+      ],
+      "aspect_ratio": 1.803,
+      "num_faces": 528,
+      "num_edges": 792,
+      "num_vertices": 256,
+      "is_watertight": true,
+      "euler_number": -8,
+      "topological_genus": 5,
+      "curvature": {
+        "mean": -0.9817477042468107,
+        "std": 0.6209117666141792,
+        "max": 1.5707963267949747,
+        "min": -1.5707963267948983
+      }
+    },
+    "simplification": {
+      "original_faces": 528,
+      "simplified_faces": 264,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 5,
+      "detected_planar_faces": 11,
+      "detected_cylindrical_faces": 5,
+      "detected_fillet_like_patches": 5,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 16,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 5,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 10,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_039",
+    "type": "Support",
+    "assembly": "Trunk Module",
+    "file": "COMP_039_Support.stl",
+    "raw_faces": 166,
+    "geometry_features": {
+      "volume_mm3": 22829.75,
+      "surface_area_mm2": 7768.56,
+      "bbox_mm": {
+        "length": 89.86,
+        "width": 20.95,
+        "height": 64.77
+      },
+      "center_of_mass": [
+        0.003,
+        -0.031,
+        -21.059
+      ],
+      "aspect_ratio": 4.288,
+      "num_faces": 166,
+      "num_edges": 249,
+      "num_vertices": 85,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.2833593533190163,
+        "std": 0.8745010349896756,
+        "max": 2.356194913558154,
+        "min": -0.7853982694104182
+      }
+    },
+    "simplification": {
+      "original_faces": 166,
+      "simplified_faces": 166,
+      "reduction_pct": 0.0,
+      "method": "skipped (already below target)"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 2,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 11,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 4,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 3,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_040",
+    "type": "Support",
+    "assembly": "Trunk Module",
+    "file": "COMP_040_Support.stl",
+    "raw_faces": 110,
+    "geometry_features": {
+      "volume_mm3": 17507.36,
+      "surface_area_mm2": 6648.33,
+      "bbox_mm": {
+        "length": 82.55,
+        "width": 22.02,
+        "height": 49.64
+      },
+      "center_of_mass": [
+        0.0,
+        0.0,
+        -15.467
+      ],
+      "aspect_ratio": 3.749,
+      "num_faces": 110,
+      "num_edges": 165,
+      "num_vertices": 57,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.2204626423572621,
+        "std": 0.903964045385605,
+        "max": 1.5707963267948983,
+        "min": -0.7853982390617764
+      }
+    },
+    "simplification": {
+      "original_faces": 110,
+      "simplified_faces": 110,
+      "reduction_pct": 0.0,
+      "method": "skipped (already below target)"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 7,
+      "detected_cylindrical_faces": 1,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 8,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 3,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_041",
+    "type": "Cover",
+    "assembly": "Trunk Module",
+    "file": "COMP_041_Cover.stl",
+    "raw_faces": 812,
+    "geometry_features": {
+      "volume_mm3": 35812.92,
+      "surface_area_mm2": 21818.86,
+      "bbox_mm": {
+        "length": 100.65,
+        "width": 100.46,
+        "height": 3.58
+      },
+      "center_of_mass": [
+        0.005,
+        0.075,
+        0.0
+      ],
+      "aspect_ratio": 28.119,
+      "num_faces": 812,
+      "num_edges": 1218,
+      "num_vertices": 392,
+      "is_watertight": true,
+      "euler_number": -14,
+      "topological_genus": 8,
+      "curvature": {
+        "mean": -1.9554811415201758,
+        "std": 0.5674493415999092,
+        "max": 1.5707963267949783,
+        "min": -2.3561986714263936
+      }
+    },
+    "simplification": {
+      "original_faces": 812,
+      "simplified_faces": 406,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 8,
+      "detected_planar_faces": 6,
+      "detected_cylindrical_faces": 8,
+      "detected_fillet_like_patches": 8,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 14,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 8,
+      "num_fillets": 0,
+      "num_cylindrical": 8,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_042",
+    "type": "Cover",
+    "assembly": "Trunk Module",
+    "file": "COMP_042_Cover.stl",
+    "raw_faces": 812,
+    "geometry_features": {
+      "volume_mm3": 38983.37,
+      "surface_area_mm2": 22050.18,
+      "bbox_mm": {
+        "length": 88.22,
+        "width": 114.97,
+        "height": 3.89
+      },
+      "center_of_mass": [
+        -0.066,
+        -0.111,
+        0.0
+      ],
+      "aspect_ratio": 29.592,
+      "num_faces": 812,
+      "num_edges": 1218,
+      "num_vertices": 392,
+      "is_watertight": true,
+      "euler_number": -14,
+      "topological_genus": 8,
+      "curvature": {
+        "mean": -2.2760518204578974,
+        "std": 0.6652646184624774,
+        "max": 1.5707963267949197,
+        "min": -2.879799160681375
+      }
+    },
+    "simplification": {
+      "original_faces": 812,
+      "simplified_faces": 406,
+      "reduction_pct": 50.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 8,
+      "detected_planar_faces": 6,
+      "detected_cylindrical_faces": 8,
+      "detected_fillet_like_patches": 8,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 14,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 8,
+      "num_fillets": 0,
+      "num_cylindrical": 8,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_043",
+    "type": "Fastener",
+    "assembly": "Trunk Module",
+    "file": "COMP_043_Fastener.stl",
+    "raw_faces": 120,
+    "geometry_features": {
+      "volume_mm3": 1272.24,
+      "surface_area_mm2": 885.84,
+      "bbox_mm": {
+        "length": 12.08,
+        "width": 10.46,
+        "height": 30.8
+      },
+      "center_of_mass": [
+        0.0,
+        0.0,
+        2.315
+      ],
+      "aspect_ratio": 2.943,
+      "num_faces": 120,
+      "num_edges": 180,
+      "num_vertices": 62,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.2026833970057931,
+        "std": 0.4735307665232135,
+        "max": 1.0471975540459075,
+        "min": -0.26179963177649235
+      }
+    },
+    "simplification": {
+      "original_faces": 120,
+      "simplified_faces": 120,
+      "reduction_pct": 0.0,
+      "method": "skipped (already below target)"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 1,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 10,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 6,
+      "num_chamfers": 0,
+      "num_teeth": 12
+    }
+  },
+  {
+    "component_id": "COMP_044",
+    "type": "Fastener",
+    "assembly": "Trunk Module",
+    "file": "COMP_044_Fastener.stl",
+    "raw_faces": 120,
+    "geometry_features": {
+      "volume_mm3": 680.72,
+      "surface_area_mm2": 567.18,
+      "bbox_mm": {
+        "length": 10.67,
+        "width": 9.24,
+        "height": 20.88
+      },
+      "center_of_mass": [
+        -0.0,
+        -0.0,
+        1.64
+      ],
+      "aspect_ratio": 2.259,
+      "num_faces": 120,
+      "num_edges": 180,
+      "num_vertices": 62,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.2026833970057931,
+        "std": 0.4735307665232027,
+        "max": 1.0471975816187875,
+        "min": -0.26179954792376403
+      }
+    },
+    "simplification": {
+      "original_faces": 120,
+      "simplified_faces": 120,
+      "reduction_pct": 0.0,
+      "method": "skipped (already below target)"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 1,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 10,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 6,
+      "num_chamfers": 0,
+      "num_teeth": 11
+    }
+  },
+  {
+    "component_id": "COMP_045",
+    "type": "Shaft",
+    "assembly": "Trunk Module",
+    "file": "COMP_045_Shaft.stl",
+    "raw_faces": 412,
+    "geometry_features": {
+      "volume_mm3": 9243.71,
+      "surface_area_mm2": 4176.71,
+      "bbox_mm": {
+        "length": 11.03,
+        "width": 11.03,
+        "height": 134.82
+      },
+      "center_of_mass": [
+        -0.033,
+        0.0,
+        -10.57
+      ],
+      "aspect_ratio": 12.221,
+      "num_faces": 412,
+      "num_edges": 618,
+      "num_vertices": 208,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.22466916593007039,
+        "std": 0.7607233216448006,
+        "max": 1.374447333100207,
+        "min": -3.5342917451490736
+      }
+    },
+    "simplification": {
+      "original_faces": 412,
+      "simplified_faces": 388,
+      "reduction_pct": 5.8,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 9,
+      "detected_cylindrical_faces": 3,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 12,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 0,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_046",
+    "type": "Shaft",
+    "assembly": "Trunk Module",
+    "file": "COMP_046_Shaft.stl",
+    "raw_faces": 280,
+    "geometry_features": {
+      "volume_mm3": 6650.32,
+      "surface_area_mm2": 3220.57,
+      "bbox_mm": {
+        "length": 10.01,
+        "width": 10.01,
+        "height": 110.53
+      },
+      "center_of_mass": [
+        -0.035,
+        -0.0,
+        -7.959
+      ],
+      "aspect_ratio": 11.047,
+      "num_faces": 280,
+      "num_edges": 420,
+      "num_vertices": 142,
+      "is_watertight": true,
+      "euler_number": 2,
+      "topological_genus": 0,
+      "curvature": {
+        "mean": 0.3802544048605882,
+        "std": 0.8268133906567539,
+        "max": 1.3744470598830167,
+        "min": -2.0616703842770665
+      }
+    },
+    "simplification": {
+      "original_faces": 280,
+      "simplified_faces": 266,
+      "reduction_pct": 5.0,
+      "method": "quadric_edge_collapse"
+    },
+    "detected_features": {
+      "detected_holes_topological": 0,
+      "detected_planar_faces": 7,
+      "detected_cylindrical_faces": 2,
+      "detected_fillet_like_patches": 0,
+      "detected_chamfer_like_patches": 0,
+      "other_curved_patches": 0,
+      "total_surface_patches": 9,
+      "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"
+    },
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 0,
+      "num_chamfers": 0
+    }
+  }
+]

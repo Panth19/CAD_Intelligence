@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAD Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --bg:#0e1116; --panel:#161b22; --panel-2:#1c222b; --line:#2a323d;
+  --blueprint:#4fb0ff; --blueprint-dim:#2f6fa8; --accent-2:#7ee0c3;
+  --warn:#e8a33d; --danger:#e2664f;
+  --text:#e7ecf3; --text-dim:#8b96a3; --text-faint:#5a6472;
+  --mono:'IBM Plex Mono',monospace; --sans:'Space Grotesk',sans-serif;
+  --radius:3px;
+}
+:root:not([data-theme="light"]){}
+:root[data-theme="light"]{
+  --bg:#f4f6f9; --panel:#ffffff; --panel-2:#eef1f5; --line:#d7dee6;
+  --text:#131820; --text-dim:#4a5563; --text-faint:#8a94a3;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--sans);
+  min-height:100vh; overflow-x:hidden;
+}
+::selection{background:var(--blueprint); color:#0e1116;}
+::-webkit-scrollbar{width:8px; height:8px;}
+::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px;}
+
+/* ---------- HEADER ---------- */
+header{
+  border-bottom:1px solid var(--line);
+  padding:22px 32px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(180deg, var(--panel) 0%, var(--bg) 100%);
+}
+.brand{display:flex; align-items:baseline; gap:12px;}
+.brand h1{font-size:19px; font-weight:600; letter-spacing:-0.01em;}
+.brand .tag{font-family:var(--mono); font-size:11px; color:var(--blueprint); letter-spacing:0.02em;}
+.header-stats{display:flex; gap:28px;}
+.hstat{text-align:right;}
+.hstat .n{font-family:var(--mono); font-size:20px; font-weight:600; color:var(--blueprint); line-height:1;}
+.hstat .l{font-size:10.5px; color:var(--text-faint); margin-top:3px;}
+
+/* ---------- PIPELINE STRIP ---------- */
+.pipeline{
+  display:flex; align-items:center; gap:0; padding:14px 32px;
+  background:var(--panel-2); border-bottom:1px solid var(--line);
+  font-family:var(--mono); font-size:11.5px; overflow-x:auto;
+}
+.pipeline .stage{
+  color:var(--text-dim); white-space:nowrap; padding:5px 12px;
+  border:1px solid var(--line); border-radius:var(--radius); background:var(--panel);
+}
+.pipeline .stage.active{color:var(--blueprint); border-color:var(--blueprint-dim);}
+.pipeline .arrow{color:var(--text-faint); padding:0 8px;}
+
+/* ---------- NAV ---------- */
+nav{
+  display:flex; gap:2px; padding:0 32px; background:var(--bg);
+  border-bottom:1px solid var(--line); overflow-x:auto;
+}
+nav button{
+  font-family:var(--sans); font-size:13.5px; font-weight:500; color:var(--text-dim);
+  background:none; border:none; padding:13px 16px; cursor:pointer;
+  border-bottom:2px solid transparent; white-space:nowrap;
+}
+nav button:hover{color:var(--text);}
+nav button.active{color:var(--blueprint); border-bottom-color:var(--blueprint);}
+
+main{padding:28px 32px 60px; max-width:1400px; margin:0 auto;}
+.view{display:none;}
+.view.active{display:block; animation:fadein .25s ease;}
+@keyframes fadein{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+/* ---------- CARD / PANEL ---------- */
+.panel{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px;
+}
+.panel + .panel{margin-top:18px;}
+.panel h2{font-size:14px; font-weight:600; margin-bottom:14px; display:flex; align-items:center; gap:8px;}
+.panel h2 .dot{width:6px; height:6px; border-radius:50%; background:var(--blueprint);}
+.grid-2{display:grid; grid-template-columns:1.1fr 1fr; gap:18px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+@media(max-width:920px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+
+/* ---------- OVERVIEW ---------- */
+.metric-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-bottom:18px;}
+.metric{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 18px;
+}
+.metric .v{font-family:var(--mono); font-size:26px; font-weight:600; color:var(--blueprint);}
+.metric .l{font-size:11.5px; color:var(--text-dim); margin-top:4px;}
+.bar-row{display:flex; align-items:center; gap:10px; margin:7px 0; font-size:12.5px;}
+.bar-row .name{width:110px; color:var(--text-dim); flex-shrink:0;}
+.bar-track{flex:1; height:7px; background:var(--panel-2); border-radius:4px; overflow:hidden;}
+.bar-fill{height:100%; background:var(--blueprint);}
+.bar-row .num{font-family:var(--mono); width:26px; text-align:right; color:var(--text-faint);}
+
+/* ---------- COMPONENTS VIEW ---------- */
+.comp-layout{display:grid; grid-template-columns:280px 1fr; gap:18px;}
+@media(max-width:920px){.comp-layout{grid-template-columns:1fr;}}
+.comp-filters{display:flex; flex-direction:column; gap:6px;}
+.filter-group{margin-bottom:14px;}
+.filter-group .fl{font-size:10.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px;}
+select, input[type=text]{
+  width:100%; background:var(--panel-2); border:1px solid var(--line); color:var(--text);
+  padding:8px 10px; border-radius:var(--radius); font-family:var(--sans); font-size:13px;
+}
+.comp-list{max-height:520px; overflow-y:auto; border:1px solid var(--line); border-radius:var(--radius);}
+.comp-item{
+  padding:10px 12px; border-bottom:1px solid var(--line); cursor:pointer;
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+}
+.comp-item:last-child{border-bottom:none;}
+.comp-item:hover{background:var(--panel-2);}
+.comp-item.selected{background:var(--panel-2); border-left:3px solid var(--blueprint); padding-left:9px;}
+.comp-item .cid{font-family:var(--mono); font-size:11.5px; color:var(--text-dim);}
+.comp-item .ctype{font-size:12.5px; font-weight:500;}
+.comp-item .conf{font-family:var(--mono); font-size:10.5px; color:var(--accent-2);}
+
+.viewer-wrap{background:var(--panel-2); border-radius:var(--radius); border:1px solid var(--line);}
+#viewer{width:100%; height:280px; display:block; border-radius:var(--radius);}
+.detail-header{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;}
+.detail-header h3{font-size:17px; font-weight:600;}
+.badge{
+  font-family:var(--mono); font-size:11px; padding:3px 9px; border-radius:12px;
+  border:1px solid var(--blueprint-dim); color:var(--blueprint);
+}
+.stat-table{width:100%; font-size:12.5px; border-collapse:collapse;}
+.stat-table td{padding:6px 4px; border-bottom:1px solid var(--line);}
+.stat-table td:first-child{color:var(--text-dim); width:55%;}
+.stat-table td:last-child{font-family:var(--mono); text-align:right; color:var(--text);}
+.feat-compare{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; font-size:11.5px; text-align:center;}
+.feat-compare .head{color:var(--text-faint); font-size:10px; text-transform:uppercase; letter-spacing:.03em;}
+.feat-compare .cell{font-family:var(--mono); padding:6px 4px; background:var(--panel-2); border-radius:var(--radius);}
+.feat-compare .match{color:var(--accent-2);}
+.feat-compare .mismatch{color:var(--warn);}
+
+/* ---------- ASSEMBLY TREE ---------- */
+.asm-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px;}
+.asm-card h3{font-size:13.5px; margin-bottom:10px; color:var(--blueprint);}
+.asm-comp{
+  font-family:var(--mono); font-size:11.5px; padding:6px 8px; margin-bottom:4px;
+  background:var(--panel-2); border-radius:var(--radius); display:flex; justify-content:space-between;
+  cursor:pointer;
+}
+.asm-comp:hover{outline:1px solid var(--blueprint-dim);}
+.asm-comp .t{color:var(--text-dim);}
+
+/* ---------- GRAPH ---------- */
+#graph-svg{width:100%; height:560px; background:var(--panel-2); border-radius:var(--radius); border:1px solid var(--line);}
+.legend{display:flex; gap:16px; margin-top:10px; font-size:11.5px; color:var(--text-dim); flex-wrap:wrap;}
+.legend .sw{width:9px; height:9px; border-radius:50%; display:inline-block; margin-right:5px;}
+
+/* ---------- ML ---------- */
+.cm-table{border-collapse:collapse; font-family:var(--mono); font-size:10.5px;}
+.cm-table td, .cm-table th{padding:5px 7px; text-align:center; border:1px solid var(--line);}
+.cm-table th{color:var(--text-dim); font-weight:500;}
+.cm-cell-0{color:var(--text-faint);}
+.imp-row{display:flex; align-items:center; gap:8px; margin:6px 0; font-size:12px;}
+.imp-row .name{width:150px; color:var(--text-dim); font-family:var(--mono); font-size:11px;}
+
+/* ---------- ASSISTANT ---------- */
+.chat-box{display:flex; gap:8px; margin-bottom:16px;}
+.chat-box input{flex:1;}
+.chat-box button{
+  background:var(--blueprint); color:#0b0f14; border:none; padding:9px 18px;
+  border-radius:var(--radius); font-weight:600; font-size:13px; cursor:pointer;
+}
+.chat-box button:hover{background:var(--accent-2);}
+.suggestions{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
+.sugg{
+  font-family:var(--mono); font-size:11px; color:var(--text-dim); background:var(--panel-2);
+  border:1px solid var(--line); border-radius:12px; padding:5px 11px; cursor:pointer;
+}
+.sugg:hover{color:var(--blueprint); border-color:var(--blueprint-dim);}
+.result-block{border-top:1px solid var(--line); padding-top:14px; margin-top:14px;}
+.result-block .interp{font-size:13px; color:var(--text-dim); margin-bottom:8px;}
+.result-block .interp b{color:var(--text);}
+.sql-line{font-family:var(--mono); font-size:10.5px; color:var(--text-faint); background:var(--panel-2); padding:8px 10px; border-radius:var(--radius); margin-bottom:10px; overflow-x:auto; white-space:pre;}
+.result-list{display:flex; flex-direction:column; gap:4px;}
+.result-row{font-family:var(--mono); font-size:11.5px; display:flex; justify-content:space-between; padding:6px 10px; background:var(--panel-2); border-radius:var(--radius);}
+
+footer{padding:26px 32px; text-align:center; color:var(--text-faint); font-size:11px; border-top:1px solid var(--line);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>CAD Intelligence Platform</h1>
+    <span class="tag">// component recognition &amp; engineering knowledge graph</span>
+  </div>
+  <div class="header-stats">
+    <div class="hstat"><div class="n" id="hs-components">–</div><div class="l">components</div></div>
+    <div class="hstat"><div class="n" id="hs-accuracy">–</div><div class="l">CV accuracy</div></div>
+    <div class="hstat"><div class="n" id="hs-edges">–</div><div class="l">graph edges</div></div>
+  </div>
+</header>
+
+<div class="pipeline" id="pipeline-strip"></div>
+
+<nav id="nav">
+  <button data-view="overview" class="active">Overview</button>
+  <button data-view="components">Components</button>
+  <button data-view="assembly">Assembly</button>
+  <button data-view="graph">Knowledge Graph</button>
+  <button data-view="ml">AI Model</button>
+  <button data-view="assistant">Engineering Assistant</button>
+</nav>
+
+<main>
+
+  <!-- OVERVIEW -->
+  <div class="view active" id="view-overview">
+    <div class="metric-grid" id="metric-grid"></div>
+    <div class="grid-2">
+      <div class="panel">
+        <h2><span class="dot"></span>Components by type</h2>
+        <div id="by-type"></div>
+      </div>
+      <div class="panel">
+        <h2><span class="dot"></span>Components by assembly</h2>
+        <div id="by-assembly"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2><span class="dot"></span>What this system does</h2>
+      <p style="font-size:13px; color:var(--text-dim); line-height:1.7; max-width:760px;">
+      Every component in this platform is a real, generated 3D solid (STL) — processed through an actual
+      geometry pipeline: mesh validation and cleaning, quadric-decimation simplification, geometric feature
+      extraction (volume, surface area, bounding box, curvature), topology-based feature detection (holes,
+      planar / cylindrical patches, fillets), a trained Random Forest classifier for component recognition,
+      and an assembly-level knowledge graph queryable in plain English. No step here is mocked: the numbers
+      below come from re-running the pipeline against the underlying CAD files.
+      </p>
+    </div>
+  </div>
+
+  <!-- COMPONENTS -->
+  <div class="view" id="view-components">
+    <div class="comp-layout">
+      <div class="comp-filters">
+        <div class="filter-group">
+          <div class="fl">Search</div>
+          <input type="text" id="search-box" placeholder="COMP_017, bracket…">
+        </div>
+        <div class="filter-group">
+          <div class="fl">Type</div>
+          <select id="filter-type"><option value="">All types</option></select>
+        </div>
+        <div class="filter-group">
+          <div class="fl">Assembly</div>
+          <select id="filter-assembly"><option value="">All assemblies</option></select>
+        </div>
+        <div class="comp-list" id="comp-list"></div>
+      </div>
+      <div>
+        <div class="panel" style="margin-bottom:18px;">
+          <div class="viewer-wrap"><canvas id="viewer"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="detail-header">
+            <h3 id="d-title">Select a component</h3>
+            <span class="badge" id="d-badge">–</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <table class="stat-table" id="d-stats"></table>
+            </div>
+            <div>
+              <div class="fl" style="font-size:10.5px; color:var(--text-faint); text-transform:uppercase; margin-bottom:8px;">Detected vs. ground-truth features</div>
+              <div class="feat-compare" id="d-features"></div>
+              <div style="margin-top:14px; font-size:11px; color:var(--text-faint);" id="d-simplify"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASSEMBLY -->
+  <div class="view" id="view-assembly">
+    <div class="panel">
+      <h2><span class="dot"></span>Part → Assembly → Vehicle-area hierarchy</h2>
+      <div class="asm-grid" id="asm-grid"></div>
+    </div>
+  </div>
+
+  <!-- GRAPH -->
+  <div class="view" id="view-graph">
+    <div class="panel">
+      <h2><span class="dot"></span>Engineering knowledge graph</h2>
+      <p style="font-size:12px; color:var(--text-faint); margin-bottom:10px;">Drag nodes to explore. Scroll to zoom.</p>
+      <svg id="graph-svg"></svg>
+      <div class="legend">
+        <span><span class="sw" style="background:#4fb0ff"></span>Assembly</span>
+        <span><span class="sw" style="background:#7ee0c3"></span>Component</span>
+        <span><span class="sw" style="background:#e8a33d"></span>Feature</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ML -->
+  <div class="view" id="view-ml">
+    <div class="grid-2">
+      <div class="panel">
+        <h2><span class="dot"></span>Model evaluation</h2>
+        <table class="stat-table" id="ml-stats"></table>
+        <div style="margin-top:14px;">
+          <div class="fl" style="font-size:10.5px; color:var(--text-faint); text-transform:uppercase; margin-bottom:8px;">4-fold cross-validation scores</div>
+          <div id="cv-bars"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2><span class="dot"></span>Feature importance (Random Forest)</h2>
+        <div id="feat-importance"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2><span class="dot"></span>Confusion matrix (held-out test set)</h2>
+      <div style="overflow-x:auto;"><table class="cm-table" id="cm-table"></table></div>
+    </div>
+  </div>
+
+  <!-- ASSISTANT -->
+  <div class="view" id="view-assistant">
+    <div class="panel">
+      <h2><span class="dot"></span>Engineering intelligence assistant</h2>
+      <p style="font-size:12.5px; color:var(--text-faint); margin-bottom:14px;">
+        Ask about the components and assemblies below in plain English. Queries are parsed into structured
+        SQL against the real component database — the same logic that backs <span style="color:var(--text-dim)">POST /search-engineering-data</span>.
+      </p>
+      <div class="chat-box">
+        <input type="text" id="assistant-input" placeholder="e.g. brackets with more than 3 holes">
+        <button id="assistant-go">Ask</button>
+      </div>
+      <div class="suggestions" id="assistant-suggestions"></div>
+      <div id="assistant-result"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>AI-Powered CAD Intelligence &amp; Component Recognition Platform — geometry, ML and graph computed from real generated CAD solids</footer>
+
+<script id="dashboard-data" type="application/json">{"components": [{"id": "COMP_001", "type": "Bracket", "assembly": "Dashboard", "file": "COMP_001_Bracket.stl", "volume": 16170.09, "area": 8519.9, "bbox": {"length": 91.97, "width": 30.63, "height": 28.29}, "faces": 332, "edges": 498, "vertices": 162, "watertight": true, "simplification": {"original_faces": 332, "simplified_faces": 200, "reduction_pct": 39.8, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 3, "detected_planar_faces": 9, "detected_cylindrical_faces": 3, "detected_fillet_like_patches": 3, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 12, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 3, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 6, "num_chamfers": 0}, "prediction": "Bracket", "confidence": 80.0}, {"id": "COMP_002", "type": "Bracket", "assembly": "Dashboard", "file": "COMP_002_Bracket.stl", "volume": 24124.19, "area": 13931.18, "bbox": {"length": 89.46, "width": 50.24, "height": 39.14}, "faces": 624, "edges": 936, "vertices": 302, "watertight": true, "simplification": {"original_faces": 624, "simplified_faces": 312, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 6, "detected_planar_faces": 8, "detected_cylindrical_faces": 6, "detected_fillet_like_patches": 6, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 14, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 6, "num_fillets": 0, "num_cylindrical": 6, "num_planar": 6, "num_chamfers": 0}, "prediction": "Bracket", "confidence": 70.2}, {"id": "COMP_003", "type": "Panel", "assembly": "Dashboard", "file": "COMP_003_Panel.stl", "volume": 74410.0, "area": 47545.75, "bbox": {"length": 146.7, "width": 154.93, "height": 3.3}, "faces": 812, "edges": 1218, "vertices": 392, "watertight": true, "simplification": {"original_faces": 812, "simplified_faces": 406, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 8, "detected_planar_faces": 6, "detected_cylindrical_faces": 8, "detected_fillet_like_patches": 8, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 14, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 8, "num_fillets": 0, "num_cylindrical": 8, "num_planar": 6, "num_chamfers": 0}, "prediction": "Panel", "confidence": 82.5}, {"id": "COMP_004", "type": "Panel", "assembly": "Dashboard", "file": "COMP_004_Panel.stl", "volume": 83164.89, "area": 50211.29, "bbox": {"length": 194.5, "width": 123.12, "height": 3.49}, "faces": 712, "edges": 1068, "vertices": 344, "watertight": true, "simplification": {"original_faces": 712, "simplified_faces": 356, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 7, "detected_planar_faces": 6, "detected_cylindrical_faces": 7, "detected_fillet_like_patches": 7, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 13, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 7, "num_fillets": 0, "num_cylindrical": 7, "num_planar": 6, "num_chamfers": 0}, "prediction": "Panel", "confidence": 91.5}, {"id": "COMP_005", "type": "Cover", "assembly": "Dashboard", "file": "COMP_005_Cover.stl", "volume": 32082.0, "area": 20859.52, "bbox": {"length": 98.68, "width": 98.46, "height": 3.33}, "faces": 712, "edges": 1068, "vertices": 344, "watertight": true, "simplification": {"original_faces": 712, "simplified_faces": 356, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 7, "detected_planar_faces": 6, "detected_cylindrical_faces": 7, "detected_fillet_like_patches": 7, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 13, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 7, "num_fillets": 0, "num_cylindrical": 7, "num_planar": 6, "num_chamfers": 0}, "prediction": "Cover", "confidence": 62.0}, {"id": "COMP_006", "type": "Cover", "assembly": "Dashboard", "file": "COMP_006_Cover.stl", "volume": 59788.54, "area": 34319.64, "bbox": {"length": 148.97, "width": 108.41, "height": 3.72}, "faces": 512, "edges": 768, "vertices": 248, "watertight": true, "simplification": {"original_faces": 512, "simplified_faces": 256, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 5, "detected_planar_faces": 6, "detected_cylindrical_faces": 5, "detected_fillet_like_patches": 5, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 11, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 5, "num_fillets": 0, "num_cylindrical": 5, "num_planar": 6, "num_chamfers": 0}, "prediction": "Cover", "confidence": 80.5}, {"id": "COMP_007", "type": "Connector", "assembly": "Dashboard", "file": "COMP_007_Connector.stl", "volume": 15436.5, "area": 5977.13, "bbox": {"length": 44.29, "width": 44.29, "height": 24.02}, "faces": 356, "edges": 534, "vertices": 178, "watertight": true, "simplification": {"original_faces": 356, "simplified_faces": 200, "reduction_pct": 43.8, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 1, "detected_planar_faces": 3, "detected_cylindrical_faces": 3, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 6, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 2, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 2, "num_chamfers": 0}, "prediction": "Connector", "confidence": 94.3}, {"id": "COMP_008", "type": "Connector", "assembly": "Dashboard", "file": "COMP_008_Connector.stl", "volume": 15407.12, "area": 5999.66, "bbox": {"length": 44.75, "width": 44.75, "height": 23.48}, "faces": 352, "edges": 528, "vertices": 176, "watertight": true, "simplification": {"original_faces": 352, "simplified_faces": 200, "reduction_pct": 43.2, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 1, "detected_planar_faces": 3, "detected_cylindrical_faces": 3, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 6, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 2, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 2, "num_chamfers": 0}, "prediction": "Connector", "confidence": 94.3}, {"id": "COMP_009", "type": "Housing", "assembly": "Center Console", "file": "COMP_009_Housing.stl", "volume": 125593.14, "area": 64923.04, "bbox": {"length": 128.83, "width": 101.63, "height": 45.37}, "faces": 428, "edges": 642, "vertices": 208, "watertight": true, "simplification": {"original_faces": 428, "simplified_faces": 214, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 4, "detected_planar_faces": 11, "detected_cylindrical_faces": 4, "detected_fillet_like_patches": 4, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 15, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 4, "num_fillets": 0, "num_cylindrical": 4, "num_planar": 10, "num_chamfers": 0}, "prediction": "Housing", "confidence": 76.5}, {"id": "COMP_010", "type": "Housing", "assembly": "Center Console", "file": "COMP_010_Housing.stl", "volume": 83663.64, "area": 43389.49, "bbox": {"length": 98.16, "width": 82.02, "height": 41.45}, "faces": 228, "edges": 342, "vertices": 112, "watertight": true, "simplification": {"original_faces": 228, "simplified_faces": 200, "reduction_pct": 12.3, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 2, "detected_planar_faces": 11, "detected_cylindrical_faces": 2, "detected_fillet_like_patches": 2, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 13, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 2, "num_fillets": 0, "num_cylindrical": 2, "num_planar": 10, "num_chamfers": 0}, "prediction": "Housing", "confidence": 81.0}, {"id": "COMP_011", "type": "Support", "assembly": "Center Console", "file": "COMP_011_Support.stl", "volume": 19482.17, "area": 6634.51, "bbox": {"length": 74.32, "width": 17.28, "height": 80.56}, "faces": 110, "edges": 165, "vertices": 57, "watertight": true, "simplification": {"original_faces": 110, "simplified_faces": 110, "reduction_pct": 0.0, "method": "skipped (already below target)"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 7, "detected_cylindrical_faces": 1, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 8, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 3, "num_fillets": 0, "num_cylindrical": 4, "num_planar": 3, "num_chamfers": 0}, "prediction": "Support", "confidence": 79.0}, {"id": "COMP_012", "type": "Support", "assembly": "Center Console", "file": "COMP_012_Support.stl", "volume": 17636.95, "area": 6060.47, "bbox": {"length": 54.87, "width": 23.83, "height": 61.44}, "faces": 162, "edges": 243, "vertices": 83, "watertight": true, "simplification": {"original_faces": 162, "simplified_faces": 162, "reduction_pct": 0.0, "method": "skipped (already below target)"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 9, "detected_cylindrical_faces": 2, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 11, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 4, "num_fillets": 0, "num_cylindrical": 5, "num_planar": 3, "num_chamfers": 0}, "prediction": "Support", "confidence": 90.5}, {"id": "COMP_013", "type": "Connector", "assembly": "Center Console", "file": "COMP_013_Connector.stl", "volume": 18838.6, "area": 6568.93, "bbox": {"length": 41.6, "width": 41.6, "height": 33.22}, "faces": 356, "edges": 534, "vertices": 178, "watertight": true, "simplification": {"original_faces": 356, "simplified_faces": 200, "reduction_pct": 43.8, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 1, "detected_planar_faces": 3, "detected_cylindrical_faces": 3, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 6, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 2, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 2, "num_chamfers": 0}, "prediction": "Connector", "confidence": 91.8}, {"id": "COMP_014", "type": "Connector", "assembly": "Center Console", "file": "COMP_014_Connector.stl", "volume": 8199.18, "area": 3750.5, "bbox": {"length": 29.26, "width": 29.26, "height": 29.22}, "faces": 352, "edges": 528, "vertices": 176, "watertight": true, "simplification": {"original_faces": 352, "simplified_faces": 200, "reduction_pct": 43.2, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 1, "detected_planar_faces": 3, "detected_cylindrical_faces": 3, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 6, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 2, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 2, "num_chamfers": 0}, "prediction": "Connector", "confidence": 94.8}, {"id": "COMP_015", "type": "Bracket", "assembly": "Center Console", "file": "COMP_015_Bracket.stl", "volume": 36738.21, "area": 14048.58, "bbox": {"length": 88.05, "width": 49.19, "height": 38.36}, "faces": 324, "edges": 486, "vertices": 158, "watertight": true, "simplification": {"original_faces": 324, "simplified_faces": 200, "reduction_pct": 38.3, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 3, "detected_planar_faces": 8, "detected_cylindrical_faces": 3, "detected_fillet_like_patches": 3, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 11, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 3, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 6, "num_chamfers": 0}, "prediction": "Bracket", "confidence": 85.0}, {"id": "COMP_016", "type": "Bracket", "assembly": "Center Console", "file": "COMP_016_Bracket.stl", "volume": 20203.84, "area": 10682.12, "bbox": {"length": 67.16, "width": 46.43, "height": 38.03}, "faces": 324, "edges": 486, "vertices": 158, "watertight": true, "simplification": {"original_faces": 324, "simplified_faces": 200, "reduction_pct": 38.3, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 3, "detected_planar_faces": 8, "detected_cylindrical_faces": 3, "detected_fillet_like_patches": 3, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 11, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 3, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 6, "num_chamfers": 0}, "prediction": "Bracket", "confidence": 81.0}, {"id": "COMP_017", "type": "Gear", "assembly": "Center Console", "file": "COMP_017_Gear.stl", "volume": 52366.97, "area": 16431.3, "bbox": {"length": 84.37, "width": 84.37, "height": 10.94}, "faces": 808, "edges": 1212, "vertices": 412, "watertight": true, "simplification": {"original_faces": 808, "simplified_faces": 404, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 122, "detected_cylindrical_faces": 5, "detected_fillet_like_patches": 5, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 127, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 1, "num_fillets": 0, "num_cylindrical": 26, "num_planar": 2, "num_chamfers": 0, "num_teeth": 24}, "prediction": "Gear", "confidence": 94.5}, {"id": "COMP_018", "type": "Gear", "assembly": "Center Console", "file": "COMP_018_Gear.stl", "volume": 34759.0, "area": 12430.7, "bbox": {"length": 74.99, "width": 74.27, "height": 9.39}, "faces": 772, "edges": 1158, "vertices": 390, "watertight": true, "simplification": {"original_faces": 772, "simplified_faces": 386, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 100, "detected_cylindrical_faces": 15, "detected_fillet_like_patches": 15, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 115, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 1, "num_fillets": 0, "num_cylindrical": 24, "num_planar": 2, "num_chamfers": 0, "num_teeth": 22}, "prediction": "Gear", "confidence": 93.0}, {"id": "COMP_019", "type": "Bracket", "assembly": "Seat Assembly", "file": "COMP_019_Bracket.stl", "volume": 21797.13, "area": 11210.82, "bbox": {"length": 90.35, "width": 40.35, "height": 33.89}, "faces": 524, "edges": 786, "vertices": 254, "watertight": true, "simplification": {"original_faces": 524, "simplified_faces": 262, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 5, "detected_planar_faces": 8, "detected_cylindrical_faces": 5, "detected_fillet_like_patches": 5, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 13, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 5, "num_fillets": 0, "num_cylindrical": 5, "num_planar": 6, "num_chamfers": 0}, "prediction": "Bracket", "confidence": 67.2}, {"id": "COMP_020", "type": "Bracket", "assembly": "Seat Assembly", "file": "COMP_020_Bracket.stl", "volume": 24864.38, "area": 9803.7, "bbox": {"length": 100.31, "width": 31.8, "height": 26.43}, "faces": 332, "edges": 498, "vertices": 162, "watertight": true, "simplification": {"original_faces": 332, "simplified_faces": 200, "reduction_pct": 39.8, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 3, "detected_planar_faces": 9, "detected_cylindrical_faces": 3, "detected_fillet_like_patches": 3, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 12, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 3, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 6, "num_chamfers": 0}, "prediction": "Bracket", "confidence": 83.5}, {"id": "COMP_021", "type": "Shaft", "assembly": "Seat Assembly", "file": "COMP_021_Shaft.stl", "volume": 23223.65, "area": 7378.58, "bbox": {"length": 15.33, "width": 15.33, "height": 162.75}, "faces": 412, "edges": 618, "vertices": 208, "watertight": true, "simplification": {"original_faces": 412, "simplified_faces": 388, "reduction_pct": 5.8, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 9, "detected_cylindrical_faces": 3, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 12, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 0, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 0, "num_chamfers": 0}, "prediction": "Shaft", "confidence": 86.5}, {"id": "COMP_022", "type": "Shaft", "assembly": "Seat Assembly", "file": "COMP_022_Shaft.stl", "volume": 21930.82, "area": 6802.55, "bbox": {"length": 15.27, "width": 15.27, "height": 142.88}, "faces": 412, "edges": 618, "vertices": 208, "watertight": true, "simplification": {"original_faces": 412, "simplified_faces": 388, "reduction_pct": 5.8, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 9, "detected_cylindrical_faces": 3, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 12, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 0, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 0, "num_chamfers": 0}, "prediction": "Shaft", "confidence": 72.0}, {"id": "COMP_023", "type": "Support", "assembly": "Seat Assembly", "file": "COMP_023_Support.stl", "volume": 17060.42, "area": 5738.17, "bbox": {"length": 43.82, "width": 24.5, "height": 66.53}, "faces": 166, "edges": 249, "vertices": 85, "watertight": true, "simplification": {"original_faces": 166, "simplified_faces": 166, "reduction_pct": 0.0, "method": "skipped (already below target)"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 9, "detected_cylindrical_faces": 2, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 11, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 2, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 3, "num_chamfers": 0}, "prediction": "Support", "confidence": 84.0}, {"id": "COMP_024", "type": "Support", "assembly": "Seat Assembly", "file": "COMP_024_Support.stl", "volume": 12172.24, "area": 5142.47, "bbox": {"length": 47.32, "width": 17.96, "height": 70.12}, "faces": 210, "edges": 315, "vertices": 107, "watertight": true, "simplification": {"original_faces": 210, "simplified_faces": 200, "reduction_pct": 4.8, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 9, "detected_cylindrical_faces": 2, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 11, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 4, "num_fillets": 0, "num_cylindrical": 5, "num_planar": 3, "num_chamfers": 0}, "prediction": "Support", "confidence": 86.0}, {"id": "COMP_025", "type": "Fastener", "assembly": "Seat Assembly", "file": "COMP_025_Fastener.stl", "volume": 486.61, "area": 477.53, "bbox": {"length": 8.23, "width": 7.12, "height": 25.23}, "faces": 120, "edges": 180, "vertices": 62, "watertight": true, "simplification": {"original_faces": 120, "simplified_faces": 120, "reduction_pct": 0.0, "method": "skipped (already below target)"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 9, "detected_cylindrical_faces": 1, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 10, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 0, "num_fillets": 0, "num_cylindrical": 2, "num_planar": 6, "num_chamfers": 0, "num_teeth": 13}, "prediction": "Fastener", "confidence": 96.0}, {"id": "COMP_026", "type": "Fastener", "assembly": "Seat Assembly", "file": "COMP_026_Fastener.stl", "volume": 1667.57, "area": 1065.55, "bbox": {"length": 13.19, "width": 11.42, "height": 34.16}, "faces": 120, "edges": 180, "vertices": 62, "watertight": true, "simplification": {"original_faces": 120, "simplified_faces": 120, "reduction_pct": 0.0, "method": "skipped (already below target)"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 9, "detected_cylindrical_faces": 1, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 10, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 0, "num_fillets": 0, "num_cylindrical": 2, "num_planar": 6, "num_chamfers": 0, "num_teeth": 12}, "prediction": "Fastener", "confidence": 93.0}, {"id": "COMP_027", "type": "Gear", "assembly": "Seat Assembly", "file": "COMP_027_Gear.stl", "volume": 29110.87, "area": 10635.41, "bbox": {"length": 62.02, "width": 62.02, "height": 11.91}, "faces": 808, "edges": 1212, "vertices": 412, "watertight": true, "simplification": {"original_faces": 808, "simplified_faces": 404, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 122, "detected_cylindrical_faces": 5, "detected_fillet_like_patches": 4, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 127, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 1, "num_fillets": 0, "num_cylindrical": 26, "num_planar": 2, "num_chamfers": 0, "num_teeth": 24}, "prediction": "Gear", "confidence": 92.5}, {"id": "COMP_028", "type": "Gear", "assembly": "Seat Assembly", "file": "COMP_028_Gear.stl", "volume": 13413.65, "area": 6408.48, "bbox": {"length": 46.39, "width": 46.51, "height": 11.21}, "faces": 754, "edges": 1131, "vertices": 379, "watertight": true, "simplification": {"original_faces": 754, "simplified_faces": 376, "reduction_pct": 50.1, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 89, "detected_cylindrical_faces": 20, "detected_fillet_like_patches": 18, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 109, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 1, "num_fillets": 0, "num_cylindrical": 23, "num_planar": 2, "num_chamfers": 0, "num_teeth": 21}, "prediction": "Gear", "confidence": 71.5}, {"id": "COMP_029", "type": "Panel", "assembly": "Door Module", "file": "COMP_029_Panel.stl", "volume": 41191.0, "area": 37165.03, "bbox": {"length": 152.15, "width": 118.05, "height": 2.3}, "faces": 412, "edges": 618, "vertices": 200, "watertight": true, "simplification": {"original_faces": 412, "simplified_faces": 206, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 4, "detected_planar_faces": 6, "detected_cylindrical_faces": 4, "detected_fillet_like_patches": 4, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 10, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 4, "num_fillets": 0, "num_cylindrical": 4, "num_planar": 6, "num_chamfers": 0}, "prediction": "Panel", "confidence": 44.0}, {"id": "COMP_030", "type": "Panel", "assembly": "Door Module", "file": "COMP_030_Panel.stl", "volume": 82867.18, "area": 49459.4, "bbox": {"length": 211.79, "width": 110.99, "height": 3.55}, "faces": 912, "edges": 1368, "vertices": 440, "watertight": true, "simplification": {"original_faces": 912, "simplified_faces": 456, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 9, "detected_planar_faces": 6, "detected_cylindrical_faces": 9, "detected_fillet_like_patches": 9, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 15, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 9, "num_fillets": 0, "num_cylindrical": 9, "num_planar": 6, "num_chamfers": 0}, "prediction": "Panel", "confidence": 87.5}, {"id": "COMP_031", "type": "Bracket", "assembly": "Door Module", "file": "COMP_031_Bracket.stl", "volume": 31646.81, "area": 12695.93, "bbox": {"length": 94.27, "width": 43.16, "height": 33.41}, "faces": 524, "edges": 786, "vertices": 254, "watertight": true, "simplification": {"original_faces": 524, "simplified_faces": 262, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 5, "detected_planar_faces": 8, "detected_cylindrical_faces": 5, "detected_fillet_like_patches": 5, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 13, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 5, "num_fillets": 0, "num_cylindrical": 5, "num_planar": 6, "num_chamfers": 0}, "prediction": "Bracket", "confidence": 63.2}, {"id": "COMP_032", "type": "Bracket", "assembly": "Door Module", "file": "COMP_032_Bracket.stl", "volume": 35448.1, "area": 13907.51, "bbox": {"length": 91.24, "width": 52.57, "height": 26.04}, "faces": 524, "edges": 786, "vertices": 254, "watertight": true, "simplification": {"original_faces": 524, "simplified_faces": 262, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 5, "detected_planar_faces": 8, "detected_cylindrical_faces": 5, "detected_fillet_like_patches": 5, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 13, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 5, "num_fillets": 0, "num_cylindrical": 5, "num_planar": 6, "num_chamfers": 0}, "prediction": "Bracket", "confidence": 65.7}, {"id": "COMP_033", "type": "Fastener", "assembly": "Door Module", "file": "COMP_033_Fastener.stl", "volume": 2027.07, "area": 1234.29, "bbox": {"length": 13.8, "width": 11.95, "height": 38.76}, "faces": 120, "edges": 180, "vertices": 62, "watertight": true, "simplification": {"original_faces": 120, "simplified_faces": 120, "reduction_pct": 0.0, "method": "skipped (already below target)"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 9, "detected_cylindrical_faces": 1, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 10, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 0, "num_fillets": 0, "num_cylindrical": 2, "num_planar": 6, "num_chamfers": 0, "num_teeth": 9}, "prediction": "Fastener", "confidence": 93.5}, {"id": "COMP_034", "type": "Fastener", "assembly": "Door Module", "file": "COMP_034_Fastener.stl", "volume": 1405.43, "area": 946.21, "bbox": {"length": 13.24, "width": 11.46, "height": 29.59}, "faces": 120, "edges": 180, "vertices": 62, "watertight": true, "simplification": {"original_faces": 120, "simplified_faces": 120, "reduction_pct": 0.0, "method": "skipped (already below target)"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 9, "detected_cylindrical_faces": 1, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 10, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 0, "num_fillets": 0, "num_cylindrical": 2, "num_planar": 6, "num_chamfers": 0, "num_teeth": 10}, "prediction": "Fastener", "confidence": 93.0}, {"id": "COMP_035", "type": "Connector", "assembly": "Door Module", "file": "COMP_035_Connector.stl", "volume": 11442.26, "area": 4880.54, "bbox": {"length": 39.8, "width": 39.8, "height": 22.05}, "faces": 356, "edges": 534, "vertices": 178, "watertight": true, "simplification": {"original_faces": 356, "simplified_faces": 200, "reduction_pct": 43.8, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 1, "detected_planar_faces": 3, "detected_cylindrical_faces": 3, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 6, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 2, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 2, "num_chamfers": 0}, "prediction": "Connector", "confidence": 94.8}, {"id": "COMP_036", "type": "Connector", "assembly": "Door Module", "file": "COMP_036_Connector.stl", "volume": 7510.62, "area": 3543.13, "bbox": {"length": 27.26, "width": 27.26, "height": 30.84}, "faces": 352, "edges": 528, "vertices": 176, "watertight": true, "simplification": {"original_faces": 352, "simplified_faces": 200, "reduction_pct": 43.2, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 1, "detected_planar_faces": 3, "detected_cylindrical_faces": 3, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 6, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 2, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 2, "num_chamfers": 0}, "prediction": "Connector", "confidence": 95.3}, {"id": "COMP_037", "type": "Housing", "assembly": "Trunk Module", "file": "COMP_037_Housing.stl", "volume": 102294.39, "area": 52928.08, "bbox": {"length": 112.85, "width": 77.32, "height": 50.48}, "faces": 428, "edges": 642, "vertices": 208, "watertight": true, "simplification": {"original_faces": 428, "simplified_faces": 214, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 4, "detected_planar_faces": 11, "detected_cylindrical_faces": 4, "detected_fillet_like_patches": 4, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 15, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 4, "num_fillets": 0, "num_cylindrical": 4, "num_planar": 10, "num_chamfers": 0}, "prediction": "Housing", "confidence": 85.0}, {"id": "COMP_038", "type": "Housing", "assembly": "Trunk Module", "file": "COMP_038_Housing.stl", "volume": 69223.33, "area": 36192.12, "bbox": {"length": 83.97, "width": 65.01, "height": 46.56}, "faces": 528, "edges": 792, "vertices": 256, "watertight": true, "simplification": {"original_faces": 528, "simplified_faces": 264, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 5, "detected_planar_faces": 11, "detected_cylindrical_faces": 5, "detected_fillet_like_patches": 5, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 16, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 5, "num_fillets": 0, "num_cylindrical": 5, "num_planar": 10, "num_chamfers": 0}, "prediction": "Housing", "confidence": 79.0}, {"id": "COMP_039", "type": "Support", "assembly": "Trunk Module", "file": "COMP_039_Support.stl", "volume": 22829.75, "area": 7768.56, "bbox": {"length": 89.86, "width": 20.95, "height": 64.77}, "faces": 166, "edges": 249, "vertices": 85, "watertight": true, "simplification": {"original_faces": 166, "simplified_faces": 166, "reduction_pct": 0.0, "method": "skipped (already below target)"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 9, "detected_cylindrical_faces": 2, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 11, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 4, "num_fillets": 0, "num_cylindrical": 5, "num_planar": 3, "num_chamfers": 0}, "prediction": "Support", "confidence": 87.5}, {"id": "COMP_040", "type": "Support", "assembly": "Trunk Module", "file": "COMP_040_Support.stl", "volume": 17507.36, "area": 6648.33, "bbox": {"length": 82.55, "width": 22.02, "height": 49.64}, "faces": 110, "edges": 165, "vertices": 57, "watertight": true, "simplification": {"original_faces": 110, "simplified_faces": 110, "reduction_pct": 0.0, "method": "skipped (already below target)"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 7, "detected_cylindrical_faces": 1, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 8, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 2, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 3, "num_chamfers": 0}, "prediction": "Support", "confidence": 66.5}, {"id": "COMP_041", "type": "Cover", "assembly": "Trunk Module", "file": "COMP_041_Cover.stl", "volume": 35812.92, "area": 21818.86, "bbox": {"length": 100.65, "width": 100.46, "height": 3.58}, "faces": 812, "edges": 1218, "vertices": 392, "watertight": true, "simplification": {"original_faces": 812, "simplified_faces": 406, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 8, "detected_planar_faces": 6, "detected_cylindrical_faces": 8, "detected_fillet_like_patches": 8, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 14, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 8, "num_fillets": 0, "num_cylindrical": 8, "num_planar": 6, "num_chamfers": 0}, "prediction": "Cover", "confidence": 85.0}, {"id": "COMP_042", "type": "Cover", "assembly": "Trunk Module", "file": "COMP_042_Cover.stl", "volume": 38983.37, "area": 22050.18, "bbox": {"length": 88.22, "width": 114.97, "height": 3.89}, "faces": 812, "edges": 1218, "vertices": 392, "watertight": true, "simplification": {"original_faces": 812, "simplified_faces": 406, "reduction_pct": 50.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 8, "detected_planar_faces": 6, "detected_cylindrical_faces": 8, "detected_fillet_like_patches": 8, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 14, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 8, "num_fillets": 0, "num_cylindrical": 8, "num_planar": 6, "num_chamfers": 0}, "prediction": "Cover", "confidence": 90.0}, {"id": "COMP_043", "type": "Fastener", "assembly": "Trunk Module", "file": "COMP_043_Fastener.stl", "volume": 1272.24, "area": 885.84, "bbox": {"length": 12.08, "width": 10.46, "height": 30.8}, "faces": 120, "edges": 180, "vertices": 62, "watertight": true, "simplification": {"original_faces": 120, "simplified_faces": 120, "reduction_pct": 0.0, "method": "skipped (already below target)"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 9, "detected_cylindrical_faces": 1, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 10, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 0, "num_fillets": 0, "num_cylindrical": 2, "num_planar": 6, "num_chamfers": 0, "num_teeth": 12}, "prediction": "Fastener", "confidence": 94.5}, {"id": "COMP_044", "type": "Fastener", "assembly": "Trunk Module", "file": "COMP_044_Fastener.stl", "volume": 680.72, "area": 567.18, "bbox": {"length": 10.67, "width": 9.24, "height": 20.88}, "faces": 120, "edges": 180, "vertices": 62, "watertight": true, "simplification": {"original_faces": 120, "simplified_faces": 120, "reduction_pct": 0.0, "method": "skipped (already below target)"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 9, "detected_cylindrical_faces": 1, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 10, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 0, "num_fillets": 0, "num_cylindrical": 2, "num_planar": 6, "num_chamfers": 0, "num_teeth": 11}, "prediction": "Fastener", "confidence": 95.5}, {"id": "COMP_045", "type": "Shaft", "assembly": "Trunk Module", "file": "COMP_045_Shaft.stl", "volume": 9243.71, "area": 4176.71, "bbox": {"length": 11.03, "width": 11.03, "height": 134.82}, "faces": 412, "edges": 618, "vertices": 208, "watertight": true, "simplification": {"original_faces": 412, "simplified_faces": 388, "reduction_pct": 5.8, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 9, "detected_cylindrical_faces": 3, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 12, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 0, "num_fillets": 0, "num_cylindrical": 3, "num_planar": 0, "num_chamfers": 0}, "prediction": "Shaft", "confidence": 91.5}, {"id": "COMP_046", "type": "Shaft", "assembly": "Trunk Module", "file": "COMP_046_Shaft.stl", "volume": 6650.32, "area": 3220.57, "bbox": {"length": 10.01, "width": 10.01, "height": 110.53}, "faces": 280, "edges": 420, "vertices": 142, "watertight": true, "simplification": {"original_faces": 280, "simplified_faces": 266, "reduction_pct": 5.0, "method": "quadric_edge_collapse"}, "detected": {"detected_holes_topological": 0, "detected_planar_faces": 7, "detected_cylindrical_faces": 2, "detected_fillet_like_patches": 0, "detected_chamfer_like_patches": 0, "other_curved_patches": 0, "total_surface_patches": 9, "method": "sharp-edge face-adjacency segmentation + per-patch normal-PCA classification (genus-based hole count)"}, "ground_truth": {"num_holes": 0, "num_fillets": 0, "num_cylindrical": 2, "num_planar": 0, "num_chamfers": 0}, "prediction": "Shaft", "confidence": 79.5}], "assembly_tree": {"Dashboard": [{"component_id": "COMP_001", "type": "Bracket"}, {"component_id": "COMP_002", "type": "Bracket"}, {"component_id": "COMP_003", "type": "Panel"}, {"component_id": "COMP_004", "type": "Panel"}, {"component_id": "COMP_005", "type": "Cover"}, {"component_id": "COMP_006", "type": "Cover"}, {"component_id": "COMP_007", "type": "Connector"}, {"component_id": "COMP_008", "type": "Connector"}], "Center Console": [{"component_id": "COMP_009", "type": "Housing"}, {"component_id": "COMP_010", "type": "Housing"}, {"component_id": "COMP_011", "type": "Support"}, {"component_id": "COMP_012", "type": "Support"}, {"component_id": "COMP_013", "type": "Connector"}, {"component_id": "COMP_014", "type": "Connector"}, {"component_id": "COMP_015", "type": "Bracket"}, {"component_id": "COMP_016", "type": "Bracket"}, {"component_id": "COMP_017", "type": "Gear"}, {"component_id": "COMP_018", "type": "Gear"}], "Seat Assembly": [{"component_id": "COMP_019", "type": "Bracket"}, {"component_id": "COMP_020", "type": "Bracket"}, {"component_id": "COMP_021", "type": "Shaft"}, {"component_id": "COMP_022", "type": "Shaft"}, {"component_id": "COMP_023", "type": "Support"}, {"component_id": "COMP_024", "type": "Support"}, {"component_id": "COMP_025", "type": "Fastener"}, {"component_id": "COMP_026", "type": "Fastener"}, {"component_id": "COMP_027", "type": "Gear"}, {"component_id": "COMP_028", "type": "Gear"}], "Door Module": [{"component_id": "COMP_029", "type": "Panel"}, {"component_id": "COMP_030", "type": "Panel"}, {"component_id": "COMP_031", "type": "Bracket"}, {"component_id": "COMP_032", "type": "Bracket"}, {"component_id": "COMP_033", "type": "Fastener"}, {"component_id": "COMP_034", "type": "Fastener"}, {"component_id": "COMP_035", "type": "Connector"}, {"component_id": "COMP_036", "type": "Connector"}], "Trunk Module": [{"component_id": "COMP_037", "type": "Housing"}, {"component_id": "COMP_038", "type": "Housing"}, {"component_id": "COMP_039", "type": "Support"}, {"component_id": "COMP_040", "type": "Support"}, {"component_id": "COMP_041", "type": "Cover"}, {"component_id": "COMP_042", "type": "Cover"}, {"component_id": "COMP_043", "type": "Fastener"}, {"component_id": "COMP_044", "type": "Fastener"}, {"component_id": "COMP_045", "type": "Shaft"}, {"component_id": "COMP_046", "type": "Shaft"}]}, "connections": [{"source": "COMP_001", "target": "COMP_003", "relation": "CONNECTED_TO"}, {"source": "COMP_001", "target": "COMP_004", "relation": "CONNECTED_TO"}, {"source": "COMP_001", "target": "COMP_007", "relation": "CONNECTED_TO"}, {"source": "COMP_001", "target": "COMP_008", "relation": "CONNECTED_TO"}, {"source": "COMP_002", "target": "COMP_003", "relation": "CONNECTED_TO"}, {"source": "COMP_002", "target": "COMP_004", "relation": "CONNECTED_TO"}, {"source": "COMP_002", "target": "COMP_007", "relation": "CONNECTED_TO"}, {"source": "COMP_002", "target": "COMP_008", "relation": "CONNECTED_TO"}, {"source": "COMP_003", "target": "COMP_005", "relation": "CONNECTED_TO"}, {"source": "COMP_003", "target": "COMP_006", "relation": "CONNECTED_TO"}, {"source": "COMP_004", "target": "COMP_005", "relation": "CONNECTED_TO"}, {"source": "COMP_004", "target": "COMP_006", "relation": "CONNECTED_TO"}, {"source": "COMP_009", "target": "COMP_011", "relation": "CONNECTED_TO"}, {"source": "COMP_009", "target": "COMP_012", "relation": "CONNECTED_TO"}, {"source": "COMP_009", "target": "COMP_013", "relation": "CONNECTED_TO"}, {"source": "COMP_009", "target": "COMP_014", "relation": "CONNECTED_TO"}, {"source": "COMP_009", "target": "COMP_017", "relation": "CONNECTED_TO"}, {"source": "COMP_009", "target": "COMP_018", "relation": "CONNECTED_TO"}, {"source": "COMP_010", "target": "COMP_012", "relation": "CONNECTED_TO"}, {"source": "COMP_010", "target": "COMP_013", "relation": "CONNECTED_TO"}, {"source": "COMP_010", "target": "COMP_015", "relation": "CONNECTED_TO"}, {"source": "COMP_010", "target": "COMP_017", "relation": "CONNECTED_TO"}, {"source": "COMP_010", "target": "COMP_018", "relation": "CONNECTED_TO"}, {"source": "COMP_011", "target": "COMP_016", "relation": "CONNECTED_TO"}, {"source": "COMP_012", "target": "COMP_015", "relation": "CONNECTED_TO"}, {"source": "COMP_012", "target": "COMP_016", "relation": "CONNECTED_TO"}, {"source": "COMP_013", "target": "COMP_016", "relation": "CONNECTED_TO"}, {"source": "COMP_014", "target": "COMP_016", "relation": "CONNECTED_TO"}, {"source": "COMP_019", "target": "COMP_021", "relation": "CONNECTED_TO"}, {"source": "COMP_019", "target": "COMP_023", "relation": "CONNECTED_TO"}, {"source": "COMP_019", "target": "COMP_024", "relation": "CONNECTED_TO"}, {"source": "COMP_019", "target": "COMP_025", "relation": "CONNECTED_TO"}, {"source": "COMP_019", "target": "COMP_026", "relation": "CONNECTED_TO"}, {"source": "COMP_020", "target": "COMP_023", "relation": "CONNECTED_TO"}, {"source": "COMP_020", "target": "COMP_024", "relation": "CONNECTED_TO"}, {"source": "COMP_020", "target": "COMP_025", "relation": "CONNECTED_TO"}, {"source": "COMP_021", "target": "COMP_027", "relation": "CONNECTED_TO"}, {"source": "COMP_021", "target": "COMP_028", "relation": "CONNECTED_TO"}, {"source": "COMP_022", "target": "COMP_023", "relation": "CONNECTED_TO"}, {"source": "COMP_022", "target": "COMP_024", "relation": "CONNECTED_TO"}, {"source": "COMP_022", "target": "COMP_027", "relation": "CONNECTED_TO"}, {"source": "COMP_022", "target": "COMP_028", "relation": "CONNECTED_TO"}, {"source": "COMP_023", "target": "COMP_025", "relation": "CONNECTED_TO"}, {"source": "COMP_023", "target": "COMP_026", "relation": "CONNECTED_TO"}, {"source": "COMP_024", "target": "COMP_026", "relation": "CONNECTED_TO"}, {"source": "COMP_029", "target": "COMP_031", "relation": "CONNECTED_TO"}, {"source": "COMP_029", "target": "COMP_032", "relation": "CONNECTED_TO"}, {"source": "COMP_029", "target": "COMP_034", "relation": "CONNECTED_TO"}, {"source": "COMP_030", "target": "COMP_031", "relation": "CONNECTED_TO"}, {"source": "COMP_030", "target": "COMP_032", "relation": "CONNECTED_TO"}, {"source": "COMP_030", "target": "COMP_033", "relation": "CONNECTED_TO"}, {"source": "COMP_031", "target": "COMP_033", "relation": "CONNECTED_TO"}, {"source": "COMP_031", "target": "COMP_034", "relation": "CONNECTED_TO"}, {"source": "COMP_031", "target": "COMP_035", "relation": "CONNECTED_TO"}, {"source": "COMP_031", "target": "COMP_036", "relation": "CONNECTED_TO"}, {"source": "COMP_032", "target": "COMP_033", "relation": "CONNECTED_TO"}, {"source": "COMP_032", "target": "COMP_035", "relation": "CONNECTED_TO"}, {"source": "COMP_032", "target": "COMP_036", "relation": "CONNECTED_TO"}, {"source": "COMP_037", "target": "COMP_039", "relation": "CONNECTED_TO"}, {"source": "COMP_037", "target": "COMP_041", "relation": "CONNECTED_TO"}, {"source": "COMP_037", "target": "COMP_042", "relation": "CONNECTED_TO"}, {"source": "COMP_037", "target": "COMP_043", "relation": "CONNECTED_TO"}, {"source": "COMP_038", "target": "COMP_040", "relation": "CONNECTED_TO"}, {"source": "COMP_038", "target": "COMP_043", "relation": "CONNECTED_TO"}, {"source": "COMP_038", "target": "COMP_044", "relation": "CONNECTED_TO"}, {"source": "COMP_039", "target": "COMP_044", "relation": "CONNECTED_TO"}, {"source": "COMP_039", "target": "COMP_045", "relation": "CONNECTED_TO"}, {"source": "COMP_039", "target": "COMP_046", "relation": "CONNECTED_TO"}, {"source": "COMP_040", "target": "COMP_043", "relation": "CONNECTED_TO"}, {"source": "COMP_040", "target": "COMP_045", "relation": "CONNECTED_TO"}, {"source": "COMP_040", "target": "COMP_046", "relation": "CONNECTED_TO"}, {"source": "COMP_041", "target": "COMP_043", "relation": "CONNECTED_TO"}, {"source": "COMP_041", "target": "COMP_044", "relation": "CONNECTED_TO"}, {"source": "COMP_042", "target": "COMP_043", "relation": "CONNECTED_TO"}], "graph": {"nodes": [{"id": "ASM::Dashboard", "type": "Assembly", "label": "Dashboard"}, {"id": "ASM::Center Console", "type": "Assembly", "label": "Center Console"}, {"id": "ASM::Seat Assembly", "type": "Assembly", "label": "Seat Assembly"}, {"id": "ASM::Door Module", "type": "Assembly", "label": "Door Module"}, {"id": "ASM::Trunk Module", "type": "Assembly", "label": "Trunk Module"}, {"id": "COMP_001", "type": "Component", "label": "Bracket (COMP_001)"}, {"id": "FEAT::COMP_001::Hole", "type": "Feature", "label": "Hole x3"}, {"id": "FEAT::COMP_001::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_001::CylindricalFace", "type": "Feature", "label": "CylindricalFace x3"}, {"id": "FEAT::COMP_001::Fillet", "type": "Feature", "label": "Fillet x3"}, {"id": "COMP_002", "type": "Component", "label": "Bracket (COMP_002)"}, {"id": "FEAT::COMP_002::Hole", "type": "Feature", "label": "Hole x6"}, {"id": "FEAT::COMP_002::PlanarFace", "type": "Feature", "label": "PlanarFace x8"}, {"id": "FEAT::COMP_002::CylindricalFace", "type": "Feature", "label": "CylindricalFace x6"}, {"id": "FEAT::COMP_002::Fillet", "type": "Feature", "label": "Fillet x6"}, {"id": "COMP_003", "type": "Component", "label": "Panel (COMP_003)"}, {"id": "FEAT::COMP_003::Hole", "type": "Feature", "label": "Hole x8"}, {"id": "FEAT::COMP_003::PlanarFace", "type": "Feature", "label": "PlanarFace x6"}, {"id": "FEAT::COMP_003::CylindricalFace", "type": "Feature", "label": "CylindricalFace x8"}, {"id": "FEAT::COMP_003::Fillet", "type": "Feature", "label": "Fillet x8"}, {"id": "COMP_004", "type": "Component", "label": "Panel (COMP_004)"}, {"id": "FEAT::COMP_004::Hole", "type": "Feature", "label": "Hole x7"}, {"id": "FEAT::COMP_004::PlanarFace", "type": "Feature", "label": "PlanarFace x6"}, {"id": "FEAT::COMP_004::CylindricalFace", "type": "Feature", "label": "CylindricalFace x7"}, {"id": "FEAT::COMP_004::Fillet", "type": "Feature", "label": "Fillet x7"}, {"id": "COMP_005", "type": "Component", "label": "Cover (COMP_005)"}, {"id": "FEAT::COMP_005::Hole", "type": "Feature", "label": "Hole x7"}, {"id": "FEAT::COMP_005::PlanarFace", "type": "Feature", "label": "PlanarFace x6"}, {"id": "FEAT::COMP_005::CylindricalFace", "type": "Feature", "label": "CylindricalFace x7"}, {"id": "FEAT::COMP_005::Fillet", "type": "Feature", "label": "Fillet x7"}, {"id": "COMP_006", "type": "Component", "label": "Cover (COMP_006)"}, {"id": "FEAT::COMP_006::Hole", "type": "Feature", "label": "Hole x5"}, {"id": "FEAT::COMP_006::PlanarFace", "type": "Feature", "label": "PlanarFace x6"}, {"id": "FEAT::COMP_006::CylindricalFace", "type": "Feature", "label": "CylindricalFace x5"}, {"id": "FEAT::COMP_006::Fillet", "type": "Feature", "label": "Fillet x5"}, {"id": "COMP_007", "type": "Component", "label": "Connector (COMP_007)"}, {"id": "FEAT::COMP_007::Hole", "type": "Feature", "label": "Hole x1"}, {"id": "FEAT::COMP_007::PlanarFace", "type": "Feature", "label": "PlanarFace x3"}, {"id": "FEAT::COMP_007::CylindricalFace", "type": "Feature", "label": "CylindricalFace x3"}, {"id": "COMP_008", "type": "Component", "label": "Connector (COMP_008)"}, {"id": "FEAT::COMP_008::Hole", "type": "Feature", "label": "Hole x1"}, {"id": "FEAT::COMP_008::PlanarFace", "type": "Feature", "label": "PlanarFace x3"}, {"id": "FEAT::COMP_008::CylindricalFace", "type": "Feature", "label": "CylindricalFace x3"}, {"id": "COMP_009", "type": "Component", "label": "Housing (COMP_009)"}, {"id": "FEAT::COMP_009::Hole", "type": "Feature", "label": "Hole x4"}, {"id": "FEAT::COMP_009::PlanarFace", "type": "Feature", "label": "PlanarFace x11"}, {"id": "FEAT::COMP_009::CylindricalFace", "type": "Feature", "label": "CylindricalFace x4"}, {"id": "FEAT::COMP_009::Fillet", "type": "Feature", "label": "Fillet x4"}, {"id": "COMP_010", "type": "Component", "label": "Housing (COMP_010)"}, {"id": "FEAT::COMP_010::Hole", "type": "Feature", "label": "Hole x2"}, {"id": "FEAT::COMP_010::PlanarFace", "type": "Feature", "label": "PlanarFace x11"}, {"id": "FEAT::COMP_010::CylindricalFace", "type": "Feature", "label": "CylindricalFace x2"}, {"id": "FEAT::COMP_010::Fillet", "type": "Feature", "label": "Fillet x2"}, {"id": "COMP_011", "type": "Component", "label": "Support (COMP_011)"}, {"id": "FEAT::COMP_011::PlanarFace", "type": "Feature", "label": "PlanarFace x7"}, {"id": "FEAT::COMP_011::CylindricalFace", "type": "Feature", "label": "CylindricalFace x1"}, {"id": "COMP_012", "type": "Component", "label": "Support (COMP_012)"}, {"id": "FEAT::COMP_012::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_012::CylindricalFace", "type": "Feature", "label": "CylindricalFace x2"}, {"id": "COMP_013", "type": "Component", "label": "Connector (COMP_013)"}, {"id": "FEAT::COMP_013::Hole", "type": "Feature", "label": "Hole x1"}, {"id": "FEAT::COMP_013::PlanarFace", "type": "Feature", "label": "PlanarFace x3"}, {"id": "FEAT::COMP_013::CylindricalFace", "type": "Feature", "label": "CylindricalFace x3"}, {"id": "COMP_014", "type": "Component", "label": "Connector (COMP_014)"}, {"id": "FEAT::COMP_014::Hole", "type": "Feature", "label": "Hole x1"}, {"id": "FEAT::COMP_014::PlanarFace", "type": "Feature", "label": "PlanarFace x3"}, {"id": "FEAT::COMP_014::CylindricalFace", "type": "Feature", "label": "CylindricalFace x3"}, {"id": "COMP_015", "type": "Component", "label": "Bracket (COMP_015)"}, {"id": "FEAT::COMP_015::Hole", "type": "Feature", "label": "Hole x3"}, {"id": "FEAT::COMP_015::PlanarFace", "type": "Feature", "label": "PlanarFace x8"}, {"id": "FEAT::COMP_015::CylindricalFace", "type": "Feature", "label": "CylindricalFace x3"}, {"id": "FEAT::COMP_015::Fillet", "type": "Feature", "label": "Fillet x3"}, {"id": "COMP_016", "type": "Component", "label": "Bracket (COMP_016)"}, {"id": "FEAT::COMP_016::Hole", "type": "Feature", "label": "Hole x3"}, {"id": "FEAT::COMP_016::PlanarFace", "type": "Feature", "label": "PlanarFace x8"}, {"id": "FEAT::COMP_016::CylindricalFace", "type": "Feature", "label": "CylindricalFace x3"}, {"id": "FEAT::COMP_016::Fillet", "type": "Feature", "label": "Fillet x3"}, {"id": "COMP_017", "type": "Component", "label": "Gear (COMP_017)"}, {"id": "FEAT::COMP_017::PlanarFace", "type": "Feature", "label": "PlanarFace x122"}, {"id": "FEAT::COMP_017::CylindricalFace", "type": "Feature", "label": "CylindricalFace x5"}, {"id": "FEAT::COMP_017::Fillet", "type": "Feature", "label": "Fillet x5"}, {"id": "COMP_018", "type": "Component", "label": "Gear (COMP_018)"}, {"id": "FEAT::COMP_018::PlanarFace", "type": "Feature", "label": "PlanarFace x100"}, {"id": "FEAT::COMP_018::CylindricalFace", "type": "Feature", "label": "CylindricalFace x15"}, {"id": "FEAT::COMP_018::Fillet", "type": "Feature", "label": "Fillet x15"}, {"id": "COMP_019", "type": "Component", "label": "Bracket (COMP_019)"}, {"id": "FEAT::COMP_019::Hole", "type": "Feature", "label": "Hole x5"}, {"id": "FEAT::COMP_019::PlanarFace", "type": "Feature", "label": "PlanarFace x8"}, {"id": "FEAT::COMP_019::CylindricalFace", "type": "Feature", "label": "CylindricalFace x5"}, {"id": "FEAT::COMP_019::Fillet", "type": "Feature", "label": "Fillet x5"}, {"id": "COMP_020", "type": "Component", "label": "Bracket (COMP_020)"}, {"id": "FEAT::COMP_020::Hole", "type": "Feature", "label": "Hole x3"}, {"id": "FEAT::COMP_020::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_020::CylindricalFace", "type": "Feature", "label": "CylindricalFace x3"}, {"id": "FEAT::COMP_020::Fillet", "type": "Feature", "label": "Fillet x3"}, {"id": "COMP_021", "type": "Component", "label": "Shaft (COMP_021)"}, {"id": "FEAT::COMP_021::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_021::CylindricalFace", "type": "Feature", "label": "CylindricalFace x3"}, {"id": "COMP_022", "type": "Component", "label": "Shaft (COMP_022)"}, {"id": "FEAT::COMP_022::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_022::CylindricalFace", "type": "Feature", "label": "CylindricalFace x3"}, {"id": "COMP_023", "type": "Component", "label": "Support (COMP_023)"}, {"id": "FEAT::COMP_023::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_023::CylindricalFace", "type": "Feature", "label": "CylindricalFace x2"}, {"id": "COMP_024", "type": "Component", "label": "Support (COMP_024)"}, {"id": "FEAT::COMP_024::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_024::CylindricalFace", "type": "Feature", "label": "CylindricalFace x2"}, {"id": "COMP_025", "type": "Component", "label": "Fastener (COMP_025)"}, {"id": "FEAT::COMP_025::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_025::CylindricalFace", "type": "Feature", "label": "CylindricalFace x1"}, {"id": "COMP_026", "type": "Component", "label": "Fastener (COMP_026)"}, {"id": "FEAT::COMP_026::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_026::CylindricalFace", "type": "Feature", "label": "CylindricalFace x1"}, {"id": "COMP_027", "type": "Component", "label": "Gear (COMP_027)"}, {"id": "FEAT::COMP_027::PlanarFace", "type": "Feature", "label": "PlanarFace x122"}, {"id": "FEAT::COMP_027::CylindricalFace", "type": "Feature", "label": "CylindricalFace x5"}, {"id": "FEAT::COMP_027::Fillet", "type": "Feature", "label": "Fillet x4"}, {"id": "COMP_028", "type": "Component", "label": "Gear (COMP_028)"}, {"id": "FEAT::COMP_028::PlanarFace", "type": "Feature", "label": "PlanarFace x89"}, {"id": "FEAT::COMP_028::CylindricalFace", "type": "Feature", "label": "CylindricalFace x20"}, {"id": "FEAT::COMP_028::Fillet", "type": "Feature", "label": "Fillet x18"}, {"id": "COMP_029", "type": "Component", "label": "Panel (COMP_029)"}, {"id": "FEAT::COMP_029::Hole", "type": "Feature", "label": "Hole x4"}, {"id": "FEAT::COMP_029::PlanarFace", "type": "Feature", "label": "PlanarFace x6"}, {"id": "FEAT::COMP_029::CylindricalFace", "type": "Feature", "label": "CylindricalFace x4"}, {"id": "FEAT::COMP_029::Fillet", "type": "Feature", "label": "Fillet x4"}, {"id": "COMP_030", "type": "Component", "label": "Panel (COMP_030)"}, {"id": "FEAT::COMP_030::Hole", "type": "Feature", "label": "Hole x9"}, {"id": "FEAT::COMP_030::PlanarFace", "type": "Feature", "label": "PlanarFace x6"}, {"id": "FEAT::COMP_030::CylindricalFace", "type": "Feature", "label": "CylindricalFace x9"}, {"id": "FEAT::COMP_030::Fillet", "type": "Feature", "label": "Fillet x9"}, {"id": "COMP_031", "type": "Component", "label": "Bracket (COMP_031)"}, {"id": "FEAT::COMP_031::Hole", "type": "Feature", "label": "Hole x5"}, {"id": "FEAT::COMP_031::PlanarFace", "type": "Feature", "label": "PlanarFace x8"}, {"id": "FEAT::COMP_031::CylindricalFace", "type": "Feature", "label": "CylindricalFace x5"}, {"id": "FEAT::COMP_031::Fillet", "type": "Feature", "label": "Fillet x5"}, {"id": "COMP_032", "type": "Component", "label": "Bracket (COMP_032)"}, {"id": "FEAT::COMP_032::Hole", "type": "Feature", "label": "Hole x5"}, {"id": "FEAT::COMP_032::PlanarFace", "type": "Feature", "label": "PlanarFace x8"}, {"id": "FEAT::COMP_032::CylindricalFace", "type": "Feature", "label": "CylindricalFace x5"}, {"id": "FEAT::COMP_032::Fillet", "type": "Feature", "label": "Fillet x5"}, {"id": "COMP_033", "type": "Component", "label": "Fastener (COMP_033)"}, {"id": "FEAT::COMP_033::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_033::CylindricalFace", "type": "Feature", "label": "CylindricalFace x1"}, {"id": "COMP_034", "type": "Component", "label": "Fastener (COMP_034)"}, {"id": "FEAT::COMP_034::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_034::CylindricalFace", "type": "Feature", "label": "CylindricalFace x1"}, {"id": "COMP_035", "type": "Component", "label": "Connector (COMP_035)"}, {"id": "FEAT::COMP_035::Hole", "type": "Feature", "label": "Hole x1"}, {"id": "FEAT::COMP_035::PlanarFace", "type": "Feature", "label": "PlanarFace x3"}, {"id": "FEAT::COMP_035::CylindricalFace", "type": "Feature", "label": "CylindricalFace x3"}, {"id": "COMP_036", "type": "Component", "label": "Connector (COMP_036)"}, {"id": "FEAT::COMP_036::Hole", "type": "Feature", "label": "Hole x1"}, {"id": "FEAT::COMP_036::PlanarFace", "type": "Feature", "label": "PlanarFace x3"}, {"id": "FEAT::COMP_036::CylindricalFace", "type": "Feature", "label": "CylindricalFace x3"}, {"id": "COMP_037", "type": "Component", "label": "Housing (COMP_037)"}, {"id": "FEAT::COMP_037::Hole", "type": "Feature", "label": "Hole x4"}, {"id": "FEAT::COMP_037::PlanarFace", "type": "Feature", "label": "PlanarFace x11"}, {"id": "FEAT::COMP_037::CylindricalFace", "type": "Feature", "label": "CylindricalFace x4"}, {"id": "FEAT::COMP_037::Fillet", "type": "Feature", "label": "Fillet x4"}, {"id": "COMP_038", "type": "Component", "label": "Housing (COMP_038)"}, {"id": "FEAT::COMP_038::Hole", "type": "Feature", "label": "Hole x5"}, {"id": "FEAT::COMP_038::PlanarFace", "type": "Feature", "label": "PlanarFace x11"}, {"id": "FEAT::COMP_038::CylindricalFace", "type": "Feature", "label": "CylindricalFace x5"}, {"id": "FEAT::COMP_038::Fillet", "type": "Feature", "label": "Fillet x5"}, {"id": "COMP_039", "type": "Component", "label": "Support (COMP_039)"}, {"id": "FEAT::COMP_039::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_039::CylindricalFace", "type": "Feature", "label": "CylindricalFace x2"}, {"id": "COMP_040", "type": "Component", "label": "Support (COMP_040)"}, {"id": "FEAT::COMP_040::PlanarFace", "type": "Feature", "label": "PlanarFace x7"}, {"id": "FEAT::COMP_040::CylindricalFace", "type": "Feature", "label": "CylindricalFace x1"}, {"id": "COMP_041", "type": "Component", "label": "Cover (COMP_041)"}, {"id": "FEAT::COMP_041::Hole", "type": "Feature", "label": "Hole x8"}, {"id": "FEAT::COMP_041::PlanarFace", "type": "Feature", "label": "PlanarFace x6"}, {"id": "FEAT::COMP_041::CylindricalFace", "type": "Feature", "label": "CylindricalFace x8"}, {"id": "FEAT::COMP_041::Fillet", "type": "Feature", "label": "Fillet x8"}, {"id": "COMP_042", "type": "Component", "label": "Cover (COMP_042)"}, {"id": "FEAT::COMP_042::Hole", "type": "Feature", "label": "Hole x8"}, {"id": "FEAT::COMP_042::PlanarFace", "type": "Feature", "label": "PlanarFace x6"}, {"id": "FEAT::COMP_042::CylindricalFace", "type": "Feature", "label": "CylindricalFace x8"}, {"id": "FEAT::COMP_042::Fillet", "type": "Feature", "label": "Fillet x8"}, {"id": "COMP_043", "type": "Component", "label": "Fastener (COMP_043)"}, {"id": "FEAT::COMP_043::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_043::CylindricalFace", "type": "Feature", "label": "CylindricalFace x1"}, {"id": "COMP_044", "type": "Component", "label": "Fastener (COMP_044)"}, {"id": "FEAT::COMP_044::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_044::CylindricalFace", "type": "Feature", "label": "CylindricalFace x1"}, {"id": "COMP_045", "type": "Component", "label": "Shaft (COMP_045)"}, {"id": "FEAT::COMP_045::PlanarFace", "type": "Feature", "label": "PlanarFace x9"}, {"id": "FEAT::COMP_045::CylindricalFace", "type": "Feature", "label": "CylindricalFace x3"}, {"id": "COMP_046", "type": "Component", "label": "Shaft (COMP_046)"}, {"id": "FEAT::COMP_046::PlanarFace", "type": "Feature", "label": "PlanarFace x7"}, {"id": "FEAT::COMP_046::CylindricalFace", "type": "Feature", "label": "CylindricalFace x2"}], "edges": [{"source": "ASM::Dashboard", "target": "COMP_001", "relation": "CONTAINS"}, {"source": "ASM::Dashboard", "target": "COMP_002", "relation": "CONTAINS"}, {"source": "ASM::Dashboard", "target": "COMP_003", "relation": "CONTAINS"}, {"source": "ASM::Dashboard", "target": "COMP_004", "relation": "CONTAINS"}, {"source": "ASM::Dashboard", "target": "COMP_005", "relation": "CONTAINS"}, {"source": "ASM::Dashboard", "target": "COMP_006", "relation": "CONTAINS"}, {"source": "ASM::Dashboard", "target": "COMP_007", "relation": "CONTAINS"}, {"source": "ASM::Dashboard", "target": "COMP_008", "relation": "CONTAINS"}, {"source": "ASM::Center Console", "target": "COMP_009", "relation": "CONTAINS"}, {"source": "ASM::Center Console", "target": "COMP_010", "relation": "CONTAINS"}, {"source": "ASM::Center Console", "target": "COMP_011", "relation": "CONTAINS"}, {"source": "ASM::Center Console", "target": "COMP_012", "relation": "CONTAINS"}, {"source": "ASM::Center Console", "target": "COMP_013", "relation": "CONTAINS"}, {"source": "ASM::Center Console", "target": "COMP_014", "relation": "CONTAINS"}, {"source": "ASM::Center Console", "target": "COMP_015", "relation": "CONTAINS"}, {"source": "ASM::Center Console", "target": "COMP_016", "relation": "CONTAINS"}, {"source": "ASM::Center Console", "target": "COMP_017", "relation": "CONTAINS"}, {"source": "ASM::Center Console", "target": "COMP_018", "relation": "CONTAINS"}, {"source": "ASM::Seat Assembly", "target": "COMP_019", "relation": "CONTAINS"}, {"source": "ASM::Seat Assembly", "target": "COMP_020", "relation": "CONTAINS"}, {"source": "ASM::Seat Assembly", "target": "COMP_021", "relation": "CONTAINS"}, {"source": "ASM::Seat Assembly", "target": "COMP_022", "relation": "CONTAINS"}, {"source": "ASM::Seat Assembly", "target": "COMP_023", "relation": "CONTAINS"}, {"source": "ASM::Seat Assembly", "target": "COMP_024", "relation": "CONTAINS"}, {"source": "ASM::Seat Assembly", "target": "COMP_025", "relation": "CONTAINS"}, {"source": "ASM::Seat Assembly", "target": "COMP_026", "relation": "CONTAINS"}, {"source": "ASM::Seat Assembly", "target": "COMP_027", "relation": "CONTAINS"}, {"source": "ASM::Seat Assembly", "target": "COMP_028", "relation": "CONTAINS"}, {"source": "ASM::Door Module", "target": "COMP_029", "relation": "CONTAINS"}, {"source": "ASM::Door Module", "target": "COMP_030", "relation": "CONTAINS"}, {"source": "ASM::Door Module", "target": "COMP_031", "relation": "CONTAINS"}, {"source": "ASM::Door Module", "target": "COMP_032", "relation": "CONTAINS"}, {"source": "ASM::Door Module", "target": "COMP_033", "relation": "CONTAINS"}, {"source": "ASM::Door Module", "target": "COMP_034", "relation": "CONTAINS"}, {"source": "ASM::Door Module", "target": "COMP_035", "relation": "CONTAINS"}, {"source": "ASM::Door Module", "target": "COMP_036", "relation": "CONTAINS"}, {"source": "ASM::Trunk Module", "target": "COMP_037", "relation": "CONTAINS"}, {"source": "ASM::Trunk Module", "target": "COMP_038", "relation": "CONTAINS"}, {"source": "ASM::Trunk Module", "target": "COMP_039", "relation": "CONTAINS"}, {"source": "ASM::Trunk Module", "target": "COMP_040", "relation": "CONTAINS"}, {"source": "ASM::Trunk Module", "target": "COMP_041", "relation": "CONTAINS"}, {"source": "ASM::Trunk Module", "target": "COMP_042", "relation": "CONTAINS"}, {"source": "ASM::Trunk Module", "target": "COMP_043", "relation": "CONTAINS"}, {"source": "ASM::Trunk Module", "target": "COMP_044", "relation": "CONTAINS"}, {"source": "ASM::Trunk Module", "target": "COMP_045", "relation": "CONTAINS"}, {"source": "ASM::Trunk Module", "target": "COMP_046", "relation": "CONTAINS"}, {"source": "COMP_001", "target": "ASM::Dashboard", "relation": "BELONGS_TO"}, {"source": "COMP_001", "target": "FEAT::COMP_001::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_001", "target": "FEAT::COMP_001::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_001", "target": "FEAT::COMP_001::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_001", "target": "FEAT::COMP_001::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_001", "target": "COMP_003", "relation": "CONNECTED_TO"}, {"source": "COMP_001", "target": "COMP_004", "relation": "CONNECTED_TO"}, {"source": "COMP_001", "target": "COMP_007", "relation": "CONNECTED_TO"}, {"source": "COMP_001", "target": "COMP_008", "relation": "CONNECTED_TO"}, {"source": "COMP_002", "target": "ASM::Dashboard", "relation": "BELONGS_TO"}, {"source": "COMP_002", "target": "FEAT::COMP_002::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_002", "target": "FEAT::COMP_002::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_002", "target": "FEAT::COMP_002::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_002", "target": "FEAT::COMP_002::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_002", "target": "COMP_003", "relation": "CONNECTED_TO"}, {"source": "COMP_002", "target": "COMP_004", "relation": "CONNECTED_TO"}, {"source": "COMP_002", "target": "COMP_007", "relation": "CONNECTED_TO"}, {"source": "COMP_002", "target": "COMP_008", "relation": "CONNECTED_TO"}, {"source": "COMP_003", "target": "ASM::Dashboard", "relation": "BELONGS_TO"}, {"source": "COMP_003", "target": "FEAT::COMP_003::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_003", "target": "FEAT::COMP_003::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_003", "target": "FEAT::COMP_003::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_003", "target": "FEAT::COMP_003::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_003", "target": "COMP_001", "relation": "CONNECTED_TO"}, {"source": "COMP_003", "target": "COMP_002", "relation": "CONNECTED_TO"}, {"source": "COMP_003", "target": "COMP_005", "relation": "CONNECTED_TO"}, {"source": "COMP_003", "target": "COMP_006", "relation": "CONNECTED_TO"}, {"source": "COMP_004", "target": "ASM::Dashboard", "relation": "BELONGS_TO"}, {"source": "COMP_004", "target": "FEAT::COMP_004::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_004", "target": "FEAT::COMP_004::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_004", "target": "FEAT::COMP_004::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_004", "target": "FEAT::COMP_004::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_004", "target": "COMP_001", "relation": "CONNECTED_TO"}, {"source": "COMP_004", "target": "COMP_002", "relation": "CONNECTED_TO"}, {"source": "COMP_004", "target": "COMP_005", "relation": "CONNECTED_TO"}, {"source": "COMP_004", "target": "COMP_006", "relation": "CONNECTED_TO"}, {"source": "COMP_005", "target": "ASM::Dashboard", "relation": "BELONGS_TO"}, {"source": "COMP_005", "target": "FEAT::COMP_005::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_005", "target": "FEAT::COMP_005::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_005", "target": "FEAT::COMP_005::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_005", "target": "FEAT::COMP_005::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_005", "target": "COMP_003", "relation": "CONNECTED_TO"}, {"source": "COMP_005", "target": "COMP_004", "relation": "CONNECTED_TO"}, {"source": "COMP_006", "target": "ASM::Dashboard", "relation": "BELONGS_TO"}, {"source": "COMP_006", "target": "FEAT::COMP_006::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_006", "target": "FEAT::COMP_006::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_006", "target": "FEAT::COMP_006::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_006", "target": "FEAT::COMP_006::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_006", "target": "COMP_003", "relation": "CONNECTED_TO"}, {"source": "COMP_006", "target": "COMP_004", "relation": "CONNECTED_TO"}, {"source": "COMP_007", "target": "ASM::Dashboard", "relation": "BELONGS_TO"}, {"source": "COMP_007", "target": "FEAT::COMP_007::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_007", "target": "FEAT::COMP_007::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_007", "target": "FEAT::COMP_007::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_007", "target": "COMP_001", "relation": "CONNECTED_TO"}, {"source": "COMP_007", "target": "COMP_002", "relation": "CONNECTED_TO"}, {"source": "COMP_008", "target": "ASM::Dashboard", "relation": "BELONGS_TO"}, {"source": "COMP_008", "target": "FEAT::COMP_008::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_008", "target": "FEAT::COMP_008::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_008", "target": "FEAT::COMP_008::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_008", "target": "COMP_001", "relation": "CONNECTED_TO"}, {"source": "COMP_008", "target": "COMP_002", "relation": "CONNECTED_TO"}, {"source": "COMP_009", "target": "ASM::Center Console", "relation": "BELONGS_TO"}, {"source": "COMP_009", "target": "FEAT::COMP_009::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_009", "target": "FEAT::COMP_009::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_009", "target": "FEAT::COMP_009::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_009", "target": "FEAT::COMP_009::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_009", "target": "COMP_011", "relation": "CONNECTED_TO"}, {"source": "COMP_009", "target": "COMP_012", "relation": "CONNECTED_TO"}, {"source": "COMP_009", "target": "COMP_013", "relation": "CONNECTED_TO"}, {"source": "COMP_009", "target": "COMP_014", "relation": "CONNECTED_TO"}, {"source": "COMP_009", "target": "COMP_017", "relation": "CONNECTED_TO"}, {"source": "COMP_009", "target": "COMP_018", "relation": "CONNECTED_TO"}, {"source": "COMP_010", "target": "ASM::Center Console", "relation": "BELONGS_TO"}, {"source": "COMP_010", "target": "FEAT::COMP_010::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_010", "target": "FEAT::COMP_010::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_010", "target": "FEAT::COMP_010::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_010", "target": "FEAT::COMP_010::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_010", "target": "COMP_012", "relation": "CONNECTED_TO"}, {"source": "COMP_010", "target": "COMP_013", "relation": "CONNECTED_TO"}, {"source": "COMP_010", "target": "COMP_015", "relation": "CONNECTED_TO"}, {"source": "COMP_010", "target": "COMP_017", "relation": "CONNECTED_TO"}, {"source": "COMP_010", "target": "COMP_018", "relation": "CONNECTED_TO"}, {"source": "COMP_011", "target": "ASM::Center Console", "relation": "BELONGS_TO"}, {"source": "COMP_011", "target": "FEAT::COMP_011::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_011", "target": "FEAT::COMP_011::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_011", "target": "COMP_009", "relation": "CONNECTED_TO"}, {"source": "COMP_011", "target": "COMP_016", "relation": "CONNECTED_TO"}, {"source": "COMP_012", "target": "ASM::Center Console", "relation": "BELONGS_TO"}, {"source": "COMP_012", "target": "FEAT::COMP_012::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_012", "target": "FEAT::COMP_012::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_012", "target": "COMP_009", "relation": "CONNECTED_TO"}, {"source": "COMP_012", "target": "COMP_010", "relation": "CONNECTED_TO"}, {"source": "COMP_012", "target": "COMP_015", "relation": "CONNECTED_TO"}, {"source": "COMP_012", "target": "COMP_016", "relation": "CONNECTED_TO"}, {"source": "COMP_013", "target": "ASM::Center Console", "relation": "BELONGS_TO"}, {"source": "COMP_013", "target": "FEAT::COMP_013::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_013", "target": "FEAT::COMP_013::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_013", "target": "FEAT::COMP_013::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_013", "target": "COMP_009", "relation": "CONNECTED_TO"}, {"source": "COMP_013", "target": "COMP_010", "relation": "CONNECTED_TO"}, {"source": "COMP_013", "target": "COMP_016", "relation": "CONNECTED_TO"}, {"source": "COMP_014", "target": "ASM::Center Console", "relation": "BELONGS_TO"}, {"source": "COMP_014", "target": "FEAT::COMP_014::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_014", "target": "FEAT::COMP_014::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_014", "target": "FEAT::COMP_014::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_014", "target": "COMP_009", "relation": "CONNECTED_TO"}, {"source": "COMP_014", "target": "COMP_016", "relation": "CONNECTED_TO"}, {"source": "COMP_015", "target": "ASM::Center Console", "relation": "BELONGS_TO"}, {"source": "COMP_015", "target": "FEAT::COMP_015::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_015", "target": "FEAT::COMP_015::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_015", "target": "FEAT::COMP_015::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_015", "target": "FEAT::COMP_015::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_015", "target": "COMP_010", "relation": "CONNECTED_TO"}, {"source": "COMP_015", "target": "COMP_012", "relation": "CONNECTED_TO"}, {"source": "COMP_016", "target": "ASM::Center Console", "relation": "BELONGS_TO"}, {"source": "COMP_016", "target": "FEAT::COMP_016::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_016", "target": "FEAT::COMP_016::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_016", "target": "FEAT::COMP_016::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_016", "target": "FEAT::COMP_016::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_016", "target": "COMP_011", "relation": "CONNECTED_TO"}, {"source": "COMP_016", "target": "COMP_012", "relation": "CONNECTED_TO"}, {"source": "COMP_016", "target": "COMP_013", "relation": "CONNECTED_TO"}, {"source": "COMP_016", "target": "COMP_014", "relation": "CONNECTED_TO"}, {"source": "COMP_017", "target": "ASM::Center Console", "relation": "BELONGS_TO"}, {"source": "COMP_017", "target": "FEAT::COMP_017::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_017", "target": "FEAT::COMP_017::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_017", "target": "FEAT::COMP_017::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_017", "target": "COMP_009", "relation": "CONNECTED_TO"}, {"source": "COMP_017", "target": "COMP_010", "relation": "CONNECTED_TO"}, {"source": "COMP_018", "target": "ASM::Center Console", "relation": "BELONGS_TO"}, {"source": "COMP_018", "target": "FEAT::COMP_018::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_018", "target": "FEAT::COMP_018::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_018", "target": "FEAT::COMP_018::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_018", "target": "COMP_009", "relation": "CONNECTED_TO"}, {"source": "COMP_018", "target": "COMP_010", "relation": "CONNECTED_TO"}, {"source": "COMP_019", "target": "ASM::Seat Assembly", "relation": "BELONGS_TO"}, {"source": "COMP_019", "target": "FEAT::COMP_019::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_019", "target": "FEAT::COMP_019::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_019", "target": "FEAT::COMP_019::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_019", "target": "FEAT::COMP_019::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_019", "target": "COMP_021", "relation": "CONNECTED_TO"}, {"source": "COMP_019", "target": "COMP_023", "relation": "CONNECTED_TO"}, {"source": "COMP_019", "target": "COMP_024", "relation": "CONNECTED_TO"}, {"source": "COMP_019", "target": "COMP_025", "relation": "CONNECTED_TO"}, {"source": "COMP_019", "target": "COMP_026", "relation": "CONNECTED_TO"}, {"source": "COMP_020", "target": "ASM::Seat Assembly", "relation": "BELONGS_TO"}, {"source": "COMP_020", "target": "FEAT::COMP_020::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_020", "target": "FEAT::COMP_020::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_020", "target": "FEAT::COMP_020::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_020", "target": "FEAT::COMP_020::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_020", "target": "COMP_023", "relation": "CONNECTED_TO"}, {"source": "COMP_020", "target": "COMP_024", "relation": "CONNECTED_TO"}, {"source": "COMP_020", "target": "COMP_025", "relation": "CONNECTED_TO"}, {"source": "COMP_021", "target": "ASM::Seat Assembly", "relation": "BELONGS_TO"}, {"source": "COMP_021", "target": "FEAT::COMP_021::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_021", "target": "FEAT::COMP_021::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_021", "target": "COMP_019", "relation": "CONNECTED_TO"}, {"source": "COMP_021", "target": "COMP_027", "relation": "CONNECTED_TO"}, {"source": "COMP_021", "target": "COMP_028", "relation": "CONNECTED_TO"}, {"source": "COMP_022", "target": "ASM::Seat Assembly", "relation": "BELONGS_TO"}, {"source": "COMP_022", "target": "FEAT::COMP_022::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_022", "target": "FEAT::COMP_022::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_022", "target": "COMP_023", "relation": "CONNECTED_TO"}, {"source": "COMP_022", "target": "COMP_024", "relation": "CONNECTED_TO"}, {"source": "COMP_022", "target": "COMP_027", "relation": "CONNECTED_TO"}, {"source": "COMP_022", "target": "COMP_028", "relation": "CONNECTED_TO"}, {"source": "COMP_023", "target": "ASM::Seat Assembly", "relation": "BELONGS_TO"}, {"source": "COMP_023", "target": "FEAT::COMP_023::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_023", "target": "FEAT::COMP_023::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_023", "target": "COMP_019", "relation": "CONNECTED_TO"}, {"source": "COMP_023", "target": "COMP_020", "relation": "CONNECTED_TO"}, {"source": "COMP_023", "target": "COMP_022", "relation": "CONNECTED_TO"}, {"source": "COMP_023", "target": "COMP_025", "relation": "CONNECTED_TO"}, {"source": "COMP_023", "target": "COMP_026", "relation": "CONNECTED_TO"}, {"source": "COMP_024", "target": "ASM::Seat Assembly", "relation": "BELONGS_TO"}, {"source": "COMP_024", "target": "FEAT::COMP_024::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_024", "target": "FEAT::COMP_024::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_024", "target": "COMP_019", "relation": "CONNECTED_TO"}, {"source": "COMP_024", "target": "COMP_020", "relation": "CONNECTED_TO"}, {"source": "COMP_024", "target": "COMP_022", "relation": "CONNECTED_TO"}, {"source": "COMP_024", "target": "COMP_026", "relation": "CONNECTED_TO"}, {"source": "COMP_025", "target": "ASM::Seat Assembly", "relation": "BELONGS_TO"}, {"source": "COMP_025", "target": "FEAT::COMP_025::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_025", "target": "FEAT::COMP_025::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_025", "target": "COMP_019", "relation": "CONNECTED_TO"}, {"source": "COMP_025", "target": "COMP_020", "relation": "CONNECTED_TO"}, {"source": "COMP_025", "target": "COMP_023", "relation": "CONNECTED_TO"}, {"source": "COMP_026", "target": "ASM::Seat Assembly", "relation": "BELONGS_TO"}, {"source": "COMP_026", "target": "FEAT::COMP_026::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_026", "target": "FEAT::COMP_026::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_026", "target": "COMP_019", "relation": "CONNECTED_TO"}, {"source": "COMP_026", "target": "COMP_023", "relation": "CONNECTED_TO"}, {"source": "COMP_026", "target": "COMP_024", "relation": "CONNECTED_TO"}, {"source": "COMP_027", "target": "ASM::Seat Assembly", "relation": "BELONGS_TO"}, {"source": "COMP_027", "target": "FEAT::COMP_027::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_027", "target": "FEAT::COMP_027::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_027", "target": "FEAT::COMP_027::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_027", "target": "COMP_021", "relation": "CONNECTED_TO"}, {"source": "COMP_027", "target": "COMP_022", "relation": "CONNECTED_TO"}, {"source": "COMP_028", "target": "ASM::Seat Assembly", "relation": "BELONGS_TO"}, {"source": "COMP_028", "target": "FEAT::COMP_028::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_028", "target": "FEAT::COMP_028::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_028", "target": "FEAT::COMP_028::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_028", "target": "COMP_021", "relation": "CONNECTED_TO"}, {"source": "COMP_028", "target": "COMP_022", "relation": "CONNECTED_TO"}, {"source": "COMP_029", "target": "ASM::Door Module", "relation": "BELONGS_TO"}, {"source": "COMP_029", "target": "FEAT::COMP_029::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_029", "target": "FEAT::COMP_029::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_029", "target": "FEAT::COMP_029::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_029", "target": "FEAT::COMP_029::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_029", "target": "COMP_031", "relation": "CONNECTED_TO"}, {"source": "COMP_029", "target": "COMP_032", "relation": "CONNECTED_TO"}, {"source": "COMP_029", "target": "COMP_034", "relation": "CONNECTED_TO"}, {"source": "COMP_030", "target": "ASM::Door Module", "relation": "BELONGS_TO"}, {"source": "COMP_030", "target": "FEAT::COMP_030::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_030", "target": "FEAT::COMP_030::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_030", "target": "FEAT::COMP_030::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_030", "target": "FEAT::COMP_030::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_030", "target": "COMP_031", "relation": "CONNECTED_TO"}, {"source": "COMP_030", "target": "COMP_032", "relation": "CONNECTED_TO"}, {"source": "COMP_030", "target": "COMP_033", "relation": "CONNECTED_TO"}, {"source": "COMP_031", "target": "ASM::Door Module", "relation": "BELONGS_TO"}, {"source": "COMP_031", "target": "FEAT::COMP_031::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_031", "target": "FEAT::COMP_031::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_031", "target": "FEAT::COMP_031::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_031", "target": "FEAT::COMP_031::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_031", "target": "COMP_029", "relation": "CONNECTED_TO"}, {"source": "COMP_031", "target": "COMP_030", "relation": "CONNECTED_TO"}, {"source": "COMP_031", "target": "COMP_033", "relation": "CONNECTED_TO"}, {"source": "COMP_031", "target": "COMP_034", "relation": "CONNECTED_TO"}, {"source": "COMP_031", "target": "COMP_035", "relation": "CONNECTED_TO"}, {"source": "COMP_031", "target": "COMP_036", "relation": "CONNECTED_TO"}, {"source": "COMP_032", "target": "ASM::Door Module", "relation": "BELONGS_TO"}, {"source": "COMP_032", "target": "FEAT::COMP_032::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_032", "target": "FEAT::COMP_032::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_032", "target": "FEAT::COMP_032::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_032", "target": "FEAT::COMP_032::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_032", "target": "COMP_029", "relation": "CONNECTED_TO"}, {"source": "COMP_032", "target": "COMP_030", "relation": "CONNECTED_TO"}, {"source": "COMP_032", "target": "COMP_033", "relation": "CONNECTED_TO"}, {"source": "COMP_032", "target": "COMP_035", "relation": "CONNECTED_TO"}, {"source": "COMP_032", "target": "COMP_036", "relation": "CONNECTED_TO"}, {"source": "COMP_033", "target": "ASM::Door Module", "relation": "BELONGS_TO"}, {"source": "COMP_033", "target": "FEAT::COMP_033::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_033", "target": "FEAT::COMP_033::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_033", "target": "COMP_030", "relation": "CONNECTED_TO"}, {"source": "COMP_033", "target": "COMP_031", "relation": "CONNECTED_TO"}, {"source": "COMP_033", "target": "COMP_032", "relation": "CONNECTED_TO"}, {"source": "COMP_034", "target": "ASM::Door Module", "relation": "BELONGS_TO"}, {"source": "COMP_034", "target": "FEAT::COMP_034::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_034", "target": "FEAT::COMP_034::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_034", "target": "COMP_029", "relation": "CONNECTED_TO"}, {"source": "COMP_034", "target": "COMP_031", "relation": "CONNECTED_TO"}, {"source": "COMP_035", "target": "ASM::Door Module", "relation": "BELONGS_TO"}, {"source": "COMP_035", "target": "FEAT::COMP_035::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_035", "target": "FEAT::COMP_035::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_035", "target": "FEAT::COMP_035::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_035", "target": "COMP_031", "relation": "CONNECTED_TO"}, {"source": "COMP_035", "target": "COMP_032", "relation": "CONNECTED_TO"}, {"source": "COMP_036", "target": "ASM::Door Module", "relation": "BELONGS_TO"}, {"source": "COMP_036", "target": "FEAT::COMP_036::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_036", "target": "FEAT::COMP_036::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_036", "target": "FEAT::COMP_036::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_036", "target": "COMP_031", "relation": "CONNECTED_TO"}, {"source": "COMP_036", "target": "COMP_032", "relation": "CONNECTED_TO"}, {"source": "COMP_037", "target": "ASM::Trunk Module", "relation": "BELONGS_TO"}, {"source": "COMP_037", "target": "FEAT::COMP_037::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_037", "target": "FEAT::COMP_037::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_037", "target": "FEAT::COMP_037::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_037", "target": "FEAT::COMP_037::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_037", "target": "COMP_039", "relation": "CONNECTED_TO"}, {"source": "COMP_037", "target": "COMP_041", "relation": "CONNECTED_TO"}, {"source": "COMP_037", "target": "COMP_042", "relation": "CONNECTED_TO"}, {"source": "COMP_037", "target": "COMP_043", "relation": "CONNECTED_TO"}, {"source": "COMP_038", "target": "ASM::Trunk Module", "relation": "BELONGS_TO"}, {"source": "COMP_038", "target": "FEAT::COMP_038::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_038", "target": "FEAT::COMP_038::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_038", "target": "FEAT::COMP_038::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_038", "target": "FEAT::COMP_038::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_038", "target": "COMP_040", "relation": "CONNECTED_TO"}, {"source": "COMP_038", "target": "COMP_043", "relation": "CONNECTED_TO"}, {"source": "COMP_038", "target": "COMP_044", "relation": "CONNECTED_TO"}, {"source": "COMP_039", "target": "ASM::Trunk Module", "relation": "BELONGS_TO"}, {"source": "COMP_039", "target": "FEAT::COMP_039::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_039", "target": "FEAT::COMP_039::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_039", "target": "COMP_037", "relation": "CONNECTED_TO"}, {"source": "COMP_039", "target": "COMP_044", "relation": "CONNECTED_TO"}, {"source": "COMP_039", "target": "COMP_045", "relation": "CONNECTED_TO"}, {"source": "COMP_039", "target": "COMP_046", "relation": "CONNECTED_TO"}, {"source": "COMP_040", "target": "ASM::Trunk Module", "relation": "BELONGS_TO"}, {"source": "COMP_040", "target": "FEAT::COMP_040::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_040", "target": "FEAT::COMP_040::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_040", "target": "COMP_038", "relation": "CONNECTED_TO"}, {"source": "COMP_040", "target": "COMP_043", "relation": "CONNECTED_TO"}, {"source": "COMP_040", "target": "COMP_045", "relation": "CONNECTED_TO"}, {"source": "COMP_040", "target": "COMP_046", "relation": "CONNECTED_TO"}, {"source": "COMP_041", "target": "ASM::Trunk Module", "relation": "BELONGS_TO"}, {"source": "COMP_041", "target": "FEAT::COMP_041::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_041", "target": "FEAT::COMP_041::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_041", "target": "FEAT::COMP_041::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_041", "target": "FEAT::COMP_041::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_041", "target": "COMP_037", "relation": "CONNECTED_TO"}, {"source": "COMP_041", "target": "COMP_043", "relation": "CONNECTED_TO"}, {"source": "COMP_041", "target": "COMP_044", "relation": "CONNECTED_TO"}, {"source": "COMP_042", "target": "ASM::Trunk Module", "relation": "BELONGS_TO"}, {"source": "COMP_042", "target": "FEAT::COMP_042::Hole", "relation": "HAS_FEATURE"}, {"source": "COMP_042", "target": "FEAT::COMP_042::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_042", "target": "FEAT::COMP_042::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_042", "target": "FEAT::COMP_042::Fillet", "relation": "HAS_FEATURE"}, {"source": "COMP_042", "target": "COMP_037", "relation": "CONNECTED_TO"}, {"source": "COMP_042", "target": "COMP_043", "relation": "CONNECTED_TO"}, {"source": "COMP_043", "target": "ASM::Trunk Module", "relation": "BELONGS_TO"}, {"source": "COMP_043", "target": "FEAT::COMP_043::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_043", "target": "FEAT::COMP_043::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_043", "target": "COMP_037", "relation": "CONNECTED_TO"}, {"source": "COMP_043", "target": "COMP_038", "relation": "CONNECTED_TO"}, {"source": "COMP_043", "target": "COMP_040", "relation": "CONNECTED_TO"}, {"source": "COMP_043", "target": "COMP_041", "relation": "CONNECTED_TO"}, {"source": "COMP_043", "target": "COMP_042", "relation": "CONNECTED_TO"}, {"source": "COMP_044", "target": "ASM::Trunk Module", "relation": "BELONGS_TO"}, {"source": "COMP_044", "target": "FEAT::COMP_044::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_044", "target": "FEAT::COMP_044::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_044", "target": "COMP_038", "relation": "CONNECTED_TO"}, {"source": "COMP_044", "target": "COMP_039", "relation": "CONNECTED_TO"}, {"source": "COMP_044", "target": "COMP_041", "relation": "CONNECTED_TO"}, {"source": "COMP_045", "target": "ASM::Trunk Module", "relation": "BELONGS_TO"}, {"source": "COMP_045", "target": "FEAT::COMP_045::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_045", "target": "FEAT::COMP_045::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_045", "target": "COMP_039", "relation": "CONNECTED_TO"}, {"source": "COMP_045", "target": "COMP_040", "relation": "CONNECTED_TO"}, {"source": "COMP_046", "target": "ASM::Trunk Module", "relation": "BELONGS_TO"}, {"source": "COMP_046", "target": "FEAT::COMP_046::PlanarFace", "relation": "HAS_FEATURE"}, {"source": "COMP_046", "target": "FEAT::COMP_046::CylindricalFace", "relation": "HAS_FEATURE"}, {"source": "COMP_046", "target": "COMP_039", "relation": "CONNECTED_TO"}, {"source": "COMP_046", "target": "COMP_040", "relation": "CONNECTED_TO"}]}, "ml_report": {"n_samples": 46, "n_train": 32, "n_test": 14, "test_accuracy": 1.0, "cv_accuracy_mean": 0.9356, "cv_accuracy_std": 0.0373, "cv_scores": [0.9167, 0.9167, 1.0, 0.9091], "classes": ["Bracket", "Connector", "Cover", "Fastener", "Gear", "Housing", "Panel", "Shaft", "Support"], "confusion_matrix": [[3, 0, 0, 0, 0, 0, 0, 0, 0], [0, 2, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 2, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 2]], "feature_importances": {"bbox_height": 0.1175, "detected_planar": 0.0881, "curvature_mean": 0.088, "surface_area_mm2": 0.0849, "volume_mm3": 0.0834, "aspect_ratio": 0.0818, "bbox_width": 0.0765, "curvature_std": 0.0632, "bbox_length": 0.0567, "num_vertices": 0.0556, "detected_holes": 0.0529, "num_faces": 0.052, "num_edges": 0.0384, "detected_cylindrical": 0.032, "detected_fillets": 0.0289}}}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
+let currentComponent = null;
+
+/* ---------------- NAV ---------------- */
+document.querySelectorAll('#nav button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-'+btn.dataset.view).classList.add('active');
+    if(btn.dataset.view==='graph') setTimeout(renderGraph, 30);
+  });
+});
+
+/* ---------------- HEADER + PIPELINE ---------------- */
+document.getElementById('hs-components').textContent = DATA.components.length;
+document.getElementById('hs-accuracy').textContent = (DATA.ml_report.cv_accuracy_mean*100).toFixed(1)+'%';
+document.getElementById('hs-edges').textContent = DATA.graph.edges.length;
+
+const stages = ['CAD Ingestion','Validation','Cleaning','Simplification','Feature Extraction','AI Recognition','Knowledge Graph','FastAPI'];
+document.getElementById('pipeline-strip').innerHTML = stages.map((s,i)=>
+  `<span class="stage${i===5?' active':''}">${s}</span>` + (i<stages.length-1?'<span class="arrow">→</span>':'')
+).join('');
+
+/* ---------------- OVERVIEW ---------------- */
+function countBy(arr, key){
+  const m = {};
+  arr.forEach(c=>{ m[c[key]] = (m[c[key]]||0)+1; });
+  return m;
+}
+const byType = countBy(DATA.components,'type');
+const byAssembly = countBy(DATA.components,'assembly');
+
+document.getElementById('metric-grid').innerHTML = `
+  <div class="metric"><div class="v">${DATA.components.length}</div><div class="l">CAD components processed</div></div>
+  <div class="metric"><div class="v">${Object.keys(byAssembly).length}</div><div class="l">assemblies</div></div>
+  <div class="metric"><div class="v">${DATA.components.reduce((a,c)=>a+(c.detected.detected_holes_topological||0),0)}</div><div class="l">holes detected</div></div>
+  <div class="metric"><div class="v">${DATA.components.reduce((a,c)=>a+c.faces,0).toLocaleString()}</div><div class="l">total mesh faces</div></div>
+  <div class="metric"><div class="v">${(DATA.ml_report.test_accuracy*100).toFixed(0)}%</div><div class="l">held-out test accuracy</div></div>
+  <div class="metric"><div class="v">${DATA.graph.nodes.length}</div><div class="l">knowledge graph nodes</div></div>
+`;
+
+function renderBars(target, dict, total){
+  const max = Math.max(...Object.values(dict));
+  target.innerHTML = Object.entries(dict).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`
+    <div class="bar-row">
+      <div class="name">${k}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(v/max*100)}%"></div></div>
+      <div class="num">${v}</div>
+    </div>`).join('');
+}
+renderBars(document.getElementById('by-type'), byType);
+renderBars(document.getElementById('by-assembly'), byAssembly);
+
+/* ---------------- COMPONENTS VIEW ---------------- */
+const typeSel = document.getElementById('filter-type');
+const asmSel = document.getElementById('filter-assembly');
+[...new Set(DATA.components.map(c=>c.type))].sort().forEach(t=>{
+  typeSel.innerHTML += `<option value="${t}">${t}</option>`;
+});
+[...new Set(DATA.components.map(c=>c.assembly))].sort().forEach(a=>{
+  asmSel.innerHTML += `<option value="${a}">${a}</option>`;
+});
+
+function renderCompList(){
+  const search = document.getElementById('search-box').value.toLowerCase();
+  const ft = typeSel.value, fa = asmSel.value;
+  const filtered = DATA.components.filter(c=>
+    (!ft || c.type===ft) && (!fa || c.assembly===fa) &&
+    (!search || c.id.toLowerCase().includes(search) || c.type.toLowerCase().includes(search))
+  );
+  const list = document.getElementById('comp-list');
+  list.innerHTML = filtered.map(c=>`
+    <div class="comp-item" data-id="${c.id}">
+      <div>
+        <div class="ctype">${c.type}</div>
+        <div class="cid">${c.id} · ${c.assembly}</div>
+      </div>
+      <div class="conf">${c.confidence?c.confidence.toFixed(0)+'%':''}</div>
+    </div>`).join('');
+  list.querySelectorAll('.comp-item').forEach(el=>{
+    el.addEventListener('click', ()=>selectComponent(el.dataset.id));
+  });
+}
+document.getElementById('search-box').addEventListener('input', renderCompList);
+typeSel.addEventListener('change', renderCompList);
+asmSel.addEventListener('change', renderCompList);
+renderCompList();
+
+function selectComponent(id){
+  const c = DATA.components.find(x=>x.id===id);
+  if(!c) return;
+  currentComponent = c;
+  document.querySelectorAll('.comp-item').forEach(el=>el.classList.toggle('selected', el.dataset.id===id));
+  document.getElementById('d-title').textContent = `${c.type} — ${c.id}`;
+  document.getElementById('d-badge').textContent = c.prediction ? `AI: ${c.prediction} (${c.confidence.toFixed(1)}%)` : '–';
+  document.getElementById('d-stats').innerHTML = `
+    <tr><td>Assembly</td><td>${c.assembly}</td></tr>
+    <tr><td>Volume</td><td>${c.volume.toLocaleString()} mm³</td></tr>
+    <tr><td>Surface area</td><td>${c.area.toLocaleString()} mm²</td></tr>
+    <tr><td>Bounding box (L×W×H)</td><td>${c.bbox.length}×${c.bbox.width}×${c.bbox.height} mm</td></tr>
+    <tr><td>Mesh faces / edges / verts</td><td>${c.faces} / ${c.edges} / ${c.vertices}</td></tr>
+    <tr><td>Watertight</td><td>${c.watertight ? 'Yes' : 'No (needs repair)'}</td></tr>
+    <tr><td>Simplification</td><td>${c.simplification.reduction_pct}% face reduction</td></tr>
+  `;
+  const gt = c.ground_truth || {};
+  const det = c.detected;
+  const pairs = [
+    ['Holes', det.detected_holes_topological, gt.num_holes],
+    ['Cylindrical', det.detected_cylindrical_faces, gt.num_cylindrical],
+    ['Fillets', det.detected_fillet_like_patches, gt.num_fillets],
+    ['Planar', det.detected_planar_faces, gt.num_planar],
+  ];
+  document.getElementById('d-features').innerHTML =
+    '<div class="head">Feature</div><div class="head">Detected</div><div class="head">Ground truth</div>' +
+    pairs.map(([label,d,g])=>{
+      const cls = (g!==undefined && Math.abs((d||0)-(g||0))<=1) ? 'match' : 'mismatch';
+      return `<div class="cell" style="text-align:left; font-family:var(--sans); color:var(--text-dim);">${label}</div><div class="cell ${cls}">${d??'–'}</div><div class="cell">${g??'–'}</div>`;
+    }).join('');
+  document.getElementById('d-simplify').textContent =
+    `Original mesh: ${c.simplification.original_faces} faces → simplified: ${c.simplification.simplified_faces} faces via ${c.simplification.method}.`;
+  renderViewer(c);
+}
+
+/* ---------------- 3D SCHEMATIC VIEWER (real proportions from measured bbox) ---------------- */
+let renderer, scene, camera, viewerGroup, animId;
+function initViewer(){
+  const canvas = document.getElementById('viewer');
+  renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(45, canvas.clientWidth/280, 0.1, 5000);
+  const amb = new THREE.AmbientLight(0x8899aa, 1.1); scene.add(amb);
+  const dir = new THREE.DirectionalLight(0xffffff, 1.0); dir.position.set(120,180,140); scene.add(dir);
+  const dir2 = new THREE.DirectionalLight(0x4fb0ff, 0.4); dir2.position.set(-100,-60,-80); scene.add(dir2);
+  resizeViewer();
+  animateViewer();
+}
+function resizeViewer(){
+  const canvas = document.getElementById('viewer');
+  const w = canvas.clientWidth, h = 280;
+  renderer.setSize(w,h,false);
+  camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resizeViewer);
+
+function schematicMesh(c){
+  const group = new THREE.Group();
+  const {length:L, width:W, height:H} = c.bbox;
+  const mat = new THREE.MeshStandardMaterial({color:0x2f6fa8, metalness:0.35, roughness:0.45, transparent:true, opacity:0.92});
+  const wire = new THREE.LineBasicMaterial({color:0x4fb0ff});
+  const holeMat = new THREE.MeshStandardMaterial({color:0x0e1116, metalness:0.1, roughness:0.9});
+
+  function addBox(sx,sy,sz,x=0,y=0,z=0){
+    const geo = new THREE.BoxGeometry(sx,sy,sz);
+    const m = new THREE.Mesh(geo, mat); m.position.set(x,y,z); group.add(m);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), wire); edges.position.set(x,y,z); group.add(edges);
+  }
+  function addCyl(r,h,x=0,y=0,z=0,rotX=0){
+    const geo = new THREE.CylinderGeometry(r,r,h,28);
+    const m = new THREE.Mesh(geo, mat); m.position.set(x,y,z); m.rotation.x = rotX; group.add(m);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), wire); edges.position.copy(m.position); edges.rotation.copy(m.rotation); group.add(edges);
+  }
+  function addHoles(n, baseR, sx, sy, sz){
+    for(let i=0;i<n;i++){
+      const ang = (i/n)*Math.PI*2;
+      const rr = Math.min(sx,sy)*0.3;
+      const hx = Math.cos(ang)*rr, hy = Math.sin(ang)*rr;
+      const geo = new THREE.CylinderGeometry(baseR, baseR, sz*1.4, 16);
+      const m = new THREE.Mesh(geo, holeMat); m.position.set(hx,hy,0); m.rotation.x = Math.PI/2; group.add(m);
+    }
+  }
+
+  const nHoles = (c.detected.detected_holes_topological||0);
+  switch(c.type){
+    case 'Bracket':
+      addBox(L,W,H); addBox(H*2,W,H+L*0.3, -L/2+H, 0, (H+L*0.3)/2);
+      addHoles(Math.min(nHoles,6), Math.max(1,W*0.05), L,W,H);
+      break;
+    case 'Panel': case 'Cover':
+      addBox(L,W,H);
+      addHoles(Math.min(nHoles,10), Math.max(1,H*1.6), L,W,H);
+      break;
+    case 'Housing':
+      addBox(L,W,H);
+      addHoles(Math.min(nHoles,5), Math.max(1,H*0.08), L,W,H);
+      break;
+    case 'Gear':
+      addCyl(L/2, H, 0,0,0, Math.PI/2);
+      addHoles(1, L*0.15, L,L,H);
+      break;
+    case 'Shaft':
+      addCyl(W/3, L, 0,0,0, Math.PI/2);
+      break;
+    case 'Connector':
+      addCyl(W/2.2, H, 0,0,0, Math.PI/2);
+      addCyl(W/1.4, H*0.15, 0,0,0, Math.PI/2);
+      break;
+    case 'Fastener':
+      addCyl(W/2, H*0.2, 0,0,L*0.4);
+      addCyl(W/4.5, L*0.8, 0,0,0, Math.PI/2);
+      break;
+    case 'Support':
+      addBox(L,W,H*0.15,0,0,-H*0.4);
+      addCyl(Math.min(L,W)*0.25, H, 0,0,H*0.05, Math.PI/2);
+      break;
+    default:
+      addBox(L,W,H);
+  }
+  return group;
+}
+
+function renderViewer(c){
+  if(!renderer) initViewer();
+  if(viewerGroup) scene.remove(viewerGroup);
+  viewerGroup = schematicMesh(c);
+  scene.add(viewerGroup);
+  const maxDim = Math.max(c.bbox.length, c.bbox.width, c.bbox.height, 10);
+  camera.position.set(maxDim*1.1, maxDim*0.9, maxDim*1.4);
+  camera.lookAt(0,0,0);
+  viewerGroup.userData.rotSpeed = 0.006;
+}
+function animateViewer(){
+  animId = requestAnimationFrame(animateViewer);
+  if(viewerGroup) viewerGroup.rotation.z += 0.006;
+  if(renderer) renderer.render(scene, camera);
+}
+
+/* ---------------- ASSEMBLY VIEW ---------------- */
+const asmGrid = document.getElementById('asm-grid');
+asmGrid.innerHTML = Object.entries(DATA.assembly_tree).map(([name, comps])=>`
+  <div class="panel asm-card">
+    <h3>${name} <span style="color:var(--text-faint); font-weight:400;">(${comps.length})</span></h3>
+    ${comps.map(c=>`<div class="asm-comp" data-id="${c.component_id}"><span>${c.component_id}</span><span class="t">${c.type}</span></div>`).join('')}
+  </div>
+`).join('');
+asmGrid.querySelectorAll('.asm-comp').forEach(el=>{
+  el.addEventListener('click', ()=>{
+    document.querySelector('[data-view="components"]').click();
+    selectComponent(el.dataset.id);
+  });
+});
+
+/* ---------------- KNOWLEDGE GRAPH ---------------- */
+let graphRendered = false;
+function renderGraph(){
+  if(graphRendered) return;
+  graphRendered = true;
+  const svgEl = document.getElementById('graph-svg');
+  const w = svgEl.clientWidth, h = 560;
+  const svg = d3.select('#graph-svg').attr('viewBox', [0,0,w,h]);
+  const colors = {Assembly:'#4fb0ff', Component:'#7ee0c3', Feature:'#e8a33d'};
+  const nodes = DATA.graph.nodes.map(n=>({...n}));
+  const nodeSet = new Set(nodes.map(n=>n.id));
+  const links = DATA.graph.edges.filter(e=>nodeSet.has(e.source) && nodeSet.has(e.target) && e.relation!=='CONTAINS').map(e=>({...e}));
+
+  const sim = d3.forceSimulation(nodes)
+    .force('link', d3.forceLink(links).id(d=>d.id).distance(d=>d.relation==='HAS_FEATURE'?18:46).strength(0.55))
+    .force('charge', d3.forceManyBody().strength(-70))
+    .force('center', d3.forceCenter(w/2,h/2))
+    .force('collision', d3.forceCollide().radius(d=>d.type==='Assembly'?26:(d.type==='Feature'?4:8)));
+
+  const g = svg.append('g');
+  svg.call(d3.zoom().scaleExtent([0.3,4]).on('zoom', ev=>g.attr('transform', ev.transform)));
+
+  const link = g.append('g').selectAll('line').data(links).join('line')
+    .attr('stroke', d=>d.relation==='CONNECTED_TO'?'#e2664f':'#2a323d')
+    .attr('stroke-width', d=>d.relation==='HAS_FEATURE'?0.7:1.1)
+    .attr('stroke-opacity', 0.55);
+
+  const node = g.append('g').selectAll('circle').data(nodes).join('circle')
+    .attr('r', d=>d.type==='Assembly'?13:(d.type==='Feature'?3:6))
+    .attr('fill', d=>colors[d.type]||'#888')
+    .call(drag(sim));
+
+  node.append('title').text(d=>d.label);
+
+  const label = g.append('g').selectAll('text').data(nodes.filter(n=>n.type==='Assembly')).join('text')
+    .text(d=>d.label).attr('font-size', 10.5).attr('fill', '#e7ecf3').attr('font-family','IBM Plex Mono, monospace')
+    .attr('dy', -18).attr('text-anchor','middle');
+
+  sim.on('tick', ()=>{
+    link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+    node.attr('cx',d=>d.x).attr('cy',d=>d.y);
+    label.attr('x',d=>d.x).attr('y',d=>d.y);
+  });
+
+  function drag(sim){
+    function started(ev,d){ if(!ev.active) sim.alphaTarget(0.3).restart(); d.fx=d.x; d.fy=d.y; }
+    function dragged(ev,d){ d.fx=ev.x; d.fy=ev.y; }
+    function ended(ev,d){ if(!ev.active) sim.alphaTarget(0); d.fx=null; d.fy=null; }
+    return d3.drag().on('start',started).on('drag',dragged).on('end',ended);
+  }
+}
+
+/* ---------------- ML VIEW ---------------- */
+const ml = DATA.ml_report;
+document.getElementById('ml-stats').innerHTML = `
+  <tr><td>Samples (train / test)</td><td>${ml.n_train} / ${ml.n_test}</td></tr>
+  <tr><td>Held-out test accuracy</td><td>${(ml.test_accuracy*100).toFixed(1)}%</td></tr>
+  <tr><td>4-fold CV accuracy</td><td>${(ml.cv_accuracy_mean*100).toFixed(1)}% ± ${(ml.cv_accuracy_std*100).toFixed(1)}%</td></tr>
+  <tr><td>Model</td><td>Random Forest (200 trees, depth 8)</td></tr>
+  <tr><td>Classes</td><td>${ml.classes.length}</td></tr>
+`;
+document.getElementById('cv-bars').innerHTML = ml.cv_scores.map((s,i)=>`
+  <div class="bar-row"><div class="name">Fold ${i+1}</div>
+  <div class="bar-track"><div class="bar-fill" style="width:${s*100}%"></div></div>
+  <div class="num">${(s*100).toFixed(0)}%</div></div>
+`).join('');
+const maxImp = Math.max(...Object.values(ml.feature_importances));
+document.getElementById('feat-importance').innerHTML = Object.entries(ml.feature_importances).slice(0,10).map(([k,v])=>`
+  <div class="imp-row"><div class="name">${k}</div>
+  <div class="bar-track"><div class="bar-fill" style="width:${(v/maxImp*100)}%; background:var(--accent-2);"></div></div>
+  <div class="num" style="font-family:var(--mono); color:var(--text-faint); width:44px; text-align:right;">${(v*100).toFixed(1)}%</div></div>
+`).join('');
+let cmHtml = '<tr><th></th>' + ml.classes.map(c=>`<th>${c.slice(0,4)}</th>`).join('') + '</tr>';
+ml.confusion_matrix.forEach((row,i)=>{
+  cmHtml += `<tr><th>${ml.classes[i].slice(0,4)}</th>` + row.map((v,j)=>`<td class="${v===0?'cm-cell-0':''}" style="${i===j&&v>0?'color:var(--accent-2); font-weight:600;':''}">${v}</td>`).join('') + '</tr>';
+});
+document.getElementById('cm-table').innerHTML = cmHtml;
+
+/* ---------------- ASSISTANT (client-side mirror of search_assistant.py) ---------------- */
+const FEATURE_COLS = {hole:'detected_holes_topological', holes:'detected_holes_topological',
+  planar:'detected_planar_faces', plane:'detected_planar_faces', planes:'detected_planar_faces',
+  cylindrical:'detected_cylindrical_faces', cylinder:'detected_cylindrical_faces',
+  fillet:'detected_fillet_like_patches', fillets:'detected_fillet_like_patches'};
+const KNOWN_TYPES = ['bracket','panel','housing','cover','gear','shaft','connector','fastener','support'];
+const KNOWN_ASM = ['dashboard','center console','seat assembly','door module','trunk module'];
+
+function runAssistantQuery(text){
+  const t = text.toLowerCase().trim();
+  let m = t.match(/(?:more than|over|at least|>)\s*(\d+)\s*(\w+)/);
+  if(m){
+    const n = parseInt(m[1]);
+    const word = m[2]; const singular = word.replace(/s$/,'');
+    const col = FEATURE_COLS[word] || FEATURE_COLS[singular];
+    if(col){
+      const typeFilter = KNOWN_TYPES.find(ty=>t.includes(ty));
+      let rows = DATA.components.filter(c=>(c.detected[col]||0) > n && (!typeFilter || c.type.toLowerCase()===typeFilter));
+      rows.sort((a,b)=>(b.detected[col]||0)-(a.detected[col]||0));
+      return {interp:`components${typeFilter?' of type '+typeFilter:''} with ${col.replace('detected_','').replace(/_/g,' ')} > ${n}`,
+        sql:`SELECT component_id, type, ${col} FROM components WHERE ${col} > ${n}${typeFilter?` AND type='${typeFilter}'`:''}`,
+        rows: rows.map(c=>({component_id:c.id, type:c.type, value:c.detected[col]}))};
+    }
+  }
+  m = t.match(/connected to (the )?([\w\s]+)/);
+  if(m){
+    const target = m[2].trim();
+    const asm = KNOWN_ASM.find(a=>target.includes(a));
+    const typeFilter = KNOWN_TYPES.find(ty=>t.split('connected')[0].includes(ty));
+    if(asm){
+      const asmComps = new Set(DATA.components.filter(c=>c.assembly.toLowerCase()===asm).map(c=>c.id));
+      const targets = new Set();
+      DATA.connections.forEach(e=>{
+        if(asmComps.has(e.source)) targets.add(e.target);
+        if(asmComps.has(e.target)) targets.add(e.source);
+      });
+      let rows = DATA.components.filter(c=>targets.has(c.id) && (!typeFilter || c.type.toLowerCase()===typeFilter));
+      return {interp:`components connected to components in the ${asm} assembly${typeFilter?' (type='+typeFilter+')':''}`,
+        sql:`SELECT DISTINCT c2.* FROM connections JOIN components c1... WHERE c1.assembly='${asm}'`,
+        rows: rows.map(c=>({component_id:c.id, type:c.type, value:c.assembly}))};
+    }
+    const compMatch = text.match(/(COMP_\d+)/i);
+    if(compMatch){
+      const cid = compMatch[1].toUpperCase();
+      const targets = new Set();
+      DATA.connections.forEach(e=>{ if(e.source===cid) targets.add(e.target); if(e.target===cid) targets.add(e.source); });
+      const rows = DATA.components.filter(c=>targets.has(c.id));
+      return {interp:`components connected to ${cid}`, sql:`SELECT * FROM connections WHERE source='${cid}' OR target='${cid}'`,
+        rows: rows.map(c=>({component_id:c.id, type:c.type, value:c.assembly}))};
+    }
+  }
+  const asmIn = KNOWN_ASM.find(a=>t.includes(a));
+  if(asmIn && t.includes('in')){
+    const typeFilter = KNOWN_TYPES.find(ty=>t.includes(ty));
+    const rows = DATA.components.filter(c=>c.assembly.toLowerCase()===asmIn && (!typeFilter || c.type.toLowerCase()===typeFilter));
+    return {interp:`components in ${asmIn}${typeFilter?' of type '+typeFilter:''}`,
+      sql:`SELECT * FROM components WHERE assembly='${asmIn}'${typeFilter?` AND type='${typeFilter}'`:''}`,
+      rows: rows.map(c=>({component_id:c.id, type:c.type, value:c.assembly}))};
+  }
+  m = t.match(/how many (\w+)/);
+  if(m){
+    const typeFilter = KNOWN_TYPES.find(ty=>t.includes(ty));
+    if(typeFilter){
+      const rows = DATA.components.filter(c=>c.type.toLowerCase()===typeFilter);
+      return {interp:`count of ${typeFilter} components`, sql:`SELECT COUNT(*) FROM components WHERE type='${typeFilter}'`,
+        rows: [{component_id:'COUNT', type:typeFilter, value:rows.length}]};
+    }
+  }
+  const typeOnly = KNOWN_TYPES.find(ty=>t.includes(ty));
+  if(typeOnly){
+    const rows = DATA.components.filter(c=>c.type.toLowerCase()===typeOnly);
+    return {interp:`components of type ${typeOnly} (keyword match)`, sql:`SELECT * FROM components WHERE type='${typeOnly}'`,
+      rows: rows.map(c=>({component_id:c.id, type:c.type, value:c.assembly}))};
+  }
+  return {interp:"no confident interpretation — try one of the suggestions below", sql:null, rows:[]};
+}
+
+function showAssistantResult(text){
+  const r = runAssistantQuery(text);
+  const box = document.getElementById('assistant-result');
+  box.innerHTML = `
+    <div class="result-block">
+      <div class="interp">Interpreted as: <b>${r.interp}</b> — <span style="color:var(--text-faint)">${r.rows.length} result${r.rows.length===1?'':'s'}</span></div>
+      ${r.sql ? `<div class="sql-line">${r.sql}</div>` : ''}
+      <div class="result-list">${r.rows.slice(0,20).map(row=>`
+        <div class="result-row"><span>${row.component_id}</span><span style="color:var(--text-dim)">${row.type}</span><span style="color:var(--accent-2)">${row.value}</span></div>
+      `).join('') || '<div style="color:var(--text-faint); font-size:12.5px;">No matching components.</div>'}</div>
+    </div>`;
+}
+document.getElementById('assistant-go').addEventListener('click', ()=>{
+  const v = document.getElementById('assistant-input').value.trim();
+  if(v) showAssistantResult(v);
+});
+document.getElementById('assistant-input').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('assistant-go').click(); });
+const suggestions = ['brackets with more than 3 holes', 'components in center console', 'components connected to dashboard', 'how many gears are there', 'panels with more than 5 holes'];
+document.getElementById('assistant-suggestions').innerHTML = suggestions.map(s=>`<span class="sugg">${s}</span>`).join('');
+document.querySelectorAll('.sugg').forEach(el=>el.addEventListener('click', ()=>{
+  document.getElementById('assistant-input').value = el.textContent;
+  showAssistantResult(el.textContent);
+}));
+
+/* init first component */
+if(DATA.components.length) selectComponent(DATA.components[0].id);
+</script>
+</body>
+</html>

@@ -1,0 +1,3734 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {},
+  "nodes": [
+    {
+      "node_type": "Assembly",
+      "label": "Dashboard",
+      "id": "ASM::Dashboard"
+    },
+    {
+      "node_type": "Assembly",
+      "label": "Center Console",
+      "id": "ASM::Center Console"
+    },
+    {
+      "node_type": "Assembly",
+      "label": "Seat Assembly",
+      "id": "ASM::Seat Assembly"
+    },
+    {
+      "node_type": "Assembly",
+      "label": "Door Module",
+      "id": "ASM::Door Module"
+    },
+    {
+      "node_type": "Assembly",
+      "label": "Trunk Module",
+      "id": "ASM::Trunk Module"
+    },
+    {
+      "node_type": "Component",
+      "label": "Bracket (COMP_001)",
+      "component_type": "Bracket",
+      "assembly": "Dashboard",
+      "volume_mm3": 16170.09,
+      "surface_area_mm2": 8519.9,
+      "id": "COMP_001"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x3",
+      "feature_type": "Hole",
+      "count": 3,
+      "id": "FEAT::COMP_001::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_001::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x3",
+      "feature_type": "CylindricalFace",
+      "count": 3,
+      "id": "FEAT::COMP_001::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x3",
+      "feature_type": "Fillet",
+      "count": 3,
+      "id": "FEAT::COMP_001::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Bracket (COMP_002)",
+      "component_type": "Bracket",
+      "assembly": "Dashboard",
+      "volume_mm3": 24124.19,
+      "surface_area_mm2": 13931.18,
+      "id": "COMP_002"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x6",
+      "feature_type": "Hole",
+      "count": 6,
+      "id": "FEAT::COMP_002::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x8",
+      "feature_type": "PlanarFace",
+      "count": 8,
+      "id": "FEAT::COMP_002::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x6",
+      "feature_type": "CylindricalFace",
+      "count": 6,
+      "id": "FEAT::COMP_002::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x6",
+      "feature_type": "Fillet",
+      "count": 6,
+      "id": "FEAT::COMP_002::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Panel (COMP_003)",
+      "component_type": "Panel",
+      "assembly": "Dashboard",
+      "volume_mm3": 74410.0,
+      "surface_area_mm2": 47545.75,
+      "id": "COMP_003"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x8",
+      "feature_type": "Hole",
+      "count": 8,
+      "id": "FEAT::COMP_003::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x6",
+      "feature_type": "PlanarFace",
+      "count": 6,
+      "id": "FEAT::COMP_003::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x8",
+      "feature_type": "CylindricalFace",
+      "count": 8,
+      "id": "FEAT::COMP_003::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x8",
+      "feature_type": "Fillet",
+      "count": 8,
+      "id": "FEAT::COMP_003::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Panel (COMP_004)",
+      "component_type": "Panel",
+      "assembly": "Dashboard",
+      "volume_mm3": 83164.89,
+      "surface_area_mm2": 50211.29,
+      "id": "COMP_004"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x7",
+      "feature_type": "Hole",
+      "count": 7,
+      "id": "FEAT::COMP_004::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x6",
+      "feature_type": "PlanarFace",
+      "count": 6,
+      "id": "FEAT::COMP_004::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x7",
+      "feature_type": "CylindricalFace",
+      "count": 7,
+      "id": "FEAT::COMP_004::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x7",
+      "feature_type": "Fillet",
+      "count": 7,
+      "id": "FEAT::COMP_004::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Cover (COMP_005)",
+      "component_type": "Cover",
+      "assembly": "Dashboard",
+      "volume_mm3": 32082.0,
+      "surface_area_mm2": 20859.52,
+      "id": "COMP_005"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x7",
+      "feature_type": "Hole",
+      "count": 7,
+      "id": "FEAT::COMP_005::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x6",
+      "feature_type": "PlanarFace",
+      "count": 6,
+      "id": "FEAT::COMP_005::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x7",
+      "feature_type": "CylindricalFace",
+      "count": 7,
+      "id": "FEAT::COMP_005::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x7",
+      "feature_type": "Fillet",
+      "count": 7,
+      "id": "FEAT::COMP_005::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Cover (COMP_006)",
+      "component_type": "Cover",
+      "assembly": "Dashboard",
+      "volume_mm3": 59788.54,
+      "surface_area_mm2": 34319.64,
+      "id": "COMP_006"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x5",
+      "feature_type": "Hole",
+      "count": 5,
+      "id": "FEAT::COMP_006::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x6",
+      "feature_type": "PlanarFace",
+      "count": 6,
+      "id": "FEAT::COMP_006::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x5",
+      "feature_type": "CylindricalFace",
+      "count": 5,
+      "id": "FEAT::COMP_006::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x5",
+      "feature_type": "Fillet",
+      "count": 5,
+      "id": "FEAT::COMP_006::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Connector (COMP_007)",
+      "component_type": "Connector",
+      "assembly": "Dashboard",
+      "volume_mm3": 15436.5,
+      "surface_area_mm2": 5977.13,
+      "id": "COMP_007"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x1",
+      "feature_type": "Hole",
+      "count": 1,
+      "id": "FEAT::COMP_007::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x3",
+      "feature_type": "PlanarFace",
+      "count": 3,
+      "id": "FEAT::COMP_007::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x3",
+      "feature_type": "CylindricalFace",
+      "count": 3,
+      "id": "FEAT::COMP_007::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Connector (COMP_008)",
+      "component_type": "Connector",
+      "assembly": "Dashboard",
+      "volume_mm3": 15407.12,
+      "surface_area_mm2": 5999.66,
+      "id": "COMP_008"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x1",
+      "feature_type": "Hole",
+      "count": 1,
+      "id": "FEAT::COMP_008::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x3",
+      "feature_type": "PlanarFace",
+      "count": 3,
+      "id": "FEAT::COMP_008::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x3",
+      "feature_type": "CylindricalFace",
+      "count": 3,
+      "id": "FEAT::COMP_008::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Housing (COMP_009)",
+      "component_type": "Housing",
+      "assembly": "Center Console",
+      "volume_mm3": 125593.14,
+      "surface_area_mm2": 64923.04,
+      "id": "COMP_009"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x4",
+      "feature_type": "Hole",
+      "count": 4,
+      "id": "FEAT::COMP_009::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x11",
+      "feature_type": "PlanarFace",
+      "count": 11,
+      "id": "FEAT::COMP_009::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x4",
+      "feature_type": "CylindricalFace",
+      "count": 4,
+      "id": "FEAT::COMP_009::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x4",
+      "feature_type": "Fillet",
+      "count": 4,
+      "id": "FEAT::COMP_009::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Housing (COMP_010)",
+      "component_type": "Housing",
+      "assembly": "Center Console",
+      "volume_mm3": 83663.64,
+      "surface_area_mm2": 43389.49,
+      "id": "COMP_010"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x2",
+      "feature_type": "Hole",
+      "count": 2,
+      "id": "FEAT::COMP_010::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x11",
+      "feature_type": "PlanarFace",
+      "count": 11,
+      "id": "FEAT::COMP_010::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x2",
+      "feature_type": "CylindricalFace",
+      "count": 2,
+      "id": "FEAT::COMP_010::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x2",
+      "feature_type": "Fillet",
+      "count": 2,
+      "id": "FEAT::COMP_010::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Support (COMP_011)",
+      "component_type": "Support",
+      "assembly": "Center Console",
+      "volume_mm3": 19482.17,
+      "surface_area_mm2": 6634.51,
+      "id": "COMP_011"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x7",
+      "feature_type": "PlanarFace",
+      "count": 7,
+      "id": "FEAT::COMP_011::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x1",
+      "feature_type": "CylindricalFace",
+      "count": 1,
+      "id": "FEAT::COMP_011::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Support (COMP_012)",
+      "component_type": "Support",
+      "assembly": "Center Console",
+      "volume_mm3": 17636.95,
+      "surface_area_mm2": 6060.47,
+      "id": "COMP_012"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_012::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x2",
+      "feature_type": "CylindricalFace",
+      "count": 2,
+      "id": "FEAT::COMP_012::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Connector (COMP_013)",
+      "component_type": "Connector",
+      "assembly": "Center Console",
+      "volume_mm3": 18838.6,
+      "surface_area_mm2": 6568.93,
+      "id": "COMP_013"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x1",
+      "feature_type": "Hole",
+      "count": 1,
+      "id": "FEAT::COMP_013::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x3",
+      "feature_type": "PlanarFace",
+      "count": 3,
+      "id": "FEAT::COMP_013::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x3",
+      "feature_type": "CylindricalFace",
+      "count": 3,
+      "id": "FEAT::COMP_013::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Connector (COMP_014)",
+      "component_type": "Connector",
+      "assembly": "Center Console",
+      "volume_mm3": 8199.18,
+      "surface_area_mm2": 3750.5,
+      "id": "COMP_014"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x1",
+      "feature_type": "Hole",
+      "count": 1,
+      "id": "FEAT::COMP_014::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x3",
+      "feature_type": "PlanarFace",
+      "count": 3,
+      "id": "FEAT::COMP_014::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x3",
+      "feature_type": "CylindricalFace",
+      "count": 3,
+      "id": "FEAT::COMP_014::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Bracket (COMP_015)",
+      "component_type": "Bracket",
+      "assembly": "Center Console",
+      "volume_mm3": 36738.21,
+      "surface_area_mm2": 14048.58,
+      "id": "COMP_015"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x3",
+      "feature_type": "Hole",
+      "count": 3,
+      "id": "FEAT::COMP_015::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x8",
+      "feature_type": "PlanarFace",
+      "count": 8,
+      "id": "FEAT::COMP_015::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x3",
+      "feature_type": "CylindricalFace",
+      "count": 3,
+      "id": "FEAT::COMP_015::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x3",
+      "feature_type": "Fillet",
+      "count": 3,
+      "id": "FEAT::COMP_015::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Bracket (COMP_016)",
+      "component_type": "Bracket",
+      "assembly": "Center Console",
+      "volume_mm3": 20203.84,
+      "surface_area_mm2": 10682.12,
+      "id": "COMP_016"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x3",
+      "feature_type": "Hole",
+      "count": 3,
+      "id": "FEAT::COMP_016::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x8",
+      "feature_type": "PlanarFace",
+      "count": 8,
+      "id": "FEAT::COMP_016::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x3",
+      "feature_type": "CylindricalFace",
+      "count": 3,
+      "id": "FEAT::COMP_016::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x3",
+      "feature_type": "Fillet",
+      "count": 3,
+      "id": "FEAT::COMP_016::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Gear (COMP_017)",
+      "component_type": "Gear",
+      "assembly": "Center Console",
+      "volume_mm3": 52366.97,
+      "surface_area_mm2": 16431.3,
+      "id": "COMP_017"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x122",
+      "feature_type": "PlanarFace",
+      "count": 122,
+      "id": "FEAT::COMP_017::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x5",
+      "feature_type": "CylindricalFace",
+      "count": 5,
+      "id": "FEAT::COMP_017::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x5",
+      "feature_type": "Fillet",
+      "count": 5,
+      "id": "FEAT::COMP_017::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Gear (COMP_018)",
+      "component_type": "Gear",
+      "assembly": "Center Console",
+      "volume_mm3": 34759.0,
+      "surface_area_mm2": 12430.7,
+      "id": "COMP_018"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x100",
+      "feature_type": "PlanarFace",
+      "count": 100,
+      "id": "FEAT::COMP_018::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x15",
+      "feature_type": "CylindricalFace",
+      "count": 15,
+      "id": "FEAT::COMP_018::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x15",
+      "feature_type": "Fillet",
+      "count": 15,
+      "id": "FEAT::COMP_018::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Bracket (COMP_019)",
+      "component_type": "Bracket",
+      "assembly": "Seat Assembly",
+      "volume_mm3": 21797.13,
+      "surface_area_mm2": 11210.82,
+      "id": "COMP_019"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x5",
+      "feature_type": "Hole",
+      "count": 5,
+      "id": "FEAT::COMP_019::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x8",
+      "feature_type": "PlanarFace",
+      "count": 8,
+      "id": "FEAT::COMP_019::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x5",
+      "feature_type": "CylindricalFace",
+      "count": 5,
+      "id": "FEAT::COMP_019::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x5",
+      "feature_type": "Fillet",
+      "count": 5,
+      "id": "FEAT::COMP_019::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Bracket (COMP_020)",
+      "component_type": "Bracket",
+      "assembly": "Seat Assembly",
+      "volume_mm3": 24864.38,
+      "surface_area_mm2": 9803.7,
+      "id": "COMP_020"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x3",
+      "feature_type": "Hole",
+      "count": 3,
+      "id": "FEAT::COMP_020::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_020::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x3",
+      "feature_type": "CylindricalFace",
+      "count": 3,
+      "id": "FEAT::COMP_020::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x3",
+      "feature_type": "Fillet",
+      "count": 3,
+      "id": "FEAT::COMP_020::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Shaft (COMP_021)",
+      "component_type": "Shaft",
+      "assembly": "Seat Assembly",
+      "volume_mm3": 23223.65,
+      "surface_area_mm2": 7378.58,
+      "id": "COMP_021"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_021::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x3",
+      "feature_type": "CylindricalFace",
+      "count": 3,
+      "id": "FEAT::COMP_021::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Shaft (COMP_022)",
+      "component_type": "Shaft",
+      "assembly": "Seat Assembly",
+      "volume_mm3": 21930.82,
+      "surface_area_mm2": 6802.55,
+      "id": "COMP_022"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_022::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x3",
+      "feature_type": "CylindricalFace",
+      "count": 3,
+      "id": "FEAT::COMP_022::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Support (COMP_023)",
+      "component_type": "Support",
+      "assembly": "Seat Assembly",
+      "volume_mm3": 17060.42,
+      "surface_area_mm2": 5738.17,
+      "id": "COMP_023"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_023::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x2",
+      "feature_type": "CylindricalFace",
+      "count": 2,
+      "id": "FEAT::COMP_023::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Support (COMP_024)",
+      "component_type": "Support",
+      "assembly": "Seat Assembly",
+      "volume_mm3": 12172.24,
+      "surface_area_mm2": 5142.47,
+      "id": "COMP_024"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_024::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x2",
+      "feature_type": "CylindricalFace",
+      "count": 2,
+      "id": "FEAT::COMP_024::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Fastener (COMP_025)",
+      "component_type": "Fastener",
+      "assembly": "Seat Assembly",
+      "volume_mm3": 486.61,
+      "surface_area_mm2": 477.53,
+      "id": "COMP_025"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_025::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x1",
+      "feature_type": "CylindricalFace",
+      "count": 1,
+      "id": "FEAT::COMP_025::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Fastener (COMP_026)",
+      "component_type": "Fastener",
+      "assembly": "Seat Assembly",
+      "volume_mm3": 1667.57,
+      "surface_area_mm2": 1065.55,
+      "id": "COMP_026"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_026::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x1",
+      "feature_type": "CylindricalFace",
+      "count": 1,
+      "id": "FEAT::COMP_026::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Gear (COMP_027)",
+      "component_type": "Gear",
+      "assembly": "Seat Assembly",
+      "volume_mm3": 29110.87,
+      "surface_area_mm2": 10635.41,
+      "id": "COMP_027"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x122",
+      "feature_type": "PlanarFace",
+      "count": 122,
+      "id": "FEAT::COMP_027::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x5",
+      "feature_type": "CylindricalFace",
+      "count": 5,
+      "id": "FEAT::COMP_027::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x4",
+      "feature_type": "Fillet",
+      "count": 4,
+      "id": "FEAT::COMP_027::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Gear (COMP_028)",
+      "component_type": "Gear",
+      "assembly": "Seat Assembly",
+      "volume_mm3": 13413.65,
+      "surface_area_mm2": 6408.48,
+      "id": "COMP_028"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x89",
+      "feature_type": "PlanarFace",
+      "count": 89,
+      "id": "FEAT::COMP_028::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x20",
+      "feature_type": "CylindricalFace",
+      "count": 20,
+      "id": "FEAT::COMP_028::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x18",
+      "feature_type": "Fillet",
+      "count": 18,
+      "id": "FEAT::COMP_028::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Panel (COMP_029)",
+      "component_type": "Panel",
+      "assembly": "Door Module",
+      "volume_mm3": 41191.0,
+      "surface_area_mm2": 37165.03,
+      "id": "COMP_029"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x4",
+      "feature_type": "Hole",
+      "count": 4,
+      "id": "FEAT::COMP_029::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x6",
+      "feature_type": "PlanarFace",
+      "count": 6,
+      "id": "FEAT::COMP_029::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x4",
+      "feature_type": "CylindricalFace",
+      "count": 4,
+      "id": "FEAT::COMP_029::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x4",
+      "feature_type": "Fillet",
+      "count": 4,
+      "id": "FEAT::COMP_029::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Panel (COMP_030)",
+      "component_type": "Panel",
+      "assembly": "Door Module",
+      "volume_mm3": 82867.18,
+      "surface_area_mm2": 49459.4,
+      "id": "COMP_030"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x9",
+      "feature_type": "Hole",
+      "count": 9,
+      "id": "FEAT::COMP_030::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x6",
+      "feature_type": "PlanarFace",
+      "count": 6,
+      "id": "FEAT::COMP_030::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x9",
+      "feature_type": "CylindricalFace",
+      "count": 9,
+      "id": "FEAT::COMP_030::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x9",
+      "feature_type": "Fillet",
+      "count": 9,
+      "id": "FEAT::COMP_030::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Bracket (COMP_031)",
+      "component_type": "Bracket",
+      "assembly": "Door Module",
+      "volume_mm3": 31646.81,
+      "surface_area_mm2": 12695.93,
+      "id": "COMP_031"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x5",
+      "feature_type": "Hole",
+      "count": 5,
+      "id": "FEAT::COMP_031::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x8",
+      "feature_type": "PlanarFace",
+      "count": 8,
+      "id": "FEAT::COMP_031::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x5",
+      "feature_type": "CylindricalFace",
+      "count": 5,
+      "id": "FEAT::COMP_031::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x5",
+      "feature_type": "Fillet",
+      "count": 5,
+      "id": "FEAT::COMP_031::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Bracket (COMP_032)",
+      "component_type": "Bracket",
+      "assembly": "Door Module",
+      "volume_mm3": 35448.1,
+      "surface_area_mm2": 13907.51,
+      "id": "COMP_032"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x5",
+      "feature_type": "Hole",
+      "count": 5,
+      "id": "FEAT::COMP_032::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x8",
+      "feature_type": "PlanarFace",
+      "count": 8,
+      "id": "FEAT::COMP_032::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x5",
+      "feature_type": "CylindricalFace",
+      "count": 5,
+      "id": "FEAT::COMP_032::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x5",
+      "feature_type": "Fillet",
+      "count": 5,
+      "id": "FEAT::COMP_032::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Fastener (COMP_033)",
+      "component_type": "Fastener",
+      "assembly": "Door Module",
+      "volume_mm3": 2027.07,
+      "surface_area_mm2": 1234.29,
+      "id": "COMP_033"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_033::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x1",
+      "feature_type": "CylindricalFace",
+      "count": 1,
+      "id": "FEAT::COMP_033::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Fastener (COMP_034)",
+      "component_type": "Fastener",
+      "assembly": "Door Module",
+      "volume_mm3": 1405.43,
+      "surface_area_mm2": 946.21,
+      "id": "COMP_034"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_034::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x1",
+      "feature_type": "CylindricalFace",
+      "count": 1,
+      "id": "FEAT::COMP_034::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Connector (COMP_035)",
+      "component_type": "Connector",
+      "assembly": "Door Module",
+      "volume_mm3": 11442.26,
+      "surface_area_mm2": 4880.54,
+      "id": "COMP_035"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x1",
+      "feature_type": "Hole",
+      "count": 1,
+      "id": "FEAT::COMP_035::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x3",
+      "feature_type": "PlanarFace",
+      "count": 3,
+      "id": "FEAT::COMP_035::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x3",
+      "feature_type": "CylindricalFace",
+      "count": 3,
+      "id": "FEAT::COMP_035::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Connector (COMP_036)",
+      "component_type": "Connector",
+      "assembly": "Door Module",
+      "volume_mm3": 7510.62,
+      "surface_area_mm2": 3543.13,
+      "id": "COMP_036"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x1",
+      "feature_type": "Hole",
+      "count": 1,
+      "id": "FEAT::COMP_036::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x3",
+      "feature_type": "PlanarFace",
+      "count": 3,
+      "id": "FEAT::COMP_036::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x3",
+      "feature_type": "CylindricalFace",
+      "count": 3,
+      "id": "FEAT::COMP_036::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Housing (COMP_037)",
+      "component_type": "Housing",
+      "assembly": "Trunk Module",
+      "volume_mm3": 102294.39,
+      "surface_area_mm2": 52928.08,
+      "id": "COMP_037"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x4",
+      "feature_type": "Hole",
+      "count": 4,
+      "id": "FEAT::COMP_037::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x11",
+      "feature_type": "PlanarFace",
+      "count": 11,
+      "id": "FEAT::COMP_037::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x4",
+      "feature_type": "CylindricalFace",
+      "count": 4,
+      "id": "FEAT::COMP_037::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x4",
+      "feature_type": "Fillet",
+      "count": 4,
+      "id": "FEAT::COMP_037::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Housing (COMP_038)",
+      "component_type": "Housing",
+      "assembly": "Trunk Module",
+      "volume_mm3": 69223.33,
+      "surface_area_mm2": 36192.12,
+      "id": "COMP_038"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x5",
+      "feature_type": "Hole",
+      "count": 5,
+      "id": "FEAT::COMP_038::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x11",
+      "feature_type": "PlanarFace",
+      "count": 11,
+      "id": "FEAT::COMP_038::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x5",
+      "feature_type": "CylindricalFace",
+      "count": 5,
+      "id": "FEAT::COMP_038::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x5",
+      "feature_type": "Fillet",
+      "count": 5,
+      "id": "FEAT::COMP_038::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Support (COMP_039)",
+      "component_type": "Support",
+      "assembly": "Trunk Module",
+      "volume_mm3": 22829.75,
+      "surface_area_mm2": 7768.56,
+      "id": "COMP_039"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_039::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x2",
+      "feature_type": "CylindricalFace",
+      "count": 2,
+      "id": "FEAT::COMP_039::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Support (COMP_040)",
+      "component_type": "Support",
+      "assembly": "Trunk Module",
+      "volume_mm3": 17507.36,
+      "surface_area_mm2": 6648.33,
+      "id": "COMP_040"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x7",
+      "feature_type": "PlanarFace",
+      "count": 7,
+      "id": "FEAT::COMP_040::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x1",
+      "feature_type": "CylindricalFace",
+      "count": 1,
+      "id": "FEAT::COMP_040::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Cover (COMP_041)",
+      "component_type": "Cover",
+      "assembly": "Trunk Module",
+      "volume_mm3": 35812.92,
+      "surface_area_mm2": 21818.86,
+      "id": "COMP_041"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x8",
+      "feature_type": "Hole",
+      "count": 8,
+      "id": "FEAT::COMP_041::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x6",
+      "feature_type": "PlanarFace",
+      "count": 6,
+      "id": "FEAT::COMP_041::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x8",
+      "feature_type": "CylindricalFace",
+      "count": 8,
+      "id": "FEAT::COMP_041::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x8",
+      "feature_type": "Fillet",
+      "count": 8,
+      "id": "FEAT::COMP_041::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Cover (COMP_042)",
+      "component_type": "Cover",
+      "assembly": "Trunk Module",
+      "volume_mm3": 38983.37,
+      "surface_area_mm2": 22050.18,
+      "id": "COMP_042"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Hole x8",
+      "feature_type": "Hole",
+      "count": 8,
+      "id": "FEAT::COMP_042::Hole"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x6",
+      "feature_type": "PlanarFace",
+      "count": 6,
+      "id": "FEAT::COMP_042::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x8",
+      "feature_type": "CylindricalFace",
+      "count": 8,
+      "id": "FEAT::COMP_042::CylindricalFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "Fillet x8",
+      "feature_type": "Fillet",
+      "count": 8,
+      "id": "FEAT::COMP_042::Fillet"
+    },
+    {
+      "node_type": "Component",
+      "label": "Fastener (COMP_043)",
+      "component_type": "Fastener",
+      "assembly": "Trunk Module",
+      "volume_mm3": 1272.24,
+      "surface_area_mm2": 885.84,
+      "id": "COMP_043"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_043::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x1",
+      "feature_type": "CylindricalFace",
+      "count": 1,
+      "id": "FEAT::COMP_043::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Fastener (COMP_044)",
+      "component_type": "Fastener",
+      "assembly": "Trunk Module",
+      "volume_mm3": 680.72,
+      "surface_area_mm2": 567.18,
+      "id": "COMP_044"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_044::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x1",
+      "feature_type": "CylindricalFace",
+      "count": 1,
+      "id": "FEAT::COMP_044::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Shaft (COMP_045)",
+      "component_type": "Shaft",
+      "assembly": "Trunk Module",
+      "volume_mm3": 9243.71,
+      "surface_area_mm2": 4176.71,
+      "id": "COMP_045"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x9",
+      "feature_type": "PlanarFace",
+      "count": 9,
+      "id": "FEAT::COMP_045::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x3",
+      "feature_type": "CylindricalFace",
+      "count": 3,
+      "id": "FEAT::COMP_045::CylindricalFace"
+    },
+    {
+      "node_type": "Component",
+      "label": "Shaft (COMP_046)",
+      "component_type": "Shaft",
+      "assembly": "Trunk Module",
+      "volume_mm3": 6650.32,
+      "surface_area_mm2": 3220.57,
+      "id": "COMP_046"
+    },
+    {
+      "node_type": "Feature",
+      "label": "PlanarFace x7",
+      "feature_type": "PlanarFace",
+      "count": 7,
+      "id": "FEAT::COMP_046::PlanarFace"
+    },
+    {
+      "node_type": "Feature",
+      "label": "CylindricalFace x2",
+      "feature_type": "CylindricalFace",
+      "count": 2,
+      "id": "FEAT::COMP_046::CylindricalFace"
+    }
+  ],
+  "edges": [
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Dashboard",
+      "target": "COMP_001",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Dashboard",
+      "target": "COMP_002",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Dashboard",
+      "target": "COMP_003",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Dashboard",
+      "target": "COMP_004",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Dashboard",
+      "target": "COMP_005",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Dashboard",
+      "target": "COMP_006",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Dashboard",
+      "target": "COMP_007",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Dashboard",
+      "target": "COMP_008",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Center Console",
+      "target": "COMP_009",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Center Console",
+      "target": "COMP_010",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Center Console",
+      "target": "COMP_011",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Center Console",
+      "target": "COMP_012",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Center Console",
+      "target": "COMP_013",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Center Console",
+      "target": "COMP_014",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Center Console",
+      "target": "COMP_015",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Center Console",
+      "target": "COMP_016",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Center Console",
+      "target": "COMP_017",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Center Console",
+      "target": "COMP_018",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Seat Assembly",
+      "target": "COMP_019",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Seat Assembly",
+      "target": "COMP_020",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Seat Assembly",
+      "target": "COMP_021",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Seat Assembly",
+      "target": "COMP_022",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Seat Assembly",
+      "target": "COMP_023",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Seat Assembly",
+      "target": "COMP_024",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Seat Assembly",
+      "target": "COMP_025",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Seat Assembly",
+      "target": "COMP_026",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Seat Assembly",
+      "target": "COMP_027",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Seat Assembly",
+      "target": "COMP_028",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Door Module",
+      "target": "COMP_029",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Door Module",
+      "target": "COMP_030",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Door Module",
+      "target": "COMP_031",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Door Module",
+      "target": "COMP_032",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Door Module",
+      "target": "COMP_033",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Door Module",
+      "target": "COMP_034",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Door Module",
+      "target": "COMP_035",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Door Module",
+      "target": "COMP_036",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Trunk Module",
+      "target": "COMP_037",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Trunk Module",
+      "target": "COMP_038",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Trunk Module",
+      "target": "COMP_039",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Trunk Module",
+      "target": "COMP_040",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Trunk Module",
+      "target": "COMP_041",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Trunk Module",
+      "target": "COMP_042",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Trunk Module",
+      "target": "COMP_043",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Trunk Module",
+      "target": "COMP_044",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Trunk Module",
+      "target": "COMP_045",
+      "key": 0
+    },
+    {
+      "relation": "CONTAINS",
+      "source": "ASM::Trunk Module",
+      "target": "COMP_046",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_001",
+      "target": "ASM::Dashboard",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_001",
+      "target": "FEAT::COMP_001::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_001",
+      "target": "FEAT::COMP_001::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_001",
+      "target": "FEAT::COMP_001::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_001",
+      "target": "FEAT::COMP_001::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_001",
+      "target": "COMP_003",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_001",
+      "target": "COMP_004",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_001",
+      "target": "COMP_007",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_001",
+      "target": "COMP_008",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_002",
+      "target": "ASM::Dashboard",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_002",
+      "target": "FEAT::COMP_002::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_002",
+      "target": "FEAT::COMP_002::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_002",
+      "target": "FEAT::COMP_002::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_002",
+      "target": "FEAT::COMP_002::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_002",
+      "target": "COMP_003",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_002",
+      "target": "COMP_004",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_002",
+      "target": "COMP_007",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_002",
+      "target": "COMP_008",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_003",
+      "target": "ASM::Dashboard",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_003",
+      "target": "FEAT::COMP_003::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_003",
+      "target": "FEAT::COMP_003::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_003",
+      "target": "FEAT::COMP_003::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_003",
+      "target": "FEAT::COMP_003::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_003",
+      "target": "COMP_001",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_003",
+      "target": "COMP_002",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_003",
+      "target": "COMP_005",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_003",
+      "target": "COMP_006",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_004",
+      "target": "ASM::Dashboard",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_004",
+      "target": "FEAT::COMP_004::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_004",
+      "target": "FEAT::COMP_004::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_004",
+      "target": "FEAT::COMP_004::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_004",
+      "target": "FEAT::COMP_004::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_004",
+      "target": "COMP_001",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_004",
+      "target": "COMP_002",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_004",
+      "target": "COMP_005",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_004",
+      "target": "COMP_006",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_005",
+      "target": "ASM::Dashboard",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_005",
+      "target": "FEAT::COMP_005::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_005",
+      "target": "FEAT::COMP_005::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_005",
+      "target": "FEAT::COMP_005::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_005",
+      "target": "FEAT::COMP_005::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_005",
+      "target": "COMP_003",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_005",
+      "target": "COMP_004",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_006",
+      "target": "ASM::Dashboard",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_006",
+      "target": "FEAT::COMP_006::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_006",
+      "target": "FEAT::COMP_006::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_006",
+      "target": "FEAT::COMP_006::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_006",
+      "target": "FEAT::COMP_006::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_006",
+      "target": "COMP_003",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_006",
+      "target": "COMP_004",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_007",
+      "target": "ASM::Dashboard",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_007",
+      "target": "FEAT::COMP_007::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_007",
+      "target": "FEAT::COMP_007::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_007",
+      "target": "FEAT::COMP_007::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_007",
+      "target": "COMP_001",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_007",
+      "target": "COMP_002",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_008",
+      "target": "ASM::Dashboard",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_008",
+      "target": "FEAT::COMP_008::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_008",
+      "target": "FEAT::COMP_008::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_008",
+      "target": "FEAT::COMP_008::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_008",
+      "target": "COMP_001",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_008",
+      "target": "COMP_002",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_009",
+      "target": "ASM::Center Console",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_009",
+      "target": "FEAT::COMP_009::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_009",
+      "target": "FEAT::COMP_009::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_009",
+      "target": "FEAT::COMP_009::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_009",
+      "target": "FEAT::COMP_009::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_009",
+      "target": "COMP_011",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_009",
+      "target": "COMP_012",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_009",
+      "target": "COMP_013",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_009",
+      "target": "COMP_014",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_009",
+      "target": "COMP_017",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_009",
+      "target": "COMP_018",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_010",
+      "target": "ASM::Center Console",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_010",
+      "target": "FEAT::COMP_010::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_010",
+      "target": "FEAT::COMP_010::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_010",
+      "target": "FEAT::COMP_010::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_010",
+      "target": "FEAT::COMP_010::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_010",
+      "target": "COMP_012",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_010",
+      "target": "COMP_013",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_010",
+      "target": "COMP_015",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_010",
+      "target": "COMP_017",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_010",
+      "target": "COMP_018",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_011",
+      "target": "ASM::Center Console",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_011",
+      "target": "FEAT::COMP_011::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_011",
+      "target": "FEAT::COMP_011::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_011",
+      "target": "COMP_009",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_011",
+      "target": "COMP_016",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_012",
+      "target": "ASM::Center Console",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_012",
+      "target": "FEAT::COMP_012::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_012",
+      "target": "FEAT::COMP_012::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_012",
+      "target": "COMP_009",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_012",
+      "target": "COMP_010",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_012",
+      "target": "COMP_015",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_012",
+      "target": "COMP_016",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_013",
+      "target": "ASM::Center Console",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_013",
+      "target": "FEAT::COMP_013::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_013",
+      "target": "FEAT::COMP_013::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_013",
+      "target": "FEAT::COMP_013::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_013",
+      "target": "COMP_009",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_013",
+      "target": "COMP_010",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_013",
+      "target": "COMP_016",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_014",
+      "target": "ASM::Center Console",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_014",
+      "target": "FEAT::COMP_014::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_014",
+      "target": "FEAT::COMP_014::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_014",
+      "target": "FEAT::COMP_014::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_014",
+      "target": "COMP_009",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_014",
+      "target": "COMP_016",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_015",
+      "target": "ASM::Center Console",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_015",
+      "target": "FEAT::COMP_015::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_015",
+      "target": "FEAT::COMP_015::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_015",
+      "target": "FEAT::COMP_015::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_015",
+      "target": "FEAT::COMP_015::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_015",
+      "target": "COMP_010",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_015",
+      "target": "COMP_012",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_016",
+      "target": "ASM::Center Console",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_016",
+      "target": "FEAT::COMP_016::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_016",
+      "target": "FEAT::COMP_016::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_016",
+      "target": "FEAT::COMP_016::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_016",
+      "target": "FEAT::COMP_016::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_016",
+      "target": "COMP_011",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_016",
+      "target": "COMP_012",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_016",
+      "target": "COMP_013",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_016",
+      "target": "COMP_014",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_017",
+      "target": "ASM::Center Console",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_017",
+      "target": "FEAT::COMP_017::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_017",
+      "target": "FEAT::COMP_017::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_017",
+      "target": "FEAT::COMP_017::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_017",
+      "target": "COMP_009",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_017",
+      "target": "COMP_010",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_018",
+      "target": "ASM::Center Console",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_018",
+      "target": "FEAT::COMP_018::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_018",
+      "target": "FEAT::COMP_018::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_018",
+      "target": "FEAT::COMP_018::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_018",
+      "target": "COMP_009",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_018",
+      "target": "COMP_010",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_019",
+      "target": "ASM::Seat Assembly",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_019",
+      "target": "FEAT::COMP_019::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_019",
+      "target": "FEAT::COMP_019::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_019",
+      "target": "FEAT::COMP_019::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_019",
+      "target": "FEAT::COMP_019::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_019",
+      "target": "COMP_021",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_019",
+      "target": "COMP_023",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_019",
+      "target": "COMP_024",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_019",
+      "target": "COMP_025",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_019",
+      "target": "COMP_026",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_020",
+      "target": "ASM::Seat Assembly",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_020",
+      "target": "FEAT::COMP_020::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_020",
+      "target": "FEAT::COMP_020::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_020",
+      "target": "FEAT::COMP_020::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_020",
+      "target": "FEAT::COMP_020::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_020",
+      "target": "COMP_023",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_020",
+      "target": "COMP_024",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_020",
+      "target": "COMP_025",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_021",
+      "target": "ASM::Seat Assembly",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_021",
+      "target": "FEAT::COMP_021::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_021",
+      "target": "FEAT::COMP_021::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_021",
+      "target": "COMP_019",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_021",
+      "target": "COMP_027",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_021",
+      "target": "COMP_028",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_022",
+      "target": "ASM::Seat Assembly",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_022",
+      "target": "FEAT::COMP_022::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_022",
+      "target": "FEAT::COMP_022::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_022",
+      "target": "COMP_023",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_022",
+      "target": "COMP_024",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_022",
+      "target": "COMP_027",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_022",
+      "target": "COMP_028",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_023",
+      "target": "ASM::Seat Assembly",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_023",
+      "target": "FEAT::COMP_023::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_023",
+      "target": "FEAT::COMP_023::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_023",
+      "target": "COMP_019",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_023",
+      "target": "COMP_020",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_023",
+      "target": "COMP_022",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_023",
+      "target": "COMP_025",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_023",
+      "target": "COMP_026",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_024",
+      "target": "ASM::Seat Assembly",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_024",
+      "target": "FEAT::COMP_024::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_024",
+      "target": "FEAT::COMP_024::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_024",
+      "target": "COMP_019",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_024",
+      "target": "COMP_020",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_024",
+      "target": "COMP_022",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_024",
+      "target": "COMP_026",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_025",
+      "target": "ASM::Seat Assembly",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_025",
+      "target": "FEAT::COMP_025::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_025",
+      "target": "FEAT::COMP_025::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_025",
+      "target": "COMP_019",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_025",
+      "target": "COMP_020",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_025",
+      "target": "COMP_023",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_026",
+      "target": "ASM::Seat Assembly",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_026",
+      "target": "FEAT::COMP_026::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_026",
+      "target": "FEAT::COMP_026::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_026",
+      "target": "COMP_019",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_026",
+      "target": "COMP_023",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_026",
+      "target": "COMP_024",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_027",
+      "target": "ASM::Seat Assembly",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_027",
+      "target": "FEAT::COMP_027::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_027",
+      "target": "FEAT::COMP_027::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_027",
+      "target": "FEAT::COMP_027::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_027",
+      "target": "COMP_021",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_027",
+      "target": "COMP_022",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_028",
+      "target": "ASM::Seat Assembly",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_028",
+      "target": "FEAT::COMP_028::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_028",
+      "target": "FEAT::COMP_028::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_028",
+      "target": "FEAT::COMP_028::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_028",
+      "target": "COMP_021",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_028",
+      "target": "COMP_022",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_029",
+      "target": "ASM::Door Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_029",
+      "target": "FEAT::COMP_029::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_029",
+      "target": "FEAT::COMP_029::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_029",
+      "target": "FEAT::COMP_029::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_029",
+      "target": "FEAT::COMP_029::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_029",
+      "target": "COMP_031",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_029",
+      "target": "COMP_032",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_029",
+      "target": "COMP_034",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_030",
+      "target": "ASM::Door Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_030",
+      "target": "FEAT::COMP_030::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_030",
+      "target": "FEAT::COMP_030::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_030",
+      "target": "FEAT::COMP_030::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_030",
+      "target": "FEAT::COMP_030::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_030",
+      "target": "COMP_031",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_030",
+      "target": "COMP_032",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_030",
+      "target": "COMP_033",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_031",
+      "target": "ASM::Door Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_031",
+      "target": "FEAT::COMP_031::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_031",
+      "target": "FEAT::COMP_031::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_031",
+      "target": "FEAT::COMP_031::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_031",
+      "target": "FEAT::COMP_031::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_031",
+      "target": "COMP_029",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_031",
+      "target": "COMP_030",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_031",
+      "target": "COMP_033",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_031",
+      "target": "COMP_034",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_031",
+      "target": "COMP_035",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_031",
+      "target": "COMP_036",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_032",
+      "target": "ASM::Door Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_032",
+      "target": "FEAT::COMP_032::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_032",
+      "target": "FEAT::COMP_032::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_032",
+      "target": "FEAT::COMP_032::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_032",
+      "target": "FEAT::COMP_032::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_032",
+      "target": "COMP_029",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_032",
+      "target": "COMP_030",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_032",
+      "target": "COMP_033",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_032",
+      "target": "COMP_035",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_032",
+      "target": "COMP_036",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_033",
+      "target": "ASM::Door Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_033",
+      "target": "FEAT::COMP_033::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_033",
+      "target": "FEAT::COMP_033::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_033",
+      "target": "COMP_030",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_033",
+      "target": "COMP_031",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_033",
+      "target": "COMP_032",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_034",
+      "target": "ASM::Door Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_034",
+      "target": "FEAT::COMP_034::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_034",
+      "target": "FEAT::COMP_034::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_034",
+      "target": "COMP_029",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_034",
+      "target": "COMP_031",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_035",
+      "target": "ASM::Door Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_035",
+      "target": "FEAT::COMP_035::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_035",
+      "target": "FEAT::COMP_035::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_035",
+      "target": "FEAT::COMP_035::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_035",
+      "target": "COMP_031",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_035",
+      "target": "COMP_032",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_036",
+      "target": "ASM::Door Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_036",
+      "target": "FEAT::COMP_036::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_036",
+      "target": "FEAT::COMP_036::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_036",
+      "target": "FEAT::COMP_036::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_036",
+      "target": "COMP_031",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_036",
+      "target": "COMP_032",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_037",
+      "target": "ASM::Trunk Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_037",
+      "target": "FEAT::COMP_037::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_037",
+      "target": "FEAT::COMP_037::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_037",
+      "target": "FEAT::COMP_037::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_037",
+      "target": "FEAT::COMP_037::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_037",
+      "target": "COMP_039",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_037",
+      "target": "COMP_041",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_037",
+      "target": "COMP_042",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_037",
+      "target": "COMP_043",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_038",
+      "target": "ASM::Trunk Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_038",
+      "target": "FEAT::COMP_038::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_038",
+      "target": "FEAT::COMP_038::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_038",
+      "target": "FEAT::COMP_038::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_038",
+      "target": "FEAT::COMP_038::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_038",
+      "target": "COMP_040",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_038",
+      "target": "COMP_043",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_038",
+      "target": "COMP_044",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_039",
+      "target": "ASM::Trunk Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_039",
+      "target": "FEAT::COMP_039::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_039",
+      "target": "FEAT::COMP_039::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_039",
+      "target": "COMP_037",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_039",
+      "target": "COMP_044",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_039",
+      "target": "COMP_045",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_039",
+      "target": "COMP_046",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_040",
+      "target": "ASM::Trunk Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_040",
+      "target": "FEAT::COMP_040::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_040",
+      "target": "FEAT::COMP_040::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_040",
+      "target": "COMP_038",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_040",
+      "target": "COMP_043",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_040",
+      "target": "COMP_045",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_040",
+      "target": "COMP_046",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_041",
+      "target": "ASM::Trunk Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_041",
+      "target": "FEAT::COMP_041::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_041",
+      "target": "FEAT::COMP_041::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_041",
+      "target": "FEAT::COMP_041::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_041",
+      "target": "FEAT::COMP_041::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_041",
+      "target": "COMP_037",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_041",
+      "target": "COMP_043",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_041",
+      "target": "COMP_044",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_042",
+      "target": "ASM::Trunk Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_042",
+      "target": "FEAT::COMP_042::Hole",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_042",
+      "target": "FEAT::COMP_042::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_042",
+      "target": "FEAT::COMP_042::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_042",
+      "target": "FEAT::COMP_042::Fillet",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_042",
+      "target": "COMP_037",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_042",
+      "target": "COMP_043",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_043",
+      "target": "ASM::Trunk Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_043",
+      "target": "FEAT::COMP_043::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_043",
+      "target": "FEAT::COMP_043::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_043",
+      "target": "COMP_037",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_043",
+      "target": "COMP_038",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_043",
+      "target": "COMP_040",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_043",
+      "target": "COMP_041",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_043",
+      "target": "COMP_042",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_044",
+      "target": "ASM::Trunk Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_044",
+      "target": "FEAT::COMP_044::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_044",
+      "target": "FEAT::COMP_044::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_044",
+      "target": "COMP_038",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_044",
+      "target": "COMP_039",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_044",
+      "target": "COMP_041",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_045",
+      "target": "ASM::Trunk Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_045",
+      "target": "FEAT::COMP_045::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_045",
+      "target": "FEAT::COMP_045::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_045",
+      "target": "COMP_039",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_045",
+      "target": "COMP_040",
+      "key": 0
+    },
+    {
+      "relation": "BELONGS_TO",
+      "source": "COMP_046",
+      "target": "ASM::Trunk Module",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_046",
+      "target": "FEAT::COMP_046::PlanarFace",
+      "key": 0
+    },
+    {
+      "relation": "HAS_FEATURE",
+      "source": "COMP_046",
+      "target": "FEAT::COMP_046::CylindricalFace",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_046",
+      "target": "COMP_039",
+      "key": 0
+    },
+    {
+      "relation": "CONNECTED_TO",
+      "source": "COMP_046",
+      "target": "COMP_040",
+      "key": 0
+    }
+  ]
+}

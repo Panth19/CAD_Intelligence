@@ -1,0 +1,212 @@
+{
+  "n_samples": 46,
+  "n_train": 32,
+  "n_test": 14,
+  "classes": [
+    "Bracket",
+    "Connector",
+    "Cover",
+    "Fastener",
+    "Gear",
+    "Housing",
+    "Panel",
+    "Shaft",
+    "Support"
+  ],
+  "test_accuracy": 1.0,
+  "cross_val_accuracy_mean": 0.9356,
+  "cross_val_accuracy_std": 0.0373,
+  "cross_val_scores": [
+    0.9167,
+    0.9167,
+    1.0,
+    0.9091
+  ],
+  "classification_report": {
+    "Bracket": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "Connector": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "Cover": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "Fastener": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "Gear": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "Housing": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "Panel": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "Shaft": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 1.0
+    },
+    "Support": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 14.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 14.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ]
+  ],
+  "feature_importances": {
+    "bbox_height": 0.1175,
+    "detected_planar": 0.0881,
+    "curvature_mean": 0.088,
+    "surface_area_mm2": 0.0849,
+    "volume_mm3": 0.0834,
+    "aspect_ratio": 0.0818,
+    "bbox_width": 0.0765,
+    "curvature_std": 0.0632,
+    "bbox_length": 0.0567,
+    "num_vertices": 0.0556,
+    "detected_holes": 0.0529,
+    "num_faces": 0.052,
+    "num_edges": 0.0384,
+    "detected_cylindrical": 0.032,
+    "detected_fillets": 0.0289
+  }
+}

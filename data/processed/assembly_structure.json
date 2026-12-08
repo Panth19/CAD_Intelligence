@@ -1,0 +1,570 @@
+{
+  "assembly_tree": {
+    "Dashboard": [
+      {
+        "component_id": "COMP_001",
+        "type": "Bracket"
+      },
+      {
+        "component_id": "COMP_002",
+        "type": "Bracket"
+      },
+      {
+        "component_id": "COMP_003",
+        "type": "Panel"
+      },
+      {
+        "component_id": "COMP_004",
+        "type": "Panel"
+      },
+      {
+        "component_id": "COMP_005",
+        "type": "Cover"
+      },
+      {
+        "component_id": "COMP_006",
+        "type": "Cover"
+      },
+      {
+        "component_id": "COMP_007",
+        "type": "Connector"
+      },
+      {
+        "component_id": "COMP_008",
+        "type": "Connector"
+      }
+    ],
+    "Center Console": [
+      {
+        "component_id": "COMP_009",
+        "type": "Housing"
+      },
+      {
+        "component_id": "COMP_010",
+        "type": "Housing"
+      },
+      {
+        "component_id": "COMP_011",
+        "type": "Support"
+      },
+      {
+        "component_id": "COMP_012",
+        "type": "Support"
+      },
+      {
+        "component_id": "COMP_013",
+        "type": "Connector"
+      },
+      {
+        "component_id": "COMP_014",
+        "type": "Connector"
+      },
+      {
+        "component_id": "COMP_015",
+        "type": "Bracket"
+      },
+      {
+        "component_id": "COMP_016",
+        "type": "Bracket"
+      },
+      {
+        "component_id": "COMP_017",
+        "type": "Gear"
+      },
+      {
+        "component_id": "COMP_018",
+        "type": "Gear"
+      }
+    ],
+    "Seat Assembly": [
+      {
+        "component_id": "COMP_019",
+        "type": "Bracket"
+      },
+      {
+        "component_id": "COMP_020",
+        "type": "Bracket"
+      },
+      {
+        "component_id": "COMP_021",
+        "type": "Shaft"
+      },
+      {
+        "component_id": "COMP_022",
+        "type": "Shaft"
+      },
+      {
+        "component_id": "COMP_023",
+        "type": "Support"
+      },
+      {
+        "component_id": "COMP_024",
+        "type": "Support"
+      },
+      {
+        "component_id": "COMP_025",
+        "type": "Fastener"
+      },
+      {
+        "component_id": "COMP_026",
+        "type": "Fastener"
+      },
+      {
+        "component_id": "COMP_027",
+        "type": "Gear"
+      },
+      {
+        "component_id": "COMP_028",
+        "type": "Gear"
+      }
+    ],
+    "Door Module": [
+      {
+        "component_id": "COMP_029",
+        "type": "Panel"
+      },
+      {
+        "component_id": "COMP_030",
+        "type": "Panel"
+      },
+      {
+        "component_id": "COMP_031",
+        "type": "Bracket"
+      },
+      {
+        "component_id": "COMP_032",
+        "type": "Bracket"
+      },
+      {
+        "component_id": "COMP_033",
+        "type": "Fastener"
+      },
+      {
+        "component_id": "COMP_034",
+        "type": "Fastener"
+      },
+      {
+        "component_id": "COMP_035",
+        "type": "Connector"
+      },
+      {
+        "component_id": "COMP_036",
+        "type": "Connector"
+      }
+    ],
+    "Trunk Module": [
+      {
+        "component_id": "COMP_037",
+        "type": "Housing"
+      },
+      {
+        "component_id": "COMP_038",
+        "type": "Housing"
+      },
+      {
+        "component_id": "COMP_039",
+        "type": "Support"
+      },
+      {
+        "component_id": "COMP_040",
+        "type": "Support"
+      },
+      {
+        "component_id": "COMP_041",
+        "type": "Cover"
+      },
+      {
+        "component_id": "COMP_042",
+        "type": "Cover"
+      },
+      {
+        "component_id": "COMP_043",
+        "type": "Fastener"
+      },
+      {
+        "component_id": "COMP_044",
+        "type": "Fastener"
+      },
+      {
+        "component_id": "COMP_045",
+        "type": "Shaft"
+      },
+      {
+        "component_id": "COMP_046",
+        "type": "Shaft"
+      }
+    ]
+  },
+  "connections": [
+    {
+      "source": "COMP_001",
+      "target": "COMP_003",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_001",
+      "target": "COMP_004",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_001",
+      "target": "COMP_007",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_001",
+      "target": "COMP_008",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_002",
+      "target": "COMP_003",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_002",
+      "target": "COMP_004",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_002",
+      "target": "COMP_007",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_002",
+      "target": "COMP_008",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_003",
+      "target": "COMP_005",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_003",
+      "target": "COMP_006",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_004",
+      "target": "COMP_005",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_004",
+      "target": "COMP_006",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_009",
+      "target": "COMP_011",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_009",
+      "target": "COMP_012",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_009",
+      "target": "COMP_013",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_009",
+      "target": "COMP_014",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_009",
+      "target": "COMP_017",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_009",
+      "target": "COMP_018",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_010",
+      "target": "COMP_012",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_010",
+      "target": "COMP_013",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_010",
+      "target": "COMP_015",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_010",
+      "target": "COMP_017",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_010",
+      "target": "COMP_018",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_011",
+      "target": "COMP_016",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_012",
+      "target": "COMP_015",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_012",
+      "target": "COMP_016",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_013",
+      "target": "COMP_016",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_014",
+      "target": "COMP_016",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_019",
+      "target": "COMP_021",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_019",
+      "target": "COMP_023",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_019",
+      "target": "COMP_024",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_019",
+      "target": "COMP_025",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_019",
+      "target": "COMP_026",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_020",
+      "target": "COMP_023",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_020",
+      "target": "COMP_024",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_020",
+      "target": "COMP_025",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_021",
+      "target": "COMP_027",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_021",
+      "target": "COMP_028",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_022",
+      "target": "COMP_023",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_022",
+      "target": "COMP_024",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_022",
+      "target": "COMP_027",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_022",
+      "target": "COMP_028",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_023",
+      "target": "COMP_025",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_023",
+      "target": "COMP_026",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_024",
+      "target": "COMP_026",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_029",
+      "target": "COMP_031",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_029",
+      "target": "COMP_032",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_029",
+      "target": "COMP_034",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_030",
+      "target": "COMP_031",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_030",
+      "target": "COMP_032",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_030",
+      "target": "COMP_033",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_031",
+      "target": "COMP_033",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_031",
+      "target": "COMP_034",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_031",
+      "target": "COMP_035",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_031",
+      "target": "COMP_036",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_032",
+      "target": "COMP_033",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_032",
+      "target": "COMP_035",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_032",
+      "target": "COMP_036",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_037",
+      "target": "COMP_039",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_037",
+      "target": "COMP_041",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_037",
+      "target": "COMP_042",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_037",
+      "target": "COMP_043",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_038",
+      "target": "COMP_040",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_038",
+      "target": "COMP_043",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_038",
+      "target": "COMP_044",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_039",
+      "target": "COMP_044",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_039",
+      "target": "COMP_045",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_039",
+      "target": "COMP_046",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_040",
+      "target": "COMP_043",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_040",
+      "target": "COMP_045",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_040",
+      "target": "COMP_046",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_041",
+      "target": "COMP_043",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_041",
+      "target": "COMP_044",
+      "relation": "CONNECTED_TO"
+    },
+    {
+      "source": "COMP_042",
+      "target": "COMP_043",
+      "relation": "CONNECTED_TO"
+    }
+  ]
+}

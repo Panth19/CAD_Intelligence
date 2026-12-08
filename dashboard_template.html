@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAD Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --bg:#0e1116; --panel:#161b22; --panel-2:#1c222b; --line:#2a323d;
+  --blueprint:#4fb0ff; --blueprint-dim:#2f6fa8; --accent-2:#7ee0c3;
+  --warn:#e8a33d; --danger:#e2664f;
+  --text:#e7ecf3; --text-dim:#8b96a3; --text-faint:#5a6472;
+  --mono:'IBM Plex Mono',monospace; --sans:'Space Grotesk',sans-serif;
+  --radius:3px;
+}
+:root:not([data-theme="light"]){}
+:root[data-theme="light"]{
+  --bg:#f4f6f9; --panel:#ffffff; --panel-2:#eef1f5; --line:#d7dee6;
+  --text:#131820; --text-dim:#4a5563; --text-faint:#8a94a3;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--sans);
+  min-height:100vh; overflow-x:hidden;
+}
+::selection{background:var(--blueprint); color:#0e1116;}
+::-webkit-scrollbar{width:8px; height:8px;}
+::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px;}
+
+/* ---------- HEADER ---------- */
+header{
+  border-bottom:1px solid var(--line);
+  padding:22px 32px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(180deg, var(--panel) 0%, var(--bg) 100%);
+}
+.brand{display:flex; align-items:baseline; gap:12px;}
+.brand h1{font-size:19px; font-weight:600; letter-spacing:-0.01em;}
+.brand .tag{font-family:var(--mono); font-size:11px; color:var(--blueprint); letter-spacing:0.02em;}
+.header-stats{display:flex; gap:28px;}
+.hstat{text-align:right;}
+.hstat .n{font-family:var(--mono); font-size:20px; font-weight:600; color:var(--blueprint); line-height:1;}
+.hstat .l{font-size:10.5px; color:var(--text-faint); margin-top:3px;}
+
+/* ---------- PIPELINE STRIP ---------- */
+.pipeline{
+  display:flex; align-items:center; gap:0; padding:14px 32px;
+  background:var(--panel-2); border-bottom:1px solid var(--line);
+  font-family:var(--mono); font-size:11.5px; overflow-x:auto;
+}
+.pipeline .stage{
+  color:var(--text-dim); white-space:nowrap; padding:5px 12px;
+  border:1px solid var(--line); border-radius:var(--radius); background:var(--panel);
+}
+.pipeline .stage.active{color:var(--blueprint); border-color:var(--blueprint-dim);}
+.pipeline .arrow{color:var(--text-faint); padding:0 8px;}
+
+/* ---------- NAV ---------- */
+nav{
+  display:flex; gap:2px; padding:0 32px; background:var(--bg);
+  border-bottom:1px solid var(--line); overflow-x:auto;
+}
+nav button{
+  font-family:var(--sans); font-size:13.5px; font-weight:500; color:var(--text-dim);
+  background:none; border:none; padding:13px 16px; cursor:pointer;
+  border-bottom:2px solid transparent; white-space:nowrap;
+}
+nav button:hover{color:var(--text);}
+nav button.active{color:var(--blueprint); border-bottom-color:var(--blueprint);}
+
+main{padding:28px 32px 60px; max-width:1400px; margin:0 auto;}
+.view{display:none;}
+.view.active{display:block; animation:fadein .25s ease;}
+@keyframes fadein{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+/* ---------- CARD / PANEL ---------- */
+.panel{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:20px;
+}
+.panel + .panel{margin-top:18px;}
+.panel h2{font-size:14px; font-weight:600; margin-bottom:14px; display:flex; align-items:center; gap:8px;}
+.panel h2 .dot{width:6px; height:6px; border-radius:50%; background:var(--blueprint);}
+.grid-2{display:grid; grid-template-columns:1.1fr 1fr; gap:18px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+@media(max-width:920px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+
+/* ---------- OVERVIEW ---------- */
+.metric-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-bottom:18px;}
+.metric{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  padding:16px 18px;
+}
+.metric .v{font-family:var(--mono); font-size:26px; font-weight:600; color:var(--blueprint);}
+.metric .l{font-size:11.5px; color:var(--text-dim); margin-top:4px;}
+.bar-row{display:flex; align-items:center; gap:10px; margin:7px 0; font-size:12.5px;}
+.bar-row .name{width:110px; color:var(--text-dim); flex-shrink:0;}
+.bar-track{flex:1; height:7px; background:var(--panel-2); border-radius:4px; overflow:hidden;}
+.bar-fill{height:100%; background:var(--blueprint);}
+.bar-row .num{font-family:var(--mono); width:26px; text-align:right; color:var(--text-faint);}
+
+/* ---------- COMPONENTS VIEW ---------- */
+.comp-layout{display:grid; grid-template-columns:280px 1fr; gap:18px;}
+@media(max-width:920px){.comp-layout{grid-template-columns:1fr;}}
+.comp-filters{display:flex; flex-direction:column; gap:6px;}
+.filter-group{margin-bottom:14px;}
+.filter-group .fl{font-size:10.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px;}
+select, input[type=text]{
+  width:100%; background:var(--panel-2); border:1px solid var(--line); color:var(--text);
+  padding:8px 10px; border-radius:var(--radius); font-family:var(--sans); font-size:13px;
+}
+.comp-list{max-height:520px; overflow-y:auto; border:1px solid var(--line); border-radius:var(--radius);}
+.comp-item{
+  padding:10px 12px; border-bottom:1px solid var(--line); cursor:pointer;
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+}
+.comp-item:last-child{border-bottom:none;}
+.comp-item:hover{background:var(--panel-2);}
+.comp-item.selected{background:var(--panel-2); border-left:3px solid var(--blueprint); padding-left:9px;}
+.comp-item .cid{font-family:var(--mono); font-size:11.5px; color:var(--text-dim);}
+.comp-item .ctype{font-size:12.5px; font-weight:500;}
+.comp-item .conf{font-family:var(--mono); font-size:10.5px; color:var(--accent-2);}
+
+.viewer-wrap{background:var(--panel-2); border-radius:var(--radius); border:1px solid var(--line);}
+#viewer{width:100%; height:280px; display:block; border-radius:var(--radius);}
+.detail-header{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;}
+.detail-header h3{font-size:17px; font-weight:600;}
+.badge{
+  font-family:var(--mono); font-size:11px; padding:3px 9px; border-radius:12px;
+  border:1px solid var(--blueprint-dim); color:var(--blueprint);
+}
+.stat-table{width:100%; font-size:12.5px; border-collapse:collapse;}
+.stat-table td{padding:6px 4px; border-bottom:1px solid var(--line);}
+.stat-table td:first-child{color:var(--text-dim); width:55%;}
+.stat-table td:last-child{font-family:var(--mono); text-align:right; color:var(--text);}
+.feat-compare{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; font-size:11.5px; text-align:center;}
+.feat-compare .head{color:var(--text-faint); font-size:10px; text-transform:uppercase; letter-spacing:.03em;}
+.feat-compare .cell{font-family:var(--mono); padding:6px 4px; background:var(--panel-2); border-radius:var(--radius);}
+.feat-compare .match{color:var(--accent-2);}
+.feat-compare .mismatch{color:var(--warn);}
+
+/* ---------- ASSEMBLY TREE ---------- */
+.asm-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px;}
+.asm-card h3{font-size:13.5px; margin-bottom:10px; color:var(--blueprint);}
+.asm-comp{
+  font-family:var(--mono); font-size:11.5px; padding:6px 8px; margin-bottom:4px;
+  background:var(--panel-2); border-radius:var(--radius); display:flex; justify-content:space-between;
+  cursor:pointer;
+}
+.asm-comp:hover{outline:1px solid var(--blueprint-dim);}
+.asm-comp .t{color:var(--text-dim);}
+
+/* ---------- GRAPH ---------- */
+#graph-svg{width:100%; height:560px; background:var(--panel-2); border-radius:var(--radius); border:1px solid var(--line);}
+.legend{display:flex; gap:16px; margin-top:10px; font-size:11.5px; color:var(--text-dim); flex-wrap:wrap;}
+.legend .sw{width:9px; height:9px; border-radius:50%; display:inline-block; margin-right:5px;}
+
+/* ---------- ML ---------- */
+.cm-table{border-collapse:collapse; font-family:var(--mono); font-size:10.5px;}
+.cm-table td, .cm-table th{padding:5px 7px; text-align:center; border:1px solid var(--line);}
+.cm-table th{color:var(--text-dim); font-weight:500;}
+.cm-cell-0{color:var(--text-faint);}
+.imp-row{display:flex; align-items:center; gap:8px; margin:6px 0; font-size:12px;}
+.imp-row .name{width:150px; color:var(--text-dim); font-family:var(--mono); font-size:11px;}
+
+/* ---------- ASSISTANT ---------- */
+.chat-box{display:flex; gap:8px; margin-bottom:16px;}
+.chat-box input{flex:1;}
+.chat-box button{
+  background:var(--blueprint); color:#0b0f14; border:none; padding:9px 18px;
+  border-radius:var(--radius); font-weight:600; font-size:13px; cursor:pointer;
+}
+.chat-box button:hover{background:var(--accent-2);}
+.suggestions{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
+.sugg{
+  font-family:var(--mono); font-size:11px; color:var(--text-dim); background:var(--panel-2);
+  border:1px solid var(--line); border-radius:12px; padding:5px 11px; cursor:pointer;
+}
+.sugg:hover{color:var(--blueprint); border-color:var(--blueprint-dim);}
+.result-block{border-top:1px solid var(--line); padding-top:14px; margin-top:14px;}
+.result-block .interp{font-size:13px; color:var(--text-dim); margin-bottom:8px;}
+.result-block .interp b{color:var(--text);}
+.sql-line{font-family:var(--mono); font-size:10.5px; color:var(--text-faint); background:var(--panel-2); padding:8px 10px; border-radius:var(--radius); margin-bottom:10px; overflow-x:auto; white-space:pre;}
+.result-list{display:flex; flex-direction:column; gap:4px;}
+.result-row{font-family:var(--mono); font-size:11.5px; display:flex; justify-content:space-between; padding:6px 10px; background:var(--panel-2); border-radius:var(--radius);}
+
+footer{padding:26px 32px; text-align:center; color:var(--text-faint); font-size:11px; border-top:1px solid var(--line);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>CAD Intelligence Platform</h1>
+    <span class="tag">// component recognition &amp; engineering knowledge graph</span>
+  </div>
+  <div class="header-stats">
+    <div class="hstat"><div class="n" id="hs-components">–</div><div class="l">components</div></div>
+    <div class="hstat"><div class="n" id="hs-accuracy">–</div><div class="l">CV accuracy</div></div>
+    <div class="hstat"><div class="n" id="hs-edges">–</div><div class="l">graph edges</div></div>
+  </div>
+</header>
+
+<div class="pipeline" id="pipeline-strip"></div>
+
+<nav id="nav">
+  <button data-view="overview" class="active">Overview</button>
+  <button data-view="components">Components</button>
+  <button data-view="assembly">Assembly</button>
+  <button data-view="graph">Knowledge Graph</button>
+  <button data-view="ml">AI Model</button>
+  <button data-view="assistant">Engineering Assistant</button>
+</nav>
+
+<main>
+
+  <!-- OVERVIEW -->
+  <div class="view active" id="view-overview">
+    <div class="metric-grid" id="metric-grid"></div>
+    <div class="grid-2">
+      <div class="panel">
+        <h2><span class="dot"></span>Components by type</h2>
+        <div id="by-type"></div>
+      </div>
+      <div class="panel">
+        <h2><span class="dot"></span>Components by assembly</h2>
+        <div id="by-assembly"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2><span class="dot"></span>What this system does</h2>
+      <p style="font-size:13px; color:var(--text-dim); line-height:1.7; max-width:760px;">
+      Every component in this platform is a real, generated 3D solid (STL) — processed through an actual
+      geometry pipeline: mesh validation and cleaning, quadric-decimation simplification, geometric feature
+      extraction (volume, surface area, bounding box, curvature), topology-based feature detection (holes,
+      planar / cylindrical patches, fillets), a trained Random Forest classifier for component recognition,
+      and an assembly-level knowledge graph queryable in plain English. No step here is mocked: the numbers
+      below come from re-running the pipeline against the underlying CAD files.
+      </p>
+    </div>
+  </div>
+
+  <!-- COMPONENTS -->
+  <div class="view" id="view-components">
+    <div class="comp-layout">
+      <div class="comp-filters">
+        <div class="filter-group">
+          <div class="fl">Search</div>
+          <input type="text" id="search-box" placeholder="COMP_017, bracket…">
+        </div>
+        <div class="filter-group">
+          <div class="fl">Type</div>
+          <select id="filter-type"><option value="">All types</option></select>
+        </div>
+        <div class="filter-group">
+          <div class="fl">Assembly</div>
+          <select id="filter-assembly"><option value="">All assemblies</option></select>
+        </div>
+        <div class="comp-list" id="comp-list"></div>
+      </div>
+      <div>
+        <div class="panel" style="margin-bottom:18px;">
+          <div class="viewer-wrap"><canvas id="viewer"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="detail-header">
+            <h3 id="d-title">Select a component</h3>
+            <span class="badge" id="d-badge">–</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <table class="stat-table" id="d-stats"></table>
+            </div>
+            <div>
+              <div class="fl" style="font-size:10.5px; color:var(--text-faint); text-transform:uppercase; margin-bottom:8px;">Detected vs. ground-truth features</div>
+              <div class="feat-compare" id="d-features"></div>
+              <div style="margin-top:14px; font-size:11px; color:var(--text-faint);" id="d-simplify"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASSEMBLY -->
+  <div class="view" id="view-assembly">
+    <div class="panel">
+      <h2><span class="dot"></span>Part → Assembly → Vehicle-area hierarchy</h2>
+      <div class="asm-grid" id="asm-grid"></div>
+    </div>
+  </div>
+
+  <!-- GRAPH -->
+  <div class="view" id="view-graph">
+    <div class="panel">
+      <h2><span class="dot"></span>Engineering knowledge graph</h2>
+      <p style="font-size:12px; color:var(--text-faint); margin-bottom:10px;">Drag nodes to explore. Scroll to zoom.</p>
+      <svg id="graph-svg"></svg>
+      <div class="legend">
+        <span><span class="sw" style="background:#4fb0ff"></span>Assembly</span>
+        <span><span class="sw" style="background:#7ee0c3"></span>Component</span>
+        <span><span class="sw" style="background:#e8a33d"></span>Feature</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ML -->
+  <div class="view" id="view-ml">
+    <div class="grid-2">
+      <div class="panel">
+        <h2><span class="dot"></span>Model evaluation</h2>
+        <table class="stat-table" id="ml-stats"></table>
+        <div style="margin-top:14px;">
+          <div class="fl" style="font-size:10.5px; color:var(--text-faint); text-transform:uppercase; margin-bottom:8px;">4-fold cross-validation scores</div>
+          <div id="cv-bars"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2><span class="dot"></span>Feature importance (Random Forest)</h2>
+        <div id="feat-importance"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2><span class="dot"></span>Confusion matrix (held-out test set)</h2>
+      <div style="overflow-x:auto;"><table class="cm-table" id="cm-table"></table></div>
+    </div>
+  </div>
+
+  <!-- ASSISTANT -->
+  <div class="view" id="view-assistant">
+    <div class="panel">
+      <h2><span class="dot"></span>Engineering intelligence assistant</h2>
+      <p style="font-size:12.5px; color:var(--text-faint); margin-bottom:14px;">
+        Ask about the components and assemblies below in plain English. Queries are parsed into structured
+        SQL against the real component database — the same logic that backs <span style="color:var(--text-dim)">POST /search-engineering-data</span>.
+      </p>
+      <div class="chat-box">
+        <input type="text" id="assistant-input" placeholder="e.g. brackets with more than 3 holes">
+        <button id="assistant-go">Ask</button>
+      </div>
+      <div class="suggestions" id="assistant-suggestions"></div>
+      <div id="assistant-result"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>AI-Powered CAD Intelligence &amp; Component Recognition Platform — geometry, ML and graph computed from real generated CAD solids</footer>
+
+<script id="dashboard-data" type="application/json">__DATA_JSON__</script>
+<script>
+const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
+let currentComponent = null;
+
+/* ---------------- NAV ---------------- */
+document.querySelectorAll('#nav button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-'+btn.dataset.view).classList.add('active');
+    if(btn.dataset.view==='graph') setTimeout(renderGraph, 30);
+  });
+});
+
+/* ---------------- HEADER + PIPELINE ---------------- */
+document.getElementById('hs-components').textContent = DATA.components.length;
+document.getElementById('hs-accuracy').textContent = (DATA.ml_report.cv_accuracy_mean*100).toFixed(1)+'%';
+document.getElementById('hs-edges').textContent = DATA.graph.edges.length;
+
+const stages = ['CAD Ingestion','Validation','Cleaning','Simplification','Feature Extraction','AI Recognition','Knowledge Graph','FastAPI'];
+document.getElementById('pipeline-strip').innerHTML = stages.map((s,i)=>
+  `<span class="stage${i===5?' active':''}">${s}</span>` + (i<stages.length-1?'<span class="arrow">→</span>':'')
+).join('');
+
+/* ---------------- OVERVIEW ---------------- */
+function countBy(arr, key){
+  const m = {};
+  arr.forEach(c=>{ m[c[key]] = (m[c[key]]||0)+1; });
+  return m;
+}
+const byType = countBy(DATA.components,'type');
+const byAssembly = countBy(DATA.components,'assembly');
+
+document.getElementById('metric-grid').innerHTML = `
+  <div class="metric"><div class="v">${DATA.components.length}</div><div class="l">CAD components processed</div></div>
+  <div class="metric"><div class="v">${Object.keys(byAssembly).length}</div><div class="l">assemblies</div></div>
+  <div class="metric"><div class="v">${DATA.components.reduce((a,c)=>a+(c.detected.detected_holes_topological||0),0)}</div><div class="l">holes detected</div></div>
+  <div class="metric"><div class="v">${DATA.components.reduce((a,c)=>a+c.faces,0).toLocaleString()}</div><div class="l">total mesh faces</div></div>
+  <div class="metric"><div class="v">${(DATA.ml_report.test_accuracy*100).toFixed(0)}%</div><div class="l">held-out test accuracy</div></div>
+  <div class="metric"><div class="v">${DATA.graph.nodes.length}</div><div class="l">knowledge graph nodes</div></div>
+`;
+
+function renderBars(target, dict, total){
+  const max = Math.max(...Object.values(dict));
+  target.innerHTML = Object.entries(dict).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`
+    <div class="bar-row">
+      <div class="name">${k}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(v/max*100)}%"></div></div>
+      <div class="num">${v}</div>
+    </div>`).join('');
+}
+renderBars(document.getElementById('by-type'), byType);
+renderBars(document.getElementById('by-assembly'), byAssembly);
+
+/* ---------------- COMPONENTS VIEW ---------------- */
+const typeSel = document.getElementById('filter-type');
+const asmSel = document.getElementById('filter-assembly');
+[...new Set(DATA.components.map(c=>c.type))].sort().forEach(t=>{
+  typeSel.innerHTML += `<option value="${t}">${t}</option>`;
+});
+[...new Set(DATA.components.map(c=>c.assembly))].sort().forEach(a=>{
+  asmSel.innerHTML += `<option value="${a}">${a}</option>`;
+});
+
+function renderCompList(){
+  const search = document.getElementById('search-box').value.toLowerCase();
+  const ft = typeSel.value, fa = asmSel.value;
+  const filtered = DATA.components.filter(c=>
+    (!ft || c.type===ft) && (!fa || c.assembly===fa) &&
+    (!search || c.id.toLowerCase().includes(search) || c.type.toLowerCase().includes(search))
+  );
+  const list = document.getElementById('comp-list');
+  list.innerHTML = filtered.map(c=>`
+    <div class="comp-item" data-id="${c.id}">
+      <div>
+        <div class="ctype">${c.type}</div>
+        <div class="cid">${c.id} · ${c.assembly}</div>
+      </div>
+      <div class="conf">${c.confidence?c.confidence.toFixed(0)+'%':''}</div>
+    </div>`).join('');
+  list.querySelectorAll('.comp-item').forEach(el=>{
+    el.addEventListener('click', ()=>selectComponent(el.dataset.id));
+  });
+}
+document.getElementById('search-box').addEventListener('input', renderCompList);
+typeSel.addEventListener('change', renderCompList);
+asmSel.addEventListener('change', renderCompList);
+renderCompList();
+
+function selectComponent(id){
+  const c = DATA.components.find(x=>x.id===id);
+  if(!c) return;
+  currentComponent = c;
+  document.querySelectorAll('.comp-item').forEach(el=>el.classList.toggle('selected', el.dataset.id===id));
+  document.getElementById('d-title').textContent = `${c.type} — ${c.id}`;
+  document.getElementById('d-badge').textContent = c.prediction ? `AI: ${c.prediction} (${c.confidence.toFixed(1)}%)` : '–';
+  document.getElementById('d-stats').innerHTML = `
+    <tr><td>Assembly</td><td>${c.assembly}</td></tr>
+    <tr><td>Volume</td><td>${c.volume.toLocaleString()} mm³</td></tr>
+    <tr><td>Surface area</td><td>${c.area.toLocaleString()} mm²</td></tr>
+    <tr><td>Bounding box (L×W×H)</td><td>${c.bbox.length}×${c.bbox.width}×${c.bbox.height} mm</td></tr>
+    <tr><td>Mesh faces / edges / verts</td><td>${c.faces} / ${c.edges} / ${c.vertices}</td></tr>
+    <tr><td>Watertight</td><td>${c.watertight ? 'Yes' : 'No (needs repair)'}</td></tr>
+    <tr><td>Simplification</td><td>${c.simplification.reduction_pct}% face reduction</td></tr>
+  `;
+  const gt = c.ground_truth || {};
+  const det = c.detected;
+  const pairs = [
+    ['Holes', det.detected_holes_topological, gt.num_holes],
+    ['Cylindrical', det.detected_cylindrical_faces, gt.num_cylindrical],
+    ['Fillets', det.detected_fillet_like_patches, gt.num_fillets],
+    ['Planar', det.detected_planar_faces, gt.num_planar],
+  ];
+  document.getElementById('d-features').innerHTML =
+    '<div class="head">Feature</div><div class="head">Detected</div><div class="head">Ground truth</div>' +
+    pairs.map(([label,d,g])=>{
+      const cls = (g!==undefined && Math.abs((d||0)-(g||0))<=1) ? 'match' : 'mismatch';
+      return `<div class="cell" style="text-align:left; font-family:var(--sans); color:var(--text-dim);">${label}</div><div class="cell ${cls}">${d??'–'}</div><div class="cell">${g??'–'}</div>`;
+    }).join('');
+  document.getElementById('d-simplify').textContent =
+    `Original mesh: ${c.simplification.original_faces} faces → simplified: ${c.simplification.simplified_faces} faces via ${c.simplification.method}.`;
+  renderViewer(c);
+}
+
+/* ---------------- 3D SCHEMATIC VIEWER (real proportions from measured bbox) ---------------- */
+let renderer, scene, camera, viewerGroup, animId;
+function initViewer(){
+  const canvas = document.getElementById('viewer');
+  renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(45, canvas.clientWidth/280, 0.1, 5000);
+  const amb = new THREE.AmbientLight(0x8899aa, 1.1); scene.add(amb);
+  const dir = new THREE.DirectionalLight(0xffffff, 1.0); dir.position.set(120,180,140); scene.add(dir);
+  const dir2 = new THREE.DirectionalLight(0x4fb0ff, 0.4); dir2.position.set(-100,-60,-80); scene.add(dir2);
+  resizeViewer();
+  animateViewer();
+}
+function resizeViewer(){
+  const canvas = document.getElementById('viewer');
+  const w = canvas.clientWidth, h = 280;
+  renderer.setSize(w,h,false);
+  camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resizeViewer);
+
+function schematicMesh(c){
+  const group = new THREE.Group();
+  const {length:L, width:W, height:H} = c.bbox;
+  const mat = new THREE.MeshStandardMaterial({color:0x2f6fa8, metalness:0.35, roughness:0.45, transparent:true, opacity:0.92});
+  const wire = new THREE.LineBasicMaterial({color:0x4fb0ff});
+  const holeMat = new THREE.MeshStandardMaterial({color:0x0e1116, metalness:0.1, roughness:0.9});
+
+  function addBox(sx,sy,sz,x=0,y=0,z=0){
+    const geo = new THREE.BoxGeometry(sx,sy,sz);
+    const m = new THREE.Mesh(geo, mat); m.position.set(x,y,z); group.add(m);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), wire); edges.position.set(x,y,z); group.add(edges);
+  }
+  function addCyl(r,h,x=0,y=0,z=0,rotX=0){
+    const geo = new THREE.CylinderGeometry(r,r,h,28);
+    const m = new THREE.Mesh(geo, mat); m.position.set(x,y,z); m.rotation.x = rotX; group.add(m);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), wire); edges.position.copy(m.position); edges.rotation.copy(m.rotation); group.add(edges);
+  }
+  function addHoles(n, baseR, sx, sy, sz){
+    for(let i=0;i<n;i++){
+      const ang = (i/n)*Math.PI*2;
+      const rr = Math.min(sx,sy)*0.3;
+      const hx = Math.cos(ang)*rr, hy = Math.sin(ang)*rr;
+      const geo = new THREE.CylinderGeometry(baseR, baseR, sz*1.4, 16);
+      const m = new THREE.Mesh(geo, holeMat); m.position.set(hx,hy,0); m.rotation.x = Math.PI/2; group.add(m);
+    }
+  }
+
+  const nHoles = (c.detected.detected_holes_topological||0);
+  switch(c.type){
+    case 'Bracket':
+      addBox(L,W,H); addBox(H*2,W,H+L*0.3, -L/2+H, 0, (H+L*0.3)/2);
+      addHoles(Math.min(nHoles,6), Math.max(1,W*0.05), L,W,H);
+      break;
+    case 'Panel': case 'Cover':
+      addBox(L,W,H);
+      addHoles(Math.min(nHoles,10), Math.max(1,H*1.6), L,W,H);
+      break;
+    case 'Housing':
+      addBox(L,W,H);
+      addHoles(Math.min(nHoles,5), Math.max(1,H*0.08), L,W,H);
+      break;
+    case 'Gear':
+      addCyl(L/2, H, 0,0,0, Math.PI/2);
+      addHoles(1, L*0.15, L,L,H);
+      break;
+    case 'Shaft':
+      addCyl(W/3, L, 0,0,0, Math.PI/2);
+      break;
+    case 'Connector':
+      addCyl(W/2.2, H, 0,0,0, Math.PI/2);
+      addCyl(W/1.4, H*0.15, 0,0,0, Math.PI/2);
+      break;
+    case 'Fastener':
+      addCyl(W/2, H*0.2, 0,0,L*0.4);
+      addCyl(W/4.5, L*0.8, 0,0,0, Math.PI/2);
+      break;
+    case 'Support':
+      addBox(L,W,H*0.15,0,0,-H*0.4);
+      addCyl(Math.min(L,W)*0.25, H, 0,0,H*0.05, Math.PI/2);
+      break;
+    default:
+      addBox(L,W,H);
+  }
+  return group;
+}
+
+function renderViewer(c){
+  if(!renderer) initViewer();
+  if(viewerGroup) scene.remove(viewerGroup);
+  viewerGroup = schematicMesh(c);
+  scene.add(viewerGroup);
+  const maxDim = Math.max(c.bbox.length, c.bbox.width, c.bbox.height, 10);
+  camera.position.set(maxDim*1.1, maxDim*0.9, maxDim*1.4);
+  camera.lookAt(0,0,0);
+  viewerGroup.userData.rotSpeed = 0.006;
+}
+function animateViewer(){
+  animId = requestAnimationFrame(animateViewer);
+  if(viewerGroup) viewerGroup.rotation.z += 0.006;
+  if(renderer) renderer.render(scene, camera);
+}
+
+/* ---------------- ASSEMBLY VIEW ---------------- */
+const asmGrid = document.getElementById('asm-grid');
+asmGrid.innerHTML = Object.entries(DATA.assembly_tree).map(([name, comps])=>`
+  <div class="panel asm-card">
+    <h3>${name} <span style="color:var(--text-faint); font-weight:400;">(${comps.length})</span></h3>
+    ${comps.map(c=>`<div class="asm-comp" data-id="${c.component_id}"><span>${c.component_id}</span><span class="t">${c.type}</span></div>`).join('')}
+  </div>
+`).join('');
+asmGrid.querySelectorAll('.asm-comp').forEach(el=>{
+  el.addEventListener('click', ()=>{
+    document.querySelector('[data-view="components"]').click();
+    selectComponent(el.dataset.id);
+  });
+});
+
+/* ---------------- KNOWLEDGE GRAPH ---------------- */
+let graphRendered = false;
+function renderGraph(){
+  if(graphRendered) return;
+  graphRendered = true;
+  const svgEl = document.getElementById('graph-svg');
+  const w = svgEl.clientWidth, h = 560;
+  const svg = d3.select('#graph-svg').attr('viewBox', [0,0,w,h]);
+  const colors = {Assembly:'#4fb0ff', Component:'#7ee0c3', Feature:'#e8a33d'};
+  const nodes = DATA.graph.nodes.map(n=>({...n}));
+  const nodeSet = new Set(nodes.map(n=>n.id));
+  const links = DATA.graph.edges.filter(e=>nodeSet.has(e.source) && nodeSet.has(e.target) && e.relation!=='CONTAINS').map(e=>({...e}));
+
+  const sim = d3.forceSimulation(nodes)
+    .force('link', d3.forceLink(links).id(d=>d.id).distance(d=>d.relation==='HAS_FEATURE'?18:46).strength(0.55))
+    .force('charge', d3.forceManyBody().strength(-70))
+    .force('center', d3.forceCenter(w/2,h/2))
+    .force('collision', d3.forceCollide().radius(d=>d.type==='Assembly'?26:(d.type==='Feature'?4:8)));
+
+  const g = svg.append('g');
+  svg.call(d3.zoom().scaleExtent([0.3,4]).on('zoom', ev=>g.attr('transform', ev.transform)));
+
+  const link = g.append('g').selectAll('line').data(links).join('line')
+    .attr('stroke', d=>d.relation==='CONNECTED_TO'?'#e2664f':'#2a323d')
+    .attr('stroke-width', d=>d.relation==='HAS_FEATURE'?0.7:1.1)
+    .attr('stroke-opacity', 0.55);
+
+  const node = g.append('g').selectAll('circle').data(nodes).join('circle')
+    .attr('r', d=>d.type==='Assembly'?13:(d.type==='Feature'?3:6))
+    .attr('fill', d=>colors[d.type]||'#888')
+    .call(drag(sim));
+
+  node.append('title').text(d=>d.label);
+
+  const label = g.append('g').selectAll('text').data(nodes.filter(n=>n.type==='Assembly')).join('text')
+    .text(d=>d.label).attr('font-size', 10.5).attr('fill', '#e7ecf3').attr('font-family','IBM Plex Mono, monospace')
+    .attr('dy', -18).attr('text-anchor','middle');
+
+  sim.on('tick', ()=>{
+    link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+    node.attr('cx',d=>d.x).attr('cy',d=>d.y);
+    label.attr('x',d=>d.x).attr('y',d=>d.y);
+  });
+
+  function drag(sim){
+    function started(ev,d){ if(!ev.active) sim.alphaTarget(0.3).restart(); d.fx=d.x; d.fy=d.y; }
+    function dragged(ev,d){ d.fx=ev.x; d.fy=ev.y; }
+    function ended(ev,d){ if(!ev.active) sim.alphaTarget(0); d.fx=null; d.fy=null; }
+    return d3.drag().on('start',started).on('drag',dragged).on('end',ended);
+  }
+}
+
+/* ---------------- ML VIEW ---------------- */
+const ml = DATA.ml_report;
+document.getElementById('ml-stats').innerHTML = `
+  <tr><td>Samples (train / test)</td><td>${ml.n_train} / ${ml.n_test}</td></tr>
+  <tr><td>Held-out test accuracy</td><td>${(ml.test_accuracy*100).toFixed(1)}%</td></tr>
+  <tr><td>4-fold CV accuracy</td><td>${(ml.cv_accuracy_mean*100).toFixed(1)}% ± ${(ml.cv_accuracy_std*100).toFixed(1)}%</td></tr>
+  <tr><td>Model</td><td>Random Forest (200 trees, depth 8)</td></tr>
+  <tr><td>Classes</td><td>${ml.classes.length}</td></tr>
+`;
+document.getElementById('cv-bars').innerHTML = ml.cv_scores.map((s,i)=>`
+  <div class="bar-row"><div class="name">Fold ${i+1}</div>
+  <div class="bar-track"><div class="bar-fill" style="width:${s*100}%"></div></div>
+  <div class="num">${(s*100).toFixed(0)}%</div></div>
+`).join('');
+const maxImp = Math.max(...Object.values(ml.feature_importances));
+document.getElementById('feat-importance').innerHTML = Object.entries(ml.feature_importances).slice(0,10).map(([k,v])=>`
+  <div class="imp-row"><div class="name">${k}</div>
+  <div class="bar-track"><div class="bar-fill" style="width:${(v/maxImp*100)}%; background:var(--accent-2);"></div></div>
+  <div class="num" style="font-family:var(--mono); color:var(--text-faint); width:44px; text-align:right;">${(v*100).toFixed(1)}%</div></div>
+`).join('');
+let cmHtml = '<tr><th></th>' + ml.classes.map(c=>`<th>${c.slice(0,4)}</th>`).join('') + '</tr>';
+ml.confusion_matrix.forEach((row,i)=>{
+  cmHtml += `<tr><th>${ml.classes[i].slice(0,4)}</th>` + row.map((v,j)=>`<td class="${v===0?'cm-cell-0':''}" style="${i===j&&v>0?'color:var(--accent-2); font-weight:600;':''}">${v}</td>`).join('') + '</tr>';
+});
+document.getElementById('cm-table').innerHTML = cmHtml;
+
+/* ---------------- ASSISTANT (client-side mirror of search_assistant.py) ---------------- */
+const FEATURE_COLS = {hole:'detected_holes_topological', holes:'detected_holes_topological',
+  planar:'detected_planar_faces', plane:'detected_planar_faces', planes:'detected_planar_faces',
+  cylindrical:'detected_cylindrical_faces', cylinder:'detected_cylindrical_faces',
+  fillet:'detected_fillet_like_patches', fillets:'detected_fillet_like_patches'};
+const KNOWN_TYPES = ['bracket','panel','housing','cover','gear','shaft','connector','fastener','support'];
+const KNOWN_ASM = ['dashboard','center console','seat assembly','door module','trunk module'];
+
+function runAssistantQuery(text){
+  const t = text.toLowerCase().trim();
+  let m = t.match(/(?:more than|over|at least|>)\s*(\d+)\s*(\w+)/);
+  if(m){
+    const n = parseInt(m[1]);
+    const word = m[2]; const singular = word.replace(/s$/,'');
+    const col = FEATURE_COLS[word] || FEATURE_COLS[singular];
+    if(col){
+      const typeFilter = KNOWN_TYPES.find(ty=>t.includes(ty));
+      let rows = DATA.components.filter(c=>(c.detected[col]||0) > n && (!typeFilter || c.type.toLowerCase()===typeFilter));
+      rows.sort((a,b)=>(b.detected[col]||0)-(a.detected[col]||0));
+      return {interp:`components${typeFilter?' of type '+typeFilter:''} with ${col.replace('detected_','').replace(/_/g,' ')} > ${n}`,
+        sql:`SELECT component_id, type, ${col} FROM components WHERE ${col} > ${n}${typeFilter?` AND type='${typeFilter}'`:''}`,
+        rows: rows.map(c=>({component_id:c.id, type:c.type, value:c.detected[col]}))};
+    }
+  }
+  m = t.match(/connected to (the )?([\w\s]+)/);
+  if(m){
+    const target = m[2].trim();
+    const asm = KNOWN_ASM.find(a=>target.includes(a));
+    const typeFilter = KNOWN_TYPES.find(ty=>t.split('connected')[0].includes(ty));
+    if(asm){
+      const asmComps = new Set(DATA.components.filter(c=>c.assembly.toLowerCase()===asm).map(c=>c.id));
+      const targets = new Set();
+      DATA.connections.forEach(e=>{
+        if(asmComps.has(e.source)) targets.add(e.target);
+        if(asmComps.has(e.target)) targets.add(e.source);
+      });
+      let rows = DATA.components.filter(c=>targets.has(c.id) && (!typeFilter || c.type.toLowerCase()===typeFilter));
+      return {interp:`components connected to components in the ${asm} assembly${typeFilter?' (type='+typeFilter+')':''}`,
+        sql:`SELECT DISTINCT c2.* FROM connections JOIN components c1... WHERE c1.assembly='${asm}'`,
+        rows: rows.map(c=>({component_id:c.id, type:c.type, value:c.assembly}))};
+    }
+    const compMatch = text.match(/(COMP_\d+)/i);
+    if(compMatch){
+      const cid = compMatch[1].toUpperCase();
+      const targets = new Set();
+      DATA.connections.forEach(e=>{ if(e.source===cid) targets.add(e.target); if(e.target===cid) targets.add(e.source); });
+      const rows = DATA.components.filter(c=>targets.has(c.id));
+      return {interp:`components connected to ${cid}`, sql:`SELECT * FROM connections WHERE source='${cid}' OR target='${cid}'`,
+        rows: rows.map(c=>({component_id:c.id, type:c.type, value:c.assembly}))};
+    }
+  }
+  const asmIn = KNOWN_ASM.find(a=>t.includes(a));
+  if(asmIn && t.includes('in')){
+    const typeFilter = KNOWN_TYPES.find(ty=>t.includes(ty));
+    const rows = DATA.components.filter(c=>c.assembly.toLowerCase()===asmIn && (!typeFilter || c.type.toLowerCase()===typeFilter));
+    return {interp:`components in ${asmIn}${typeFilter?' of type '+typeFilter:''}`,
+      sql:`SELECT * FROM components WHERE assembly='${asmIn}'${typeFilter?` AND type='${typeFilter}'`:''}`,
+      rows: rows.map(c=>({component_id:c.id, type:c.type, value:c.assembly}))};
+  }
+  m = t.match(/how many (\w+)/);
+  if(m){
+    const typeFilter = KNOWN_TYPES.find(ty=>t.includes(ty));
+    if(typeFilter){
+      const rows = DATA.components.filter(c=>c.type.toLowerCase()===typeFilter);
+      return {interp:`count of ${typeFilter} components`, sql:`SELECT COUNT(*) FROM components WHERE type='${typeFilter}'`,
+        rows: [{component_id:'COUNT', type:typeFilter, value:rows.length}]};
+    }
+  }
+  const typeOnly = KNOWN_TYPES.find(ty=>t.includes(ty));
+  if(typeOnly){
+    const rows = DATA.components.filter(c=>c.type.toLowerCase()===typeOnly);
+    return {interp:`components of type ${typeOnly} (keyword match)`, sql:`SELECT * FROM components WHERE type='${typeOnly}'`,
+      rows: rows.map(c=>({component_id:c.id, type:c.type, value:c.assembly}))};
+  }
+  return {interp:"no confident interpretation — try one of the suggestions below", sql:null, rows:[]};
+}
+
+function showAssistantResult(text){
+  const r = runAssistantQuery(text);
+  const box = document.getElementById('assistant-result');
+  box.innerHTML = `
+    <div class="result-block">
+      <div class="interp">Interpreted as: <b>${r.interp}</b> — <span style="color:var(--text-faint)">${r.rows.length} result${r.rows.length===1?'':'s'}</span></div>
+      ${r.sql ? `<div class="sql-line">${r.sql}</div>` : ''}
+      <div class="result-list">${r.rows.slice(0,20).map(row=>`
+        <div class="result-row"><span>${row.component_id}</span><span style="color:var(--text-dim)">${row.type}</span><span style="color:var(--accent-2)">${row.value}</span></div>
+      `).join('') || '<div style="color:var(--text-faint); font-size:12.5px;">No matching components.</div>'}</div>
+    </div>`;
+}
+document.getElementById('assistant-go').addEventListener('click', ()=>{
+  const v = document.getElementById('assistant-input').value.trim();
+  if(v) showAssistantResult(v);
+});
+document.getElementById('assistant-input').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('assistant-go').click(); });
+const suggestions = ['brackets with more than 3 holes', 'components in center console', 'components connected to dashboard', 'how many gears are there', 'panels with more than 5 holes'];
+document.getElementById('assistant-suggestions').innerHTML = suggestions.map(s=>`<span class="sugg">${s}</span>`).join('');
+document.querySelectorAll('.sugg').forEach(el=>el.addEventListener('click', ()=>{
+  document.getElementById('assistant-input').value = el.textContent;
+  showAssistantResult(el.textContent);
+}));
+
+/* init first component */
+if(DATA.components.length) selectComponent(DATA.components[0].id);
+</script>
+</body>
+</html>

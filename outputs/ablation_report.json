@@ -1,0 +1,17 @@
+{
+  "all features": {
+    "n_features": 15,
+    "mean": 0.951,
+    "std": 0.0475
+  },
+  "size only": {
+    "n_features": 5,
+    "mean": 0.9356,
+    "std": 0.0585
+  },
+  "without size": {
+    "n_features": 10,
+    "mean": 0.9104,
+    "std": 0.0807
+  }
+}

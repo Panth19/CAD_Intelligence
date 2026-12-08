@@ -1,0 +1,2400 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d8" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d7" for="node" attr.name="count" attr.type="long" />
+  <key id="d6" for="node" attr.name="feature_type" attr.type="string" />
+  <key id="d5" for="node" attr.name="surface_area_mm2" attr.type="double" />
+  <key id="d4" for="node" attr.name="volume_mm3" attr.type="double" />
+  <key id="d3" for="node" attr.name="assembly" attr.type="string" />
+  <key id="d2" for="node" attr.name="component_type" attr.type="string" />
+  <key id="d1" for="node" attr.name="label" attr.type="string" />
+  <key id="d0" for="node" attr.name="node_type" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="ASM::Dashboard">
+      <data key="d0">Assembly</data>
+      <data key="d1">Dashboard</data>
+    </node>
+    <node id="ASM::Center Console">
+      <data key="d0">Assembly</data>
+      <data key="d1">Center Console</data>
+    </node>
+    <node id="ASM::Seat Assembly">
+      <data key="d0">Assembly</data>
+      <data key="d1">Seat Assembly</data>
+    </node>
+    <node id="ASM::Door Module">
+      <data key="d0">Assembly</data>
+      <data key="d1">Door Module</data>
+    </node>
+    <node id="ASM::Trunk Module">
+      <data key="d0">Assembly</data>
+      <data key="d1">Trunk Module</data>
+    </node>
+    <node id="COMP_001">
+      <data key="d0">Component</data>
+      <data key="d1">Bracket (COMP_001)</data>
+      <data key="d2">Bracket</data>
+      <data key="d3">Dashboard</data>
+      <data key="d4">16170.09</data>
+      <data key="d5">8519.9</data>
+    </node>
+    <node id="FEAT::COMP_001::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x3</data>
+      <data key="d6">Hole</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="FEAT::COMP_001::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_001::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x3</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="FEAT::COMP_001::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x3</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="COMP_002">
+      <data key="d0">Component</data>
+      <data key="d1">Bracket (COMP_002)</data>
+      <data key="d2">Bracket</data>
+      <data key="d3">Dashboard</data>
+      <data key="d4">24124.19</data>
+      <data key="d5">13931.18</data>
+    </node>
+    <node id="FEAT::COMP_002::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x6</data>
+      <data key="d6">Hole</data>
+      <data key="d7">6</data>
+    </node>
+    <node id="FEAT::COMP_002::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x8</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="FEAT::COMP_002::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x6</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">6</data>
+    </node>
+    <node id="FEAT::COMP_002::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x6</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">6</data>
+    </node>
+    <node id="COMP_003">
+      <data key="d0">Component</data>
+      <data key="d1">Panel (COMP_003)</data>
+      <data key="d2">Panel</data>
+      <data key="d3">Dashboard</data>
+      <data key="d4">74410.0</data>
+      <data key="d5">47545.75</data>
+    </node>
+    <node id="FEAT::COMP_003::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x8</data>
+      <data key="d6">Hole</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="FEAT::COMP_003::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x6</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">6</data>
+    </node>
+    <node id="FEAT::COMP_003::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x8</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="FEAT::COMP_003::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x8</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="COMP_004">
+      <data key="d0">Component</data>
+      <data key="d1">Panel (COMP_004)</data>
+      <data key="d2">Panel</data>
+      <data key="d3">Dashboard</data>
+      <data key="d4">83164.89</data>
+      <data key="d5">50211.29</data>
+    </node>
+    <node id="FEAT::COMP_004::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x7</data>
+      <data key="d6">Hole</data>
+      <data key="d7">7</data>
+    </node>
+    <node id="FEAT::COMP_004::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x6</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">6</data>
+    </node>
+    <node id="FEAT::COMP_004::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x7</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">7</data>
+    </node>
+    <node id="FEAT::COMP_004::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x7</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">7</data>
+    </node>
+    <node id="COMP_005">
+      <data key="d0">Component</data>
+      <data key="d1">Cover (COMP_005)</data>
+      <data key="d2">Cover</data>
+      <data key="d3">Dashboard</data>
+      <data key="d4">32082.0</data>
+      <data key="d5">20859.52</data>
+    </node>
+    <node id="FEAT::COMP_005::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x7</data>
+      <data key="d6">Hole</data>
+      <data key="d7">7</data>
+    </node>
+    <node id="FEAT::COMP_005::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x6</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">6</data>
+    </node>
+    <node id="FEAT::COMP_005::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x7</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">7</data>
+    </node>
+    <node id="FEAT::COMP_005::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x7</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">7</data>
+    </node>
+    <node id="COMP_006">
+      <data key="d0">Component</data>
+      <data key="d1">Cover (COMP_006)</data>
+      <data key="d2">Cover</data>
+      <data key="d3">Dashboard</data>
+      <data key="d4">59788.54</data>
+      <data key="d5">34319.64</data>
+    </node>
+    <node id="FEAT::COMP_006::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x5</data>
+      <data key="d6">Hole</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="FEAT::COMP_006::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x6</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">6</data>
+    </node>
+    <node id="FEAT::COMP_006::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x5</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="FEAT::COMP_006::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x5</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="COMP_007">
+      <data key="d0">Component</data>
+      <data key="d1">Connector (COMP_007)</data>
+      <data key="d2">Connector</data>
+      <data key="d3">Dashboard</data>
+      <data key="d4">15436.5</data>
+      <data key="d5">5977.13</data>
+    </node>
+    <node id="FEAT::COMP_007::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x1</data>
+      <data key="d6">Hole</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="FEAT::COMP_007::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x3</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="FEAT::COMP_007::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x3</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="COMP_008">
+      <data key="d0">Component</data>
+      <data key="d1">Connector (COMP_008)</data>
+      <data key="d2">Connector</data>
+      <data key="d3">Dashboard</data>
+      <data key="d4">15407.12</data>
+      <data key="d5">5999.66</data>
+    </node>
+    <node id="FEAT::COMP_008::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x1</data>
+      <data key="d6">Hole</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="FEAT::COMP_008::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x3</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="FEAT::COMP_008::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x3</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="COMP_009">
+      <data key="d0">Component</data>
+      <data key="d1">Housing (COMP_009)</data>
+      <data key="d2">Housing</data>
+      <data key="d3">Center Console</data>
+      <data key="d4">125593.14</data>
+      <data key="d5">64923.04</data>
+    </node>
+    <node id="FEAT::COMP_009::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x4</data>
+      <data key="d6">Hole</data>
+      <data key="d7">4</data>
+    </node>
+    <node id="FEAT::COMP_009::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x11</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">11</data>
+    </node>
+    <node id="FEAT::COMP_009::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x4</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">4</data>
+    </node>
+    <node id="FEAT::COMP_009::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x4</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">4</data>
+    </node>
+    <node id="COMP_010">
+      <data key="d0">Component</data>
+      <data key="d1">Housing (COMP_010)</data>
+      <data key="d2">Housing</data>
+      <data key="d3">Center Console</data>
+      <data key="d4">83663.64</data>
+      <data key="d5">43389.49</data>
+    </node>
+    <node id="FEAT::COMP_010::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x2</data>
+      <data key="d6">Hole</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="FEAT::COMP_010::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x11</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">11</data>
+    </node>
+    <node id="FEAT::COMP_010::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x2</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="FEAT::COMP_010::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x2</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="COMP_011">
+      <data key="d0">Component</data>
+      <data key="d1">Support (COMP_011)</data>
+      <data key="d2">Support</data>
+      <data key="d3">Center Console</data>
+      <data key="d4">19482.17</data>
+      <data key="d5">6634.51</data>
+    </node>
+    <node id="FEAT::COMP_011::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x7</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">7</data>
+    </node>
+    <node id="FEAT::COMP_011::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x1</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="COMP_012">
+      <data key="d0">Component</data>
+      <data key="d1">Support (COMP_012)</data>
+      <data key="d2">Support</data>
+      <data key="d3">Center Console</data>
+      <data key="d4">17636.95</data>
+      <data key="d5">6060.47</data>
+    </node>
+    <node id="FEAT::COMP_012::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_012::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x2</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="COMP_013">
+      <data key="d0">Component</data>
+      <data key="d1">Connector (COMP_013)</data>
+      <data key="d2">Connector</data>
+      <data key="d3">Center Console</data>
+      <data key="d4">18838.6</data>
+      <data key="d5">6568.93</data>
+    </node>
+    <node id="FEAT::COMP_013::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x1</data>
+      <data key="d6">Hole</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="FEAT::COMP_013::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x3</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="FEAT::COMP_013::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x3</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="COMP_014">
+      <data key="d0">Component</data>
+      <data key="d1">Connector (COMP_014)</data>
+      <data key="d2">Connector</data>
+      <data key="d3">Center Console</data>
+      <data key="d4">8199.18</data>
+      <data key="d5">3750.5</data>
+    </node>
+    <node id="FEAT::COMP_014::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x1</data>
+      <data key="d6">Hole</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="FEAT::COMP_014::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x3</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="FEAT::COMP_014::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x3</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="COMP_015">
+      <data key="d0">Component</data>
+      <data key="d1">Bracket (COMP_015)</data>
+      <data key="d2">Bracket</data>
+      <data key="d3">Center Console</data>
+      <data key="d4">36738.21</data>
+      <data key="d5">14048.58</data>
+    </node>
+    <node id="FEAT::COMP_015::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x3</data>
+      <data key="d6">Hole</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="FEAT::COMP_015::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x8</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="FEAT::COMP_015::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x3</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="FEAT::COMP_015::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x3</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="COMP_016">
+      <data key="d0">Component</data>
+      <data key="d1">Bracket (COMP_016)</data>
+      <data key="d2">Bracket</data>
+      <data key="d3">Center Console</data>
+      <data key="d4">20203.84</data>
+      <data key="d5">10682.12</data>
+    </node>
+    <node id="FEAT::COMP_016::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x3</data>
+      <data key="d6">Hole</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="FEAT::COMP_016::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x8</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="FEAT::COMP_016::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x3</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="FEAT::COMP_016::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x3</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="COMP_017">
+      <data key="d0">Component</data>
+      <data key="d1">Gear (COMP_017)</data>
+      <data key="d2">Gear</data>
+      <data key="d3">Center Console</data>
+      <data key="d4">52366.97</data>
+      <data key="d5">16431.3</data>
+    </node>
+    <node id="FEAT::COMP_017::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x122</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">122</data>
+    </node>
+    <node id="FEAT::COMP_017::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x5</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="FEAT::COMP_017::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x5</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="COMP_018">
+      <data key="d0">Component</data>
+      <data key="d1">Gear (COMP_018)</data>
+      <data key="d2">Gear</data>
+      <data key="d3">Center Console</data>
+      <data key="d4">34759.0</data>
+      <data key="d5">12430.7</data>
+    </node>
+    <node id="FEAT::COMP_018::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x100</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">100</data>
+    </node>
+    <node id="FEAT::COMP_018::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x15</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">15</data>
+    </node>
+    <node id="FEAT::COMP_018::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x15</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">15</data>
+    </node>
+    <node id="COMP_019">
+      <data key="d0">Component</data>
+      <data key="d1">Bracket (COMP_019)</data>
+      <data key="d2">Bracket</data>
+      <data key="d3">Seat Assembly</data>
+      <data key="d4">21797.13</data>
+      <data key="d5">11210.82</data>
+    </node>
+    <node id="FEAT::COMP_019::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x5</data>
+      <data key="d6">Hole</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="FEAT::COMP_019::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x8</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="FEAT::COMP_019::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x5</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="FEAT::COMP_019::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x5</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="COMP_020">
+      <data key="d0">Component</data>
+      <data key="d1">Bracket (COMP_020)</data>
+      <data key="d2">Bracket</data>
+      <data key="d3">Seat Assembly</data>
+      <data key="d4">24864.38</data>
+      <data key="d5">9803.7</data>
+    </node>
+    <node id="FEAT::COMP_020::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x3</data>
+      <data key="d6">Hole</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="FEAT::COMP_020::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_020::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x3</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="FEAT::COMP_020::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x3</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="COMP_021">
+      <data key="d0">Component</data>
+      <data key="d1">Shaft (COMP_021)</data>
+      <data key="d2">Shaft</data>
+      <data key="d3">Seat Assembly</data>
+      <data key="d4">23223.65</data>
+      <data key="d5">7378.58</data>
+    </node>
+    <node id="FEAT::COMP_021::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_021::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x3</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="COMP_022">
+      <data key="d0">Component</data>
+      <data key="d1">Shaft (COMP_022)</data>
+      <data key="d2">Shaft</data>
+      <data key="d3">Seat Assembly</data>
+      <data key="d4">21930.82</data>
+      <data key="d5">6802.55</data>
+    </node>
+    <node id="FEAT::COMP_022::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_022::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x3</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="COMP_023">
+      <data key="d0">Component</data>
+      <data key="d1">Support (COMP_023)</data>
+      <data key="d2">Support</data>
+      <data key="d3">Seat Assembly</data>
+      <data key="d4">17060.42</data>
+      <data key="d5">5738.17</data>
+    </node>
+    <node id="FEAT::COMP_023::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_023::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x2</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="COMP_024">
+      <data key="d0">Component</data>
+      <data key="d1">Support (COMP_024)</data>
+      <data key="d2">Support</data>
+      <data key="d3">Seat Assembly</data>
+      <data key="d4">12172.24</data>
+      <data key="d5">5142.47</data>
+    </node>
+    <node id="FEAT::COMP_024::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_024::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x2</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="COMP_025">
+      <data key="d0">Component</data>
+      <data key="d1">Fastener (COMP_025)</data>
+      <data key="d2">Fastener</data>
+      <data key="d3">Seat Assembly</data>
+      <data key="d4">486.61</data>
+      <data key="d5">477.53</data>
+    </node>
+    <node id="FEAT::COMP_025::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_025::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x1</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="COMP_026">
+      <data key="d0">Component</data>
+      <data key="d1">Fastener (COMP_026)</data>
+      <data key="d2">Fastener</data>
+      <data key="d3">Seat Assembly</data>
+      <data key="d4">1667.57</data>
+      <data key="d5">1065.55</data>
+    </node>
+    <node id="FEAT::COMP_026::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_026::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x1</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="COMP_027">
+      <data key="d0">Component</data>
+      <data key="d1">Gear (COMP_027)</data>
+      <data key="d2">Gear</data>
+      <data key="d3">Seat Assembly</data>
+      <data key="d4">29110.87</data>
+      <data key="d5">10635.41</data>
+    </node>
+    <node id="FEAT::COMP_027::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x122</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">122</data>
+    </node>
+    <node id="FEAT::COMP_027::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x5</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="FEAT::COMP_027::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x4</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">4</data>
+    </node>
+    <node id="COMP_028">
+      <data key="d0">Component</data>
+      <data key="d1">Gear (COMP_028)</data>
+      <data key="d2">Gear</data>
+      <data key="d3">Seat Assembly</data>
+      <data key="d4">13413.65</data>
+      <data key="d5">6408.48</data>
+    </node>
+    <node id="FEAT::COMP_028::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x89</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">89</data>
+    </node>
+    <node id="FEAT::COMP_028::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x20</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">20</data>
+    </node>
+    <node id="FEAT::COMP_028::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x18</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">18</data>
+    </node>
+    <node id="COMP_029">
+      <data key="d0">Component</data>
+      <data key="d1">Panel (COMP_029)</data>
+      <data key="d2">Panel</data>
+      <data key="d3">Door Module</data>
+      <data key="d4">41191.0</data>
+      <data key="d5">37165.03</data>
+    </node>
+    <node id="FEAT::COMP_029::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x4</data>
+      <data key="d6">Hole</data>
+      <data key="d7">4</data>
+    </node>
+    <node id="FEAT::COMP_029::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x6</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">6</data>
+    </node>
+    <node id="FEAT::COMP_029::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x4</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">4</data>
+    </node>
+    <node id="FEAT::COMP_029::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x4</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">4</data>
+    </node>
+    <node id="COMP_030">
+      <data key="d0">Component</data>
+      <data key="d1">Panel (COMP_030)</data>
+      <data key="d2">Panel</data>
+      <data key="d3">Door Module</data>
+      <data key="d4">82867.18</data>
+      <data key="d5">49459.4</data>
+    </node>
+    <node id="FEAT::COMP_030::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x9</data>
+      <data key="d6">Hole</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_030::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x6</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">6</data>
+    </node>
+    <node id="FEAT::COMP_030::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x9</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_030::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x9</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="COMP_031">
+      <data key="d0">Component</data>
+      <data key="d1">Bracket (COMP_031)</data>
+      <data key="d2">Bracket</data>
+      <data key="d3">Door Module</data>
+      <data key="d4">31646.81</data>
+      <data key="d5">12695.93</data>
+    </node>
+    <node id="FEAT::COMP_031::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x5</data>
+      <data key="d6">Hole</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="FEAT::COMP_031::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x8</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="FEAT::COMP_031::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x5</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="FEAT::COMP_031::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x5</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="COMP_032">
+      <data key="d0">Component</data>
+      <data key="d1">Bracket (COMP_032)</data>
+      <data key="d2">Bracket</data>
+      <data key="d3">Door Module</data>
+      <data key="d4">35448.1</data>
+      <data key="d5">13907.51</data>
+    </node>
+    <node id="FEAT::COMP_032::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x5</data>
+      <data key="d6">Hole</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="FEAT::COMP_032::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x8</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="FEAT::COMP_032::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x5</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="FEAT::COMP_032::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x5</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="COMP_033">
+      <data key="d0">Component</data>
+      <data key="d1">Fastener (COMP_033)</data>
+      <data key="d2">Fastener</data>
+      <data key="d3">Door Module</data>
+      <data key="d4">2027.07</data>
+      <data key="d5">1234.29</data>
+    </node>
+    <node id="FEAT::COMP_033::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_033::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x1</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="COMP_034">
+      <data key="d0">Component</data>
+      <data key="d1">Fastener (COMP_034)</data>
+      <data key="d2">Fastener</data>
+      <data key="d3">Door Module</data>
+      <data key="d4">1405.43</data>
+      <data key="d5">946.21</data>
+    </node>
+    <node id="FEAT::COMP_034::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_034::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x1</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="COMP_035">
+      <data key="d0">Component</data>
+      <data key="d1">Connector (COMP_035)</data>
+      <data key="d2">Connector</data>
+      <data key="d3">Door Module</data>
+      <data key="d4">11442.26</data>
+      <data key="d5">4880.54</data>
+    </node>
+    <node id="FEAT::COMP_035::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x1</data>
+      <data key="d6">Hole</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="FEAT::COMP_035::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x3</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="FEAT::COMP_035::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x3</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="COMP_036">
+      <data key="d0">Component</data>
+      <data key="d1">Connector (COMP_036)</data>
+      <data key="d2">Connector</data>
+      <data key="d3">Door Module</data>
+      <data key="d4">7510.62</data>
+      <data key="d5">3543.13</data>
+    </node>
+    <node id="FEAT::COMP_036::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x1</data>
+      <data key="d6">Hole</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="FEAT::COMP_036::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x3</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="FEAT::COMP_036::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x3</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="COMP_037">
+      <data key="d0">Component</data>
+      <data key="d1">Housing (COMP_037)</data>
+      <data key="d2">Housing</data>
+      <data key="d3">Trunk Module</data>
+      <data key="d4">102294.39</data>
+      <data key="d5">52928.08</data>
+    </node>
+    <node id="FEAT::COMP_037::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x4</data>
+      <data key="d6">Hole</data>
+      <data key="d7">4</data>
+    </node>
+    <node id="FEAT::COMP_037::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x11</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">11</data>
+    </node>
+    <node id="FEAT::COMP_037::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x4</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">4</data>
+    </node>
+    <node id="FEAT::COMP_037::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x4</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">4</data>
+    </node>
+    <node id="COMP_038">
+      <data key="d0">Component</data>
+      <data key="d1">Housing (COMP_038)</data>
+      <data key="d2">Housing</data>
+      <data key="d3">Trunk Module</data>
+      <data key="d4">69223.33</data>
+      <data key="d5">36192.12</data>
+    </node>
+    <node id="FEAT::COMP_038::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x5</data>
+      <data key="d6">Hole</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="FEAT::COMP_038::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x11</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">11</data>
+    </node>
+    <node id="FEAT::COMP_038::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x5</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="FEAT::COMP_038::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x5</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">5</data>
+    </node>
+    <node id="COMP_039">
+      <data key="d0">Component</data>
+      <data key="d1">Support (COMP_039)</data>
+      <data key="d2">Support</data>
+      <data key="d3">Trunk Module</data>
+      <data key="d4">22829.75</data>
+      <data key="d5">7768.56</data>
+    </node>
+    <node id="FEAT::COMP_039::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_039::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x2</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">2</data>
+    </node>
+    <node id="COMP_040">
+      <data key="d0">Component</data>
+      <data key="d1">Support (COMP_040)</data>
+      <data key="d2">Support</data>
+      <data key="d3">Trunk Module</data>
+      <data key="d4">17507.36</data>
+      <data key="d5">6648.33</data>
+    </node>
+    <node id="FEAT::COMP_040::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x7</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">7</data>
+    </node>
+    <node id="FEAT::COMP_040::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x1</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="COMP_041">
+      <data key="d0">Component</data>
+      <data key="d1">Cover (COMP_041)</data>
+      <data key="d2">Cover</data>
+      <data key="d3">Trunk Module</data>
+      <data key="d4">35812.92</data>
+      <data key="d5">21818.86</data>
+    </node>
+    <node id="FEAT::COMP_041::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x8</data>
+      <data key="d6">Hole</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="FEAT::COMP_041::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x6</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">6</data>
+    </node>
+    <node id="FEAT::COMP_041::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x8</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="FEAT::COMP_041::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x8</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="COMP_042">
+      <data key="d0">Component</data>
+      <data key="d1">Cover (COMP_042)</data>
+      <data key="d2">Cover</data>
+      <data key="d3">Trunk Module</data>
+      <data key="d4">38983.37</data>
+      <data key="d5">22050.18</data>
+    </node>
+    <node id="FEAT::COMP_042::Hole">
+      <data key="d0">Feature</data>
+      <data key="d1">Hole x8</data>
+      <data key="d6">Hole</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="FEAT::COMP_042::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x6</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">6</data>
+    </node>
+    <node id="FEAT::COMP_042::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x8</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="FEAT::COMP_042::Fillet">
+      <data key="d0">Feature</data>
+      <data key="d1">Fillet x8</data>
+      <data key="d6">Fillet</data>
+      <data key="d7">8</data>
+    </node>
+    <node id="COMP_043">
+      <data key="d0">Component</data>
+      <data key="d1">Fastener (COMP_043)</data>
+      <data key="d2">Fastener</data>
+      <data key="d3">Trunk Module</data>
+      <data key="d4">1272.24</data>
+      <data key="d5">885.84</data>
+    </node>
+    <node id="FEAT::COMP_043::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_043::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x1</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="COMP_044">
+      <data key="d0">Component</data>
+      <data key="d1">Fastener (COMP_044)</data>
+      <data key="d2">Fastener</data>
+      <data key="d3">Trunk Module</data>
+      <data key="d4">680.72</data>
+      <data key="d5">567.18</data>
+    </node>
+    <node id="FEAT::COMP_044::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_044::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x1</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">1</data>
+    </node>
+    <node id="COMP_045">
+      <data key="d0">Component</data>
+      <data key="d1">Shaft (COMP_045)</data>
+      <data key="d2">Shaft</data>
+      <data key="d3">Trunk Module</data>
+      <data key="d4">9243.71</data>
+      <data key="d5">4176.71</data>
+    </node>
+    <node id="FEAT::COMP_045::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x9</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">9</data>
+    </node>
+    <node id="FEAT::COMP_045::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x3</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">3</data>
+    </node>
+    <node id="COMP_046">
+      <data key="d0">Component</data>
+      <data key="d1">Shaft (COMP_046)</data>
+      <data key="d2">Shaft</data>
+      <data key="d3">Trunk Module</data>
+      <data key="d4">6650.32</data>
+      <data key="d5">3220.57</data>
+    </node>
+    <node id="FEAT::COMP_046::PlanarFace">
+      <data key="d0">Feature</data>
+      <data key="d1">PlanarFace x7</data>
+      <data key="d6">PlanarFace</data>
+      <data key="d7">7</data>
+    </node>
+    <node id="FEAT::COMP_046::CylindricalFace">
+      <data key="d0">Feature</data>
+      <data key="d1">CylindricalFace x2</data>
+      <data key="d6">CylindricalFace</data>
+      <data key="d7">2</data>
+    </node>
+    <edge source="ASM::Dashboard" target="COMP_001" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Dashboard" target="COMP_002" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Dashboard" target="COMP_003" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Dashboard" target="COMP_004" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Dashboard" target="COMP_005" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Dashboard" target="COMP_006" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Dashboard" target="COMP_007" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Dashboard" target="COMP_008" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Center Console" target="COMP_009" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Center Console" target="COMP_010" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Center Console" target="COMP_011" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Center Console" target="COMP_012" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Center Console" target="COMP_013" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Center Console" target="COMP_014" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Center Console" target="COMP_015" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Center Console" target="COMP_016" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Center Console" target="COMP_017" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Center Console" target="COMP_018" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Seat Assembly" target="COMP_019" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Seat Assembly" target="COMP_020" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Seat Assembly" target="COMP_021" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Seat Assembly" target="COMP_022" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Seat Assembly" target="COMP_023" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Seat Assembly" target="COMP_024" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Seat Assembly" target="COMP_025" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Seat Assembly" target="COMP_026" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Seat Assembly" target="COMP_027" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Seat Assembly" target="COMP_028" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Door Module" target="COMP_029" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Door Module" target="COMP_030" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Door Module" target="COMP_031" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Door Module" target="COMP_032" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Door Module" target="COMP_033" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Door Module" target="COMP_034" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Door Module" target="COMP_035" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Door Module" target="COMP_036" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Trunk Module" target="COMP_037" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Trunk Module" target="COMP_038" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Trunk Module" target="COMP_039" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Trunk Module" target="COMP_040" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Trunk Module" target="COMP_041" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Trunk Module" target="COMP_042" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Trunk Module" target="COMP_043" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Trunk Module" target="COMP_044" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Trunk Module" target="COMP_045" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="ASM::Trunk Module" target="COMP_046" id="0">
+      <data key="d8">CONTAINS</data>
+    </edge>
+    <edge source="COMP_001" target="ASM::Dashboard" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_001" target="FEAT::COMP_001::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_001" target="FEAT::COMP_001::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_001" target="FEAT::COMP_001::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_001" target="FEAT::COMP_001::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_001" target="COMP_003" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_001" target="COMP_004" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_001" target="COMP_007" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_001" target="COMP_008" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_002" target="ASM::Dashboard" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_002" target="FEAT::COMP_002::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_002" target="FEAT::COMP_002::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_002" target="FEAT::COMP_002::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_002" target="FEAT::COMP_002::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_002" target="COMP_003" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_002" target="COMP_004" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_002" target="COMP_007" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_002" target="COMP_008" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_003" target="ASM::Dashboard" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_003" target="FEAT::COMP_003::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_003" target="FEAT::COMP_003::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_003" target="FEAT::COMP_003::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_003" target="FEAT::COMP_003::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_003" target="COMP_001" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_003" target="COMP_002" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_003" target="COMP_005" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_003" target="COMP_006" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_004" target="ASM::Dashboard" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_004" target="FEAT::COMP_004::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_004" target="FEAT::COMP_004::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_004" target="FEAT::COMP_004::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_004" target="FEAT::COMP_004::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_004" target="COMP_001" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_004" target="COMP_002" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_004" target="COMP_005" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_004" target="COMP_006" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_005" target="ASM::Dashboard" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_005" target="FEAT::COMP_005::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_005" target="FEAT::COMP_005::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_005" target="FEAT::COMP_005::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_005" target="FEAT::COMP_005::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_005" target="COMP_003" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_005" target="COMP_004" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_006" target="ASM::Dashboard" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_006" target="FEAT::COMP_006::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_006" target="FEAT::COMP_006::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_006" target="FEAT::COMP_006::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_006" target="FEAT::COMP_006::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_006" target="COMP_003" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_006" target="COMP_004" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_007" target="ASM::Dashboard" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_007" target="FEAT::COMP_007::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_007" target="FEAT::COMP_007::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_007" target="FEAT::COMP_007::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_007" target="COMP_001" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_007" target="COMP_002" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_008" target="ASM::Dashboard" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_008" target="FEAT::COMP_008::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_008" target="FEAT::COMP_008::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_008" target="FEAT::COMP_008::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_008" target="COMP_001" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_008" target="COMP_002" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_009" target="ASM::Center Console" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_009" target="FEAT::COMP_009::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_009" target="FEAT::COMP_009::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_009" target="FEAT::COMP_009::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_009" target="FEAT::COMP_009::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_009" target="COMP_011" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_009" target="COMP_012" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_009" target="COMP_013" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_009" target="COMP_014" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_009" target="COMP_017" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_009" target="COMP_018" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_010" target="ASM::Center Console" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_010" target="FEAT::COMP_010::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_010" target="FEAT::COMP_010::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_010" target="FEAT::COMP_010::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_010" target="FEAT::COMP_010::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_010" target="COMP_012" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_010" target="COMP_013" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_010" target="COMP_015" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_010" target="COMP_017" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_010" target="COMP_018" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_011" target="ASM::Center Console" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_011" target="FEAT::COMP_011::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_011" target="FEAT::COMP_011::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_011" target="COMP_009" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_011" target="COMP_016" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_012" target="ASM::Center Console" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_012" target="FEAT::COMP_012::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_012" target="FEAT::COMP_012::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_012" target="COMP_009" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_012" target="COMP_010" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_012" target="COMP_015" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_012" target="COMP_016" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_013" target="ASM::Center Console" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_013" target="FEAT::COMP_013::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_013" target="FEAT::COMP_013::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_013" target="FEAT::COMP_013::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_013" target="COMP_009" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_013" target="COMP_010" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_013" target="COMP_016" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_014" target="ASM::Center Console" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_014" target="FEAT::COMP_014::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_014" target="FEAT::COMP_014::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_014" target="FEAT::COMP_014::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_014" target="COMP_009" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_014" target="COMP_016" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_015" target="ASM::Center Console" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_015" target="FEAT::COMP_015::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_015" target="FEAT::COMP_015::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_015" target="FEAT::COMP_015::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_015" target="FEAT::COMP_015::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_015" target="COMP_010" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_015" target="COMP_012" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_016" target="ASM::Center Console" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_016" target="FEAT::COMP_016::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_016" target="FEAT::COMP_016::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_016" target="FEAT::COMP_016::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_016" target="FEAT::COMP_016::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_016" target="COMP_011" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_016" target="COMP_012" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_016" target="COMP_013" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_016" target="COMP_014" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_017" target="ASM::Center Console" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_017" target="FEAT::COMP_017::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_017" target="FEAT::COMP_017::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_017" target="FEAT::COMP_017::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_017" target="COMP_009" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_017" target="COMP_010" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_018" target="ASM::Center Console" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_018" target="FEAT::COMP_018::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_018" target="FEAT::COMP_018::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_018" target="FEAT::COMP_018::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_018" target="COMP_009" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_018" target="COMP_010" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_019" target="ASM::Seat Assembly" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_019" target="FEAT::COMP_019::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_019" target="FEAT::COMP_019::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_019" target="FEAT::COMP_019::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_019" target="FEAT::COMP_019::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_019" target="COMP_021" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_019" target="COMP_023" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_019" target="COMP_024" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_019" target="COMP_025" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_019" target="COMP_026" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_020" target="ASM::Seat Assembly" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_020" target="FEAT::COMP_020::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_020" target="FEAT::COMP_020::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_020" target="FEAT::COMP_020::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_020" target="FEAT::COMP_020::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_020" target="COMP_023" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_020" target="COMP_024" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_020" target="COMP_025" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_021" target="ASM::Seat Assembly" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_021" target="FEAT::COMP_021::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_021" target="FEAT::COMP_021::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_021" target="COMP_019" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_021" target="COMP_027" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_021" target="COMP_028" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_022" target="ASM::Seat Assembly" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_022" target="FEAT::COMP_022::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_022" target="FEAT::COMP_022::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_022" target="COMP_023" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_022" target="COMP_024" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_022" target="COMP_027" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_022" target="COMP_028" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_023" target="ASM::Seat Assembly" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_023" target="FEAT::COMP_023::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_023" target="FEAT::COMP_023::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_023" target="COMP_019" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_023" target="COMP_020" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_023" target="COMP_022" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_023" target="COMP_025" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_023" target="COMP_026" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_024" target="ASM::Seat Assembly" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_024" target="FEAT::COMP_024::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_024" target="FEAT::COMP_024::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_024" target="COMP_019" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_024" target="COMP_020" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_024" target="COMP_022" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_024" target="COMP_026" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_025" target="ASM::Seat Assembly" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_025" target="FEAT::COMP_025::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_025" target="FEAT::COMP_025::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_025" target="COMP_019" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_025" target="COMP_020" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_025" target="COMP_023" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_026" target="ASM::Seat Assembly" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_026" target="FEAT::COMP_026::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_026" target="FEAT::COMP_026::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_026" target="COMP_019" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_026" target="COMP_023" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_026" target="COMP_024" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_027" target="ASM::Seat Assembly" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_027" target="FEAT::COMP_027::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_027" target="FEAT::COMP_027::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_027" target="FEAT::COMP_027::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_027" target="COMP_021" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_027" target="COMP_022" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_028" target="ASM::Seat Assembly" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_028" target="FEAT::COMP_028::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_028" target="FEAT::COMP_028::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_028" target="FEAT::COMP_028::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_028" target="COMP_021" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_028" target="COMP_022" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_029" target="ASM::Door Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_029" target="FEAT::COMP_029::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_029" target="FEAT::COMP_029::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_029" target="FEAT::COMP_029::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_029" target="FEAT::COMP_029::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_029" target="COMP_031" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_029" target="COMP_032" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_029" target="COMP_034" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_030" target="ASM::Door Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_030" target="FEAT::COMP_030::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_030" target="FEAT::COMP_030::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_030" target="FEAT::COMP_030::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_030" target="FEAT::COMP_030::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_030" target="COMP_031" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_030" target="COMP_032" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_030" target="COMP_033" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_031" target="ASM::Door Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_031" target="FEAT::COMP_031::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_031" target="FEAT::COMP_031::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_031" target="FEAT::COMP_031::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_031" target="FEAT::COMP_031::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_031" target="COMP_029" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_031" target="COMP_030" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_031" target="COMP_033" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_031" target="COMP_034" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_031" target="COMP_035" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_031" target="COMP_036" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_032" target="ASM::Door Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_032" target="FEAT::COMP_032::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_032" target="FEAT::COMP_032::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_032" target="FEAT::COMP_032::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_032" target="FEAT::COMP_032::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_032" target="COMP_029" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_032" target="COMP_030" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_032" target="COMP_033" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_032" target="COMP_035" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_032" target="COMP_036" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_033" target="ASM::Door Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_033" target="FEAT::COMP_033::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_033" target="FEAT::COMP_033::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_033" target="COMP_030" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_033" target="COMP_031" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_033" target="COMP_032" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_034" target="ASM::Door Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_034" target="FEAT::COMP_034::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_034" target="FEAT::COMP_034::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_034" target="COMP_029" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_034" target="COMP_031" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_035" target="ASM::Door Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_035" target="FEAT::COMP_035::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_035" target="FEAT::COMP_035::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_035" target="FEAT::COMP_035::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_035" target="COMP_031" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_035" target="COMP_032" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_036" target="ASM::Door Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_036" target="FEAT::COMP_036::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_036" target="FEAT::COMP_036::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_036" target="FEAT::COMP_036::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_036" target="COMP_031" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_036" target="COMP_032" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_037" target="ASM::Trunk Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_037" target="FEAT::COMP_037::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_037" target="FEAT::COMP_037::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_037" target="FEAT::COMP_037::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_037" target="FEAT::COMP_037::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_037" target="COMP_039" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_037" target="COMP_041" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_037" target="COMP_042" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_037" target="COMP_043" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_038" target="ASM::Trunk Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_038" target="FEAT::COMP_038::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_038" target="FEAT::COMP_038::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_038" target="FEAT::COMP_038::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_038" target="FEAT::COMP_038::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_038" target="COMP_040" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_038" target="COMP_043" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_038" target="COMP_044" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_039" target="ASM::Trunk Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_039" target="FEAT::COMP_039::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_039" target="FEAT::COMP_039::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_039" target="COMP_037" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_039" target="COMP_044" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_039" target="COMP_045" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_039" target="COMP_046" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_040" target="ASM::Trunk Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_040" target="FEAT::COMP_040::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_040" target="FEAT::COMP_040::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_040" target="COMP_038" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_040" target="COMP_043" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_040" target="COMP_045" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_040" target="COMP_046" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_041" target="ASM::Trunk Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_041" target="FEAT::COMP_041::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_041" target="FEAT::COMP_041::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_041" target="FEAT::COMP_041::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_041" target="FEAT::COMP_041::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_041" target="COMP_037" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_041" target="COMP_043" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_041" target="COMP_044" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_042" target="ASM::Trunk Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_042" target="FEAT::COMP_042::Hole" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_042" target="FEAT::COMP_042::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_042" target="FEAT::COMP_042::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_042" target="FEAT::COMP_042::Fillet" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_042" target="COMP_037" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_042" target="COMP_043" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_043" target="ASM::Trunk Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_043" target="FEAT::COMP_043::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_043" target="FEAT::COMP_043::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_043" target="COMP_037" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_043" target="COMP_038" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_043" target="COMP_040" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_043" target="COMP_041" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_043" target="COMP_042" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_044" target="ASM::Trunk Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_044" target="FEAT::COMP_044::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_044" target="FEAT::COMP_044::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_044" target="COMP_038" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_044" target="COMP_039" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_044" target="COMP_041" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_045" target="ASM::Trunk Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_045" target="FEAT::COMP_045::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_045" target="FEAT::COMP_045::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_045" target="COMP_039" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_045" target="COMP_040" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_046" target="ASM::Trunk Module" id="0">
+      <data key="d8">BELONGS_TO</data>
+    </edge>
+    <edge source="COMP_046" target="FEAT::COMP_046::PlanarFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_046" target="FEAT::COMP_046::CylindricalFace" id="0">
+      <data key="d8">HAS_FEATURE</data>
+    </edge>
+    <edge source="COMP_046" target="COMP_039" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+    <edge source="COMP_046" target="COMP_040" id="0">
+      <data key="d8">CONNECTED_TO</data>
+    </edge>
+  </graph>
+</graphml>

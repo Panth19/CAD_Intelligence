@@ -1,0 +1,610 @@
+[
+  {
+    "component_id": "COMP_001",
+    "type": "Bracket",
+    "assembly": "Dashboard",
+    "file": "COMP_001_Bracket.stl",
+    "ground_truth_features": {
+      "num_holes": 3,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_002",
+    "type": "Bracket",
+    "assembly": "Dashboard",
+    "file": "COMP_002_Bracket.stl",
+    "ground_truth_features": {
+      "num_holes": 6,
+      "num_fillets": 0,
+      "num_cylindrical": 6,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_003",
+    "type": "Panel",
+    "assembly": "Dashboard",
+    "file": "COMP_003_Panel.stl",
+    "ground_truth_features": {
+      "num_holes": 8,
+      "num_fillets": 0,
+      "num_cylindrical": 8,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_004",
+    "type": "Panel",
+    "assembly": "Dashboard",
+    "file": "COMP_004_Panel.stl",
+    "ground_truth_features": {
+      "num_holes": 7,
+      "num_fillets": 0,
+      "num_cylindrical": 7,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_005",
+    "type": "Cover",
+    "assembly": "Dashboard",
+    "file": "COMP_005_Cover.stl",
+    "ground_truth_features": {
+      "num_holes": 7,
+      "num_fillets": 0,
+      "num_cylindrical": 7,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_006",
+    "type": "Cover",
+    "assembly": "Dashboard",
+    "file": "COMP_006_Cover.stl",
+    "ground_truth_features": {
+      "num_holes": 5,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_007",
+    "type": "Connector",
+    "assembly": "Dashboard",
+    "file": "COMP_007_Connector.stl",
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 2,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_008",
+    "type": "Connector",
+    "assembly": "Dashboard",
+    "file": "COMP_008_Connector.stl",
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 2,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_009",
+    "type": "Housing",
+    "assembly": "Center Console",
+    "file": "COMP_009_Housing.stl",
+    "ground_truth_features": {
+      "num_holes": 4,
+      "num_fillets": 0,
+      "num_cylindrical": 4,
+      "num_planar": 10,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_010",
+    "type": "Housing",
+    "assembly": "Center Console",
+    "file": "COMP_010_Housing.stl",
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 10,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_011",
+    "type": "Support",
+    "assembly": "Center Console",
+    "file": "COMP_011_Support.stl",
+    "ground_truth_features": {
+      "num_holes": 3,
+      "num_fillets": 0,
+      "num_cylindrical": 4,
+      "num_planar": 3,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_012",
+    "type": "Support",
+    "assembly": "Center Console",
+    "file": "COMP_012_Support.stl",
+    "ground_truth_features": {
+      "num_holes": 4,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 3,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_013",
+    "type": "Connector",
+    "assembly": "Center Console",
+    "file": "COMP_013_Connector.stl",
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 2,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_014",
+    "type": "Connector",
+    "assembly": "Center Console",
+    "file": "COMP_014_Connector.stl",
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 2,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_015",
+    "type": "Bracket",
+    "assembly": "Center Console",
+    "file": "COMP_015_Bracket.stl",
+    "ground_truth_features": {
+      "num_holes": 3,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_016",
+    "type": "Bracket",
+    "assembly": "Center Console",
+    "file": "COMP_016_Bracket.stl",
+    "ground_truth_features": {
+      "num_holes": 3,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_017",
+    "type": "Gear",
+    "assembly": "Center Console",
+    "file": "COMP_017_Gear.stl",
+    "ground_truth_features": {
+      "num_holes": 1,
+      "num_fillets": 0,
+      "num_cylindrical": 26,
+      "num_planar": 2,
+      "num_chamfers": 0,
+      "num_teeth": 24
+    }
+  },
+  {
+    "component_id": "COMP_018",
+    "type": "Gear",
+    "assembly": "Center Console",
+    "file": "COMP_018_Gear.stl",
+    "ground_truth_features": {
+      "num_holes": 1,
+      "num_fillets": 0,
+      "num_cylindrical": 24,
+      "num_planar": 2,
+      "num_chamfers": 0,
+      "num_teeth": 22
+    }
+  },
+  {
+    "component_id": "COMP_019",
+    "type": "Bracket",
+    "assembly": "Seat Assembly",
+    "file": "COMP_019_Bracket.stl",
+    "ground_truth_features": {
+      "num_holes": 5,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_020",
+    "type": "Bracket",
+    "assembly": "Seat Assembly",
+    "file": "COMP_020_Bracket.stl",
+    "ground_truth_features": {
+      "num_holes": 3,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_021",
+    "type": "Shaft",
+    "assembly": "Seat Assembly",
+    "file": "COMP_021_Shaft.stl",
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 0,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_022",
+    "type": "Shaft",
+    "assembly": "Seat Assembly",
+    "file": "COMP_022_Shaft.stl",
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 0,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_023",
+    "type": "Support",
+    "assembly": "Seat Assembly",
+    "file": "COMP_023_Support.stl",
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 3,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_024",
+    "type": "Support",
+    "assembly": "Seat Assembly",
+    "file": "COMP_024_Support.stl",
+    "ground_truth_features": {
+      "num_holes": 4,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 3,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_025",
+    "type": "Fastener",
+    "assembly": "Seat Assembly",
+    "file": "COMP_025_Fastener.stl",
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 6,
+      "num_chamfers": 0,
+      "num_teeth": 13
+    }
+  },
+  {
+    "component_id": "COMP_026",
+    "type": "Fastener",
+    "assembly": "Seat Assembly",
+    "file": "COMP_026_Fastener.stl",
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 6,
+      "num_chamfers": 0,
+      "num_teeth": 12
+    }
+  },
+  {
+    "component_id": "COMP_027",
+    "type": "Gear",
+    "assembly": "Seat Assembly",
+    "file": "COMP_027_Gear.stl",
+    "ground_truth_features": {
+      "num_holes": 1,
+      "num_fillets": 0,
+      "num_cylindrical": 26,
+      "num_planar": 2,
+      "num_chamfers": 0,
+      "num_teeth": 24
+    }
+  },
+  {
+    "component_id": "COMP_028",
+    "type": "Gear",
+    "assembly": "Seat Assembly",
+    "file": "COMP_028_Gear.stl",
+    "ground_truth_features": {
+      "num_holes": 1,
+      "num_fillets": 0,
+      "num_cylindrical": 23,
+      "num_planar": 2,
+      "num_chamfers": 0,
+      "num_teeth": 21
+    }
+  },
+  {
+    "component_id": "COMP_029",
+    "type": "Panel",
+    "assembly": "Door Module",
+    "file": "COMP_029_Panel.stl",
+    "ground_truth_features": {
+      "num_holes": 4,
+      "num_fillets": 0,
+      "num_cylindrical": 4,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_030",
+    "type": "Panel",
+    "assembly": "Door Module",
+    "file": "COMP_030_Panel.stl",
+    "ground_truth_features": {
+      "num_holes": 9,
+      "num_fillets": 0,
+      "num_cylindrical": 9,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_031",
+    "type": "Bracket",
+    "assembly": "Door Module",
+    "file": "COMP_031_Bracket.stl",
+    "ground_truth_features": {
+      "num_holes": 5,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_032",
+    "type": "Bracket",
+    "assembly": "Door Module",
+    "file": "COMP_032_Bracket.stl",
+    "ground_truth_features": {
+      "num_holes": 5,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_033",
+    "type": "Fastener",
+    "assembly": "Door Module",
+    "file": "COMP_033_Fastener.stl",
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 6,
+      "num_chamfers": 0,
+      "num_teeth": 9
+    }
+  },
+  {
+    "component_id": "COMP_034",
+    "type": "Fastener",
+    "assembly": "Door Module",
+    "file": "COMP_034_Fastener.stl",
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 6,
+      "num_chamfers": 0,
+      "num_teeth": 10
+    }
+  },
+  {
+    "component_id": "COMP_035",
+    "type": "Connector",
+    "assembly": "Door Module",
+    "file": "COMP_035_Connector.stl",
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 2,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_036",
+    "type": "Connector",
+    "assembly": "Door Module",
+    "file": "COMP_036_Connector.stl",
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 2,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_037",
+    "type": "Housing",
+    "assembly": "Trunk Module",
+    "file": "COMP_037_Housing.stl",
+    "ground_truth_features": {
+      "num_holes": 4,
+      "num_fillets": 0,
+      "num_cylindrical": 4,
+      "num_planar": 10,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_038",
+    "type": "Housing",
+    "assembly": "Trunk Module",
+    "file": "COMP_038_Housing.stl",
+    "ground_truth_features": {
+      "num_holes": 5,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 10,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_039",
+    "type": "Support",
+    "assembly": "Trunk Module",
+    "file": "COMP_039_Support.stl",
+    "ground_truth_features": {
+      "num_holes": 4,
+      "num_fillets": 0,
+      "num_cylindrical": 5,
+      "num_planar": 3,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_040",
+    "type": "Support",
+    "assembly": "Trunk Module",
+    "file": "COMP_040_Support.stl",
+    "ground_truth_features": {
+      "num_holes": 2,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 3,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_041",
+    "type": "Cover",
+    "assembly": "Trunk Module",
+    "file": "COMP_041_Cover.stl",
+    "ground_truth_features": {
+      "num_holes": 8,
+      "num_fillets": 0,
+      "num_cylindrical": 8,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_042",
+    "type": "Cover",
+    "assembly": "Trunk Module",
+    "file": "COMP_042_Cover.stl",
+    "ground_truth_features": {
+      "num_holes": 8,
+      "num_fillets": 0,
+      "num_cylindrical": 8,
+      "num_planar": 6,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_043",
+    "type": "Fastener",
+    "assembly": "Trunk Module",
+    "file": "COMP_043_Fastener.stl",
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 6,
+      "num_chamfers": 0,
+      "num_teeth": 12
+    }
+  },
+  {
+    "component_id": "COMP_044",
+    "type": "Fastener",
+    "assembly": "Trunk Module",
+    "file": "COMP_044_Fastener.stl",
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 6,
+      "num_chamfers": 0,
+      "num_teeth": 11
+    }
+  },
+  {
+    "component_id": "COMP_045",
+    "type": "Shaft",
+    "assembly": "Trunk Module",
+    "file": "COMP_045_Shaft.stl",
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 3,
+      "num_planar": 0,
+      "num_chamfers": 0
+    }
+  },
+  {
+    "component_id": "COMP_046",
+    "type": "Shaft",
+    "assembly": "Trunk Module",
+    "file": "COMP_046_Shaft.stl",
+    "ground_truth_features": {
+      "num_holes": 0,
+      "num_fillets": 0,
+      "num_cylindrical": 2,
+      "num_planar": 0,
+      "num_chamfers": 0
+    }
+  }
+]
